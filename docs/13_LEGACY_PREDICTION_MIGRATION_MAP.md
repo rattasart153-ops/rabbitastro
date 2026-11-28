@@ -116,6 +116,7 @@ The exact IDs must be confirmed against every legacy lookup before import. Do no
 ## Engine 3 — Oraculum first-pass migration — 2026-11-29
 
 - Copied all 125 `OREGURAM_QUESTIONS` records with the original question IDs, category codes, topics and good/mid/warn answer text into Engine 3 draft Predictions.
+- Stored Engine 3 content in two dedicated files: `engine3-predictions.json` for public-safe lookups and `engine3-admin-predictions.json` for Admin-only overrides/deep interpretations. The store presents both as one `Predictions` collection to Admin and runtime callers.
 - Copied all 10 `OREGURAM_ADMIN_REPLACEMENTS` overlays as separate draft records. The public endpoint deliberately does not expose these Admin-only replacements.
 - Copied the original lookup content for `OREGU_EASY` (32), `OREGU_DEEP` (32), `OREGU_ARCH_DEEP` (9), `OREGURAM_SYMBOLS` (9), `OREGU_BUCKET` (9), `OREGU_BUCKET_LABEL` (3), `OREGU_ARCHETYPE` (9), and `OREGU_ADVICE` (9).
 - Added a separate Engine 3 copy of all 45 `SPECIFIC_PREDICTIONS_DETAILED` category/result payloads so Engine 3 can be edited independently of Engine 1.
