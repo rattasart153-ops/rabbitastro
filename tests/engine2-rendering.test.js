@@ -94,3 +94,12 @@ test('Engine 2 renderer keeps deity interpretation and ritual as separate output
   assert.ok(deityCard !== -1 && ritualOutput > deityCard && conversation > ritualOutput,
     'deity card is followed by ritual details and then deity conversation');
 });
+
+test('stepsHtml safely renders ritual steps with and without a valid accent color', () => {
+  const helper = vm.runInNewContext('(' + extractFunction('stepsHtml') + ')', {
+    sanitizeHTML: (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  });
+  assert.match(helper(['ถวายดอกไม้', 'สวดมนต์'], '#9a3412'), /color:#9a3412/);
+  assert.match(helper(['ขั้นตอนปกติ'], 'not-a-color'), /<li>◆ ขั้นตอนปกติ<\\/li>/);
+  assert.equal(helper([], '#9a3412'), '');
+});
