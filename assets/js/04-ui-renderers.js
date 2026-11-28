@@ -2739,6 +2739,8 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="god-lead"><b>🌿 ลองทำสิ่งนี้ต่อจากนี้</b><br/>' + rabbitMessage.action + '</div>';
     h += '<div class="god-detail-box" style="margin-top:10px;"><div class="god-detail-title">✨ ความหมายขององค์เทพในความเชื่อ</div>' + (god.bless || 'ใช้สติและความตั้งใจเป็นแนวทางในการดำเนินชีวิต') + '</div>';
     h += '</div>';
+    // Render the ritual payload supplied by the legacy or published central Engine 2 record.
+    h += godRitualHtml(ritual);
     h += '<div class="pred-block god-conversation-block"><h4 style="color:#92400e;">' + (window.RABBITASTRO_ADMIN_MODE ? '🗣️ ถ้อยคำจาก ' + (god.name || 'องค์เทพประจำตัว') + ' ถึงหัวใจของคุณ' : '🗣️ ข้อความจากองค์เทพถึงหัวใจของคุณ') + '</h4>';
     h += '<div class="answer-box good god-message-box"><b>⛩️ ' + (god.name || 'เทพประจำตัว') + ' พูดกับคุณว่า...</b><br/>' + godConversationText + '</div>';
     if (window.RABBITASTRO_ADMIN_MODE) h += '<div class="pred-section-item" style="margin-top:8px;"><b>🌱 แก่นที่องค์เทพชวนให้สำรวจ:</b> ความกลัวที่ซ่อนอยู่ ความต้องการที่ไม่กล้าพูด และความเชื่อที่ใช้ตัดสินคุณค่าตัวเอง ลองเลือกเพียงประเด็นที่ตรงกับชีวิตจริง ไม่จำเป็นต้องยอมรับทุกข้อความในครั้งเดียว</div>';
