@@ -52,6 +52,15 @@
       return payload;
     }
 
+    function getOreguramCategory(category) {
+      var key = String(category || '');
+      if (['work', 'money', 'health', 'love', 'interest', 'other'].indexOf(key) < 0) return null;
+      var record = byId['engine3:category:' + key];
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SHORT_CATEGORIES' || record.status !== 'published') return null;
+      var payload = record.data && record.data.payload;
+      return payload && typeof payload.name === 'string' ? payload : null;
+    }
+
     function getOreguramEasy(questionId) {
       var n = Number(questionId);
       if (!Number.isInteger(n) || n < 1 || n > 32) return null;
@@ -92,6 +101,7 @@
       getSpecificPrediction: getSpecificPrediction,
       getDeity: getDeity,
       getOreguramQuestion: getOreguramQuestion,
+      getOreguramCategory: getOreguramCategory,
       getOreguramEasy: getOreguramEasy,
       getOreguramSpecificPrediction: getOreguramSpecificPrediction,
       getOreguramResultData: getOreguramResultData
@@ -111,6 +121,9 @@
     },
     getOreguramQuestion: function (questionId, adminMode) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramQuestion(questionId, adminMode);
+    },
+    getOreguramCategory: function (category) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramCategory(category);
     },
     getOreguramEasy: function (questionId) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramEasy(questionId);
