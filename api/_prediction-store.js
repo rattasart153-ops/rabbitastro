@@ -12,10 +12,12 @@ const COLLECTIONS = {
   Variables: "variables.json",
   Predictions: "predictions.json",
   Engine3Predictions: "engine3-predictions.json",
+  Engine3AdminPredictions: "engine3-admin-predictions.json",
   Rules: "rules.json",
   Mappings: "mappings.json"
 };
 const ALLOWED_ENGINES = new Set(["engine1", "engine2", "engine3", "engine4"]);
+const ENGINE3_ADMIN_PARENTS = new Set(["OREGURAM_ADMIN_REPLACEMENTS", "OREGU_DEEP", "OREGU_ARCH_DEEP"]);
 const OPERATORS = new Set(["eq", "neq", "gt", "gte", "lt", "lte", "in", "between", "contains", "exists"]);
 
 function config() {
@@ -165,19 +167,30 @@ function validateRecord(collection, record) {
 }
 
 async function readPredictionRecords() {
-  const pairs = await Promise.all([readCollection("Predictions"), readCollection("Engine3Predictions")]);
-  return pairs[0].records.concat(pairs[1].records);
+  const pairs = await Promise.all([
+    readCollection("Predictions"),
+    readCollection("Engine3Predictions"),
+    readCollection("Engine3AdminPredictions")
+  ]);
+  return pairs[0].records.concat(pairs[1].records, pairs[2].records);
+}
+
+function engine3StorageCollection(record) {
+  return record && record.engineId === "engine3" && ENGINE3_ADMIN_PARENTS.has(record.parentId)
+    ? "Engine3AdminPredictions" : "Engine3Predictions";
 }
 
 async function readStorageCollection(collection, id, record) {
   if (collection !== "Predictions") return { collection, current: await readCollection(collection) };
   if (record && record.engineId === "engine3") {
-    return { collection: "Engine3Predictions", current: await readCollection("Engine3Predictions") };
+    const target = engine3StorageCollection(record);
+    return { collection: target, current: await readCollection(target) };
   }
-  const primary = await readCollection("Predictions");
-  if (primary.records.some((item) => item.id === id)) return { collection: "Predictions", current: primary };
-  const engine3 = await readCollection("Engine3Predictions");
-  if (engine3.records.some((item) => item.id === id)) return { collection: "Engine3Predictions", current: engine3 };
+  const candidates = ["Predictions", "Engine3Predictions", "Engine3AdminPredictions"];
+  for (const candidate of candidates) {
+    const current = await readCollection(candidate);
+    if (current.records.some((item) => item.id === id)) return { collection: candidate, current };
+  }
   throw new Error("RECORD_NOT_FOUND");
 }
 
@@ -197,7 +210,7 @@ async function list(collection, engineId) {
 
 async function save(collection, record, actor) {
   if (!record || typeof record !== "object" || Array.isArray(record) || JSON.stringify(record).length > 45000) throw new Error("INVALID_RECORD");
-  const storageCollection = collection === "Predictions" && record.engineId === "engine3" ? "Engine3Predictions" : collection;
+  const storageCollection = collection === "Predictions" && record.engineId === "engine3" ? engine3StorageCollection(record) : collection;
   const current = await readCollection(storageCollection);
   const index = current.records.findIndex((item) => item.id === record.id);
   const old = index >= 0 ? current.records[index] : null;
