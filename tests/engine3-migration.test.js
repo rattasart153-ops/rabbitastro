@@ -37,6 +37,7 @@ test('Engine 3 migrates all 125 original questions and 10 separate Admin replace
 
 test('Engine 3 keeps all legacy lookup groups and 45 category/result payloads in separate engine scope', () => {
   const expected = {
+    SHORT_CATEGORIES: 6,
     OREGU_EASY: 32,
     OREGU_DEEP: 32,
     OREGU_ARCH_DEEP: 9,
