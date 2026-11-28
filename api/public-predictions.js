@@ -9,11 +9,13 @@ module.exports = async function handler(req, res) {
   try {
     const runtime = await store.runtime();
     const allowedEngine1Parents = new Set(["MATRIX_ARCANA", "SPECIFIC_PREDICTIONS_DETAILED"]);
+    const allowedEngine3Parents = new Set(["OREGURAM_QUESTIONS", "OREGU_EASY", "OREGURAM_SYMBOLS", "OREGU_BUCKET", "OREGU_BUCKET_LABEL", "OREGU_ARCHETYPE", "OREGU_ADVICE", "SPECIFIC_PREDICTIONS_DETAILED"]);
     const predictions = (runtime.Predictions || [])
       .filter((record) =>
         record.status === "published" && (
           (record.engineId === "engine1" && allowedEngine1Parents.has(record.parentId)) ||
-          (record.engineId === "engine2" && record.parentId === "GOD_DATA")
+          (record.engineId === "engine2" && record.parentId === "GOD_DATA") ||
+          (record.engineId === "engine3" && allowedEngine3Parents.has(record.parentId))
         )
       )
       .map((record) => ({
