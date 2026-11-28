@@ -7,21 +7,39 @@ const store = require('../api/_prediction-store');
 
 const mappings = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'predictions', 'mappings.json'), 'utf8')).records;
 
-test('all 45 SPECIFIC_PREDICTIONS_DETAILED mappings pass the legacy category/result schema', () => {
+test('Engine 1 and Engine 3 category/result mappings retain independent prediction IDs', () => {
   const records = mappings.filter(record => record.parentId === 'SPECIFIC_PREDICTIONS_DETAILED');
-  assert.equal(records.length, 45);
+  assert.equal(records.length, 90);
   const expectedCategories = ['work', 'money', 'health', 'love', 'interest'];
-  for (const category of expectedCategories) {
-    const group = records.filter(record => record.data.legacyCategory === category);
-    assert.equal(group.length, 9, category);
-    for (const record of group) {
-      assert.equal(record.data.lookupType, 'legacy-category-result', record.id);
-      assert.equal(record.data.resultNumber >= 1 && record.data.resultNumber <= 9, true, record.id);
-      assert.equal(record.data.predictionId, 'engine1:prediction:specific:' + category + ':' + record.data.resultNumber, record.id);
-      assert.equal(record.data.legacySourcePath, 'SPECIFIC_PREDICTIONS_DETAILED.' + category + '.' + record.data.resultNumber, record.id);
-      assert.doesNotThrow(() => store.validateRecord('Mappings', record), record.id);
+  for (const engineId of ['engine1', 'engine3']) {
+    const engineRecords = records.filter(record => record.engineId === engineId);
+    assert.equal(engineRecords.length, 45, engineId);
+    for (const category of expectedCategories) {
+      const group = engineRecords.filter(record => record.data.legacyCategory === category);
+      assert.equal(group.length, 9, engineId + ':' + category);
+      for (const record of group) {
+        assert.equal(record.data.lookupType, 'legacy-category-result', record.id);
+        assert.equal(record.data.resultNumber >= 1 && record.data.resultNumber <= 9, true, record.id);
+        assert.equal(record.data.predictionId, engineId + ':prediction:specific:' + category + ':' + record.data.resultNumber, record.id);
+        assert.equal(record.data.legacySourcePath, 'SPECIFIC_PREDICTIONS_DETAILED.' + category + '.' + record.data.resultNumber, record.id);
+        assert.doesNotThrow(() => store.validateRecord('Mappings', record), record.id);
+      }
     }
   }
+});
+
+test('all 125 Oraculum question mappings preserve their original question IDs', () => {
+  const records = mappings.filter(record => record.engineId === 'engine3' && record.parentId === 'OREGURAM_QUESTIONS');
+  assert.equal(records.length, 125);
+  for (let id = 1; id <= 125; id++) {
+    const record = records.find(item => item.data.questionId === id);
+    assert.ok(record, 'missing question mapping ' + id);
+    assert.equal(record.data.predictionId, 'engine3:question:' + id);
+    assert.equal(record.data.legacyQuestionId, id);
+    assert.doesNotThrow(() => store.validateRecord('Mappings', record), record.id);
+  }
+  const invalid = { ...records[0], data: { ...records[0].data, predictionId: 'engine1:prediction:1' } };
+  assert.throws(() => store.validateRecord('Mappings', invalid), { message: 'INVALID_OREGURAM_QUESTION_MAPPING' });
 });
 
 test('specific prediction mappings reject invalid or mismatched legacy keys', () => {
