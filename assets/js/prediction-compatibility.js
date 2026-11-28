@@ -37,7 +37,65 @@
       return { overview: payload.overview, detail: payload.detail || '', advice: payload.advice || '' };
     }
 
-    return { getMatrixArcana: getMatrixArcana, getSpecificPrediction: getSpecificPrediction, getDeity: getDeity };
+    function getOreguramQuestion(questionId, adminMode) {
+      var n = Number(questionId);
+      if (!Number.isInteger(n) || n < 1 || n > 125) return null;
+      var record = byId['engine3:question:' + n];
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGURAM_QUESTIONS' || record.status !== 'published') return null;
+      var payload = record.data && record.data.payload;
+      if (!payload || payload.id !== n || typeof payload.text !== 'string') return null;
+      if (adminMode === true) {
+        var adminRecord = byId['engine3:admin-question:' + n];
+        var adminPayload = adminRecord && adminRecord.engineId === 'engine3' && adminRecord.parentId === 'OREGURAM_ADMIN_REPLACEMENTS' && adminRecord.status === 'published' && adminRecord.data && adminRecord.data.payload;
+        if (adminPayload && adminPayload.id === n) return adminPayload;
+      }
+      return payload;
+    }
+
+    function getOreguramEasy(questionId) {
+      var n = Number(questionId);
+      if (!Number.isInteger(n) || n < 1 || n > 32) return null;
+      var record = byId['engine3:easy:' + n];
+      var payload = record && record.engineId === 'engine3' && record.parentId === 'OREGU_EASY' && record.status === 'published' && record.data && record.data.payload;
+      return payload || null;
+    }
+
+    function getOreguramSpecificPrediction(category, resultNumber) {
+      var categories = ['work', 'money', 'health', 'love', 'interest'];
+      var n = Number(resultNumber);
+      if (categories.indexOf(String(category)) < 0 || !Number.isInteger(n) || n < 1 || n > 9) return null;
+      var record = byId['engine3:prediction:specific:' + category + ':' + n];
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SPECIFIC_PREDICTIONS_DETAILED' || record.status !== 'published') return null;
+      var payload = record.data && record.data.payload;
+      return payload && typeof payload.overview === 'string' ? payload : null;
+    }
+
+    function getOreguramResultData(resultNumber) {
+      var n = Number(resultNumber);
+      if (!Number.isInteger(n) || n < 1 || n > 9) return null;
+      var bucketRecord = byId['engine3:bucket:' + n];
+      var symbolRecord = byId['engine3:symbol:' + n];
+      var archetypeRecord = byId['engine3:archetype:' + n];
+      var adviceRecord = byId['engine3:advice:' + n];
+      var bucketLabelRecord = bucketRecord && bucketRecord.data && bucketRecord.data.payload && byId['engine3:bucket-label:' + bucketRecord.data.payload.bucket];
+      var bucket = bucketRecord && bucketRecord.engineId === 'engine3' && bucketRecord.parentId === 'OREGU_BUCKET' && bucketRecord.status === 'published' && bucketRecord.data && bucketRecord.data.payload && bucketRecord.data.payload.bucket;
+      var symbol = symbolRecord && symbolRecord.engineId === 'engine3' && symbolRecord.parentId === 'OREGURAM_SYMBOLS' && symbolRecord.status === 'published' && symbolRecord.data && symbolRecord.data.payload && symbolRecord.data.payload.symbol;
+      var bucketInfo = bucketLabelRecord && bucketLabelRecord.engineId === 'engine3' && bucketLabelRecord.parentId === 'OREGU_BUCKET_LABEL' && bucketLabelRecord.status === 'published' && bucketLabelRecord.data && bucketLabelRecord.data.payload;
+      var archetype = archetypeRecord && archetypeRecord.engineId === 'engine3' && archetypeRecord.parentId === 'OREGU_ARCHETYPE' && archetypeRecord.status === 'published' && archetypeRecord.data && archetypeRecord.data.payload;
+      var advice = adviceRecord && adviceRecord.engineId === 'engine3' && adviceRecord.parentId === 'OREGU_ADVICE' && adviceRecord.status === 'published' && adviceRecord.data && adviceRecord.data.payload && adviceRecord.data.payload.advice;
+      if (!bucket || !symbol || !bucketInfo || !archetype || !advice) return null;
+      return { bucket: bucket, symbol: symbol, bucketInfo: bucketInfo, archetype: archetype, advice: advice };
+    }
+
+    return {
+      getMatrixArcana: getMatrixArcana,
+      getSpecificPrediction: getSpecificPrediction,
+      getDeity: getDeity,
+      getOreguramQuestion: getOreguramQuestion,
+      getOreguramEasy: getOreguramEasy,
+      getOreguramSpecificPrediction: getOreguramSpecificPrediction,
+      getOreguramResultData: getOreguramResultData
+    };
   }
 
   var adapter = {
@@ -50,6 +108,18 @@
     },
     getDeity: function (number) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getDeity(number);
+    },
+    getOreguramQuestion: function (questionId, adminMode) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramQuestion(questionId, adminMode);
+    },
+    getOreguramEasy: function (questionId) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramEasy(questionId);
+    },
+    getOreguramSpecificPrediction: function (category, resultNumber) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramSpecificPrediction(category, resultNumber);
+    },
+    getOreguramResultData: function (resultNumber) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramResultData(resultNumber);
     }
   };
 
