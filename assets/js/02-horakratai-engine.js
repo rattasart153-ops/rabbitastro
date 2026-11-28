@@ -3984,9 +3984,13 @@
     var ascBase = ascInfo ? reduce1(J + ascInfo.order + N) : null;
 
     var questionBank = params.adminMode ? OREGURAM_ADMIN_QUESTIONS : OREGURAM_QUESTIONS;
-    var qObj = null;
-    for (var i = 0; i < questionBank.length; i++) {
-      if (questionBank[i].id === questionId) { qObj = questionBank[i]; break; }
+    var centralAdapter = typeof window !== 'undefined' ? window.RABBITASTRO_PREDICTION_ADAPTER : null;
+    var qObj = centralAdapter && typeof centralAdapter.getOreguramQuestion === 'function'
+      ? centralAdapter.getOreguramQuestion(questionId, !!params.adminMode) : null;
+    if (!qObj) {
+      for (var i = 0; i < questionBank.length; i++) {
+        if (questionBank[i].id === questionId) { qObj = questionBank[i]; break; }
+      }
     }
     if (!qObj) { qObj = questionBank[0]; questionId = qObj.id; }
 
@@ -4010,10 +4014,12 @@
     var R4 = reduce1(multipliedSum);
 
     // ผลคำทำนายใช้รหัสและเกณฑ์ของโหรกระต่ายเท่านั้น
-    var bucket = OREGU_BUCKET[R4] || 'mid';
-    var bucketInfo = OREGU_BUCKET_LABEL[bucket];
-    var archetype = OREGU_ARCHETYPE[R4] || OREGU_ARCHETYPE[8];
-    var advice = OREGU_ADVICE[R4] || OREGU_ADVICE[8];
+    var centralResult = centralAdapter && typeof centralAdapter.getOreguramResultData === 'function'
+      ? centralAdapter.getOreguramResultData(R4) : null;
+    var bucket = centralResult ? centralResult.bucket : (OREGU_BUCKET[R4] || 'mid');
+    var bucketInfo = centralResult ? centralResult.bucketInfo : OREGU_BUCKET_LABEL[bucket];
+    var archetype = centralResult ? centralResult.archetype : (OREGU_ARCHETYPE[R4] || OREGU_ARCHETYPE[8]);
+    var advice = centralResult ? centralResult.advice : (OREGU_ADVICE[R4] || OREGU_ADVICE[8]);
     var directAnswer = qObj[bucket] || qObj.mid;
     var rabbit = RABBITS[R4];
     var behaviorNumber = calcBaseFeature(params || {}).baseCode || 5;
@@ -4024,7 +4030,9 @@
     var ascRabbit = ascBase ? (RABBITS[ascBase] || RABBITS[9]) : null;
     var ascElement = ascBase ? getElement(ascBase) : null;
 
-    var catPred = (SPECIFIC_PREDICTIONS_DETAILED[qObj.cat] && SPECIFIC_PREDICTIONS_DETAILED[qObj.cat][R4])
+    var catPred = centralAdapter && typeof centralAdapter.getOreguramSpecificPrediction === 'function'
+      ? centralAdapter.getOreguramSpecificPrediction(qObj.cat, R4) : null;
+    if (!catPred) catPred = (SPECIFIC_PREDICTIONS_DETAILED[qObj.cat] && SPECIFIC_PREDICTIONS_DETAILED[qObj.cat][R4])
       ? SPECIFIC_PREDICTIONS_DETAILED[qObj.cat][R4] : null;
     var catName = (SHORT_CATEGORIES[qObj.cat] && SHORT_CATEGORIES[qObj.cat].name) || '';
 
@@ -4035,7 +4043,7 @@
       sum: multipliedSum, finalSum: finalSum, questionMultiplier: questionMultiplier, multipliedSum: multipliedSum, R1: R1, R1_sum: R1_sum, R2: R2, R2_sum: R2_sum, R3: R3, R3_sum: R3_sum, R4: R4,
       N: N, D: D, T: T, J: J, Jsum: b.bHour + b.bMin,
       birthPowerName: D_info.name, powerName: dayPowerInfo.name, powerValue: T,
-      symbol: OREGURAM_SYMBOLS[R4] || 'o o o o',
+      symbol: centralResult ? centralResult.symbol : (OREGURAM_SYMBOLS[R4] || 'o o o o'),
       bucket: bucket, bucketInfo: bucketInfo,
       archetype: archetype, advice: modernOreguText(advice), directAnswer: modernOreguText(directAnswer),
       rabbit: rabbit, element: element, relation: relation,
@@ -4045,7 +4053,7 @@
       qLevels: { good: modernOreguText(qObj.good), mid: modernOreguText(qObj.mid), warn: modernOreguText(qObj.warn) },
       catPrediction: catPred, nameRes: namePart.nameRes,
       deep: qObj.selfDepth || OREGU_DEEP[questionId] || OREGU_EXTRA_DEEP[questionId] || null,
-      easy: OREGU_EASY[questionId] || null
+      easy: (centralAdapter && typeof centralAdapter.getOreguramEasy === 'function' ? centralAdapter.getOreguramEasy(questionId) : null) || OREGU_EASY[questionId] || null
     };
   }
 
