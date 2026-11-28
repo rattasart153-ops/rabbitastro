@@ -20,7 +20,7 @@ function extractFunction(name) {
     if (blockComment) { if (ch === '*' && next === '/') { blockComment = false; i++; } continue; }
     if (quote) {
       if (escaped) escaped = false;
-      else if (ch === '\\\\') escaped = true;
+      else if (ch === '\\') escaped = true;
       else if (ch === quote) quote = null;
       continue;
     }
@@ -34,7 +34,6 @@ function extractFunction(name) {
 }
 
 test('published Engine 2 deity and ritual fixture both reach the rendered result', () => {
-  const renderGodResult = vm.runInNewContext('(' + extractFunction('renderGodResult') + ')');
   const ritualFixture = {
     why: 'Central reason',
     bestTime: 'Central best time',
@@ -66,7 +65,8 @@ test('published Engine 2 deity and ritual fixture both reach the rendered result
     setSafeHTML: (element, html) => { element.innerHTML = html; },
     improvePredictionReadability: () => {}
   };
-  const result = renderGodResult.call(context, {
+  const renderGodResult = vm.runInNewContext('(' + extractFunction('renderGodResult') + ')', context);
+  const result = renderGodResult({
     fName: 'Test', fLast: 'User', bDay: '1', bMonth: '1', bYear: '2000'
   }, false);
   assert.equal(result, true);
@@ -87,9 +87,10 @@ test('Engine 2 ritual renderer supports all original ritual detail fields', () =
 });
 
 test('Engine 2 renderer keeps deity interpretation and ritual as separate output sections', () => {
-  const deityCard = source.indexOf("h += '<div class=\\"god-card god-card-main\\">'", source.indexOf('function renderGodResult'));
+  const renderStart = source.indexOf('function renderGodResult');
+  const deityCard = source.indexOf('god-card god-card-main', renderStart);
   const ritualOutput = source.indexOf('h += godRitualHtml(ritual);', deityCard);
-  const conversation = source.indexOf("h += '<div class=\\"pred-block god-conversation-block\\">", deityCard);
+  const conversation = source.indexOf('god-conversation-block', deityCard);
   assert.ok(deityCard !== -1 && ritualOutput > deityCard && conversation > ritualOutput,
     'deity card is followed by ritual details and then deity conversation');
 });
