@@ -21,6 +21,21 @@ function makePublishedFixture() {
       data: { payload: { arcana: n, arcanaName: `Arcana ${n}`, hiddenBelief: 'belief', hiddenNeed: 'need', subconsciousPattern: 'pattern', reflectionPrompt: 'question', integrationGuidance: 'guidance' } }
     });
   }
+  for (let n = 1; n <= 125; n++) {
+    Predictions.push({ id: `engine3:question:${n}`, engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', data: { payload: { id: n, text: `Question ${n}`, topic: 'topic', cat: 'work', good: 'good', mid: 'mid', warn: 'warn' } } });
+  }
+  Predictions.push({ id: 'engine3:admin-question:8', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', data: { payload: { id: 8, text: 'Admin question 8', topic: 'admin', cat: 'interest', good: 'good', mid: 'mid', warn: 'warn' } } });
+  for (let n = 1; n <= 32; n++) Predictions.push({ id: `engine3:easy:${n}`, engineId: 'engine3', parentId: 'OREGU_EASY', status: 'published', data: { payload: { easy: `easy-${n}`, next3: [] } } });
+  for (let n = 1; n <= 9; n++) {
+    Predictions.push({ id: `engine3:bucket:${n}`, engineId: 'engine3', parentId: 'OREGU_BUCKET', status: 'published', data: { payload: { bucket: n === 1 ? 'good' : 'mid' } } });
+    Predictions.push({ id: `engine3:symbol:${n}`, engineId: 'engine3', parentId: 'OREGURAM_SYMBOLS', status: 'published', data: { payload: { symbol: `symbol-${n}` } } });
+    Predictions.push({ id: `engine3:archetype:${n}`, engineId: 'engine3', parentId: 'OREGU_ARCHETYPE', status: 'published', data: { payload: { title: `type-${n}`, detail: 'detail' } } });
+    Predictions.push({ id: `engine3:advice:${n}`, engineId: 'engine3', parentId: 'OREGU_ADVICE', status: 'published', data: { payload: { advice: `advice-${n}` } } });
+  }
+  Predictions.push({ id: 'engine3:bucket-label:good', engineId: 'engine3', parentId: 'OREGU_BUCKET_LABEL', status: 'published', data: { payload: { label: 'good', cls: 'good' } } });
+  Predictions.push({ id: 'engine3:bucket-label:mid', engineId: 'engine3', parentId: 'OREGU_BUCKET_LABEL', status: 'published', data: { payload: { label: 'mid', cls: 'mid' } } });
+  Predictions.push({ id: 'engine3:bucket-label:warn', engineId: 'engine3', parentId: 'OREGU_BUCKET_LABEL', status: 'published', data: { payload: { label: 'warn', cls: 'warn' } } });
+  for (const category of ['work', 'money', 'health', 'love', 'interest']) for (let n = 1; n <= 9; n++) Predictions.push({ id: `engine3:prediction:specific:${category}:${n}`, engineId: 'engine3', parentId: 'SPECIFIC_PREDICTIONS_DETAILED', status: 'published', data: { payload: { overview: `${category}-${n}`, detail: 'detail', advice: 'advice' } } });
   for (let n = 1; n <= 9; n++) {
     Predictions.push({
       id: `engine2:deity:${n}`, engineId: 'engine2', parentId: 'GOD_DATA', status: 'published',
@@ -76,11 +91,39 @@ test('unpublished or incomplete Engine 2 records use the legacy fallback', () =>
   assert.equal(adapter.getDeity(2), null);
 });
 
+test('resolves Engine 3 Oraculum questions, result data, category details and simple guidance', () => {
+  const adapter = adapterModule.create(makePublishedFixture());
+  for (let n = 1; n <= 125; n++) assert.equal(adapter.getOreguramQuestion(n, false).id, n);
+  assert.equal(adapter.getOreguramQuestion(8, true).text, 'Admin question 8');
+  assert.equal(adapter.getOreguramQuestion(0, false), null);
+  assert.equal(adapter.getOreguramEasy(32).easy, 'easy-32');
+  assert.equal(adapter.getOreguramEasy(33), null);
+  assert.equal(adapter.getOreguramSpecificPrediction('love', 9).overview, 'love-9');
+  assert.equal(adapter.getOreguramSpecificPrediction('other', 1), null);
+  const result = adapter.getOreguramResultData(1);
+  assert.equal(result.bucket, 'good');
+  assert.equal(result.symbol, 'symbol-1');
+  assert.equal(result.bucketInfo.label, 'good');
+  assert.equal(result.archetype.title, 'type-1');
+  assert.equal(result.advice, 'advice-1');
+});
+
+test('unpublished Engine 3 records return null so legacy Oraculum data remains the fallback', () => {
+  const adapter = adapterModule.create({ Predictions: [
+    { id: 'engine3:question:1', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'draft', data: { payload: { id: 1, text: 'draft' } } },
+    { id: 'engine3:bucket:1', engineId: 'engine3', parentId: 'OREGU_BUCKET', status: 'draft', data: { payload: { bucket: 'good' } } }
+  ] });
+  assert.equal(adapter.getOreguramQuestion(1, false), null);
+  assert.equal(adapter.getOreguramResultData(1), null);
+});
+
 test('returns null when central records are unavailable so legacy fallback can run', () => {
   const adapter = adapterModule.create({ Predictions: [] });
   assert.equal(adapter.getMatrixArcana(1), null);
   assert.equal(adapter.getSpecificPrediction('work', 1), null);
   assert.equal(adapter.getDeity(1), null);
+  assert.equal(adapter.getOreguramQuestion(1, false), null);
+  assert.equal(adapter.getOreguramResultData(1), null);
 });
 
 test('global adapter reads the latest published runtime without rebuilding the page', () => {
@@ -90,6 +133,8 @@ test('global adapter reads the latest published runtime without rebuilding the p
     assert.equal(adapterModule.getMatrixArcana(22).arcana, 22);
     assert.equal(adapterModule.getSpecificPrediction('interest', 9).overview, 'interest-9');
     assert.equal(adapterModule.getDeity(9).godInfo.name, 'Deity 9');
+    assert.equal(adapterModule.getOreguramQuestion(125, false).id, 125);
+    assert.equal(adapterModule.getOreguramSpecificPrediction('love', 9).overview, 'love-9');
   } finally {
     if (previous === undefined) delete globalThis.RABBITASTRO_PREDICTION_RUNTIME;
     else globalThis.RABBITASTRO_PREDICTION_RUNTIME = previous;
