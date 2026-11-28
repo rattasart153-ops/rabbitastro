@@ -802,8 +802,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function stepsHtml(steps, color) {
     if (!Array.isArray(steps) || !steps.length) return '';
+    // Validate the optional accent before using it; an uninitialized safeColor
+    // caused a ReferenceError whenever Engine 2 rendered a non-empty ritual list.
+    var safeColor = String(color || '');
     if (!/^(#[0-9a-f]{3,8}|[a-z]+|rgba?\([0-9.,% ]+\)|var\(--[a-zA-Z0-9_-]+\))$/i.test(safeColor)) safeColor = '';
-    if (!/^(#[0-9a-f]{3,8}|[a-z]+|rgba?\\([0-9.,% ]+\\)|var\\(--[a-zA-Z0-9_-]+\\))$/i.test(safeColor)) safeColor = '';
     var h = '<ul class="step-list">';
     steps.forEach(function (s) {
       h += '<li>' + (safeColor ? '<b style="color:' + safeColor + ';">◆</b> ' : '◆ ') + sanitizeHTML(s) + '</li>';
