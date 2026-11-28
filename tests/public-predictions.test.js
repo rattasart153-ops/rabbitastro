@@ -15,6 +15,7 @@ test('public prediction endpoint exposes only published allowlisted Engine 1, En
     { id: 'e2-deity', engineId: 'engine2', parentId: 'GOD_DATA', status: 'published', title: 'Deity', content: '', data: { payload: { rabbitNumber: 1, godInfo: { name: 'Deity' }, godRitual: {} }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e2-wrong-parent', engineId: 'engine2', parentId: 'OTHER', status: 'published', title: 'Wrong', content: '', data: { payload: {} } },
     { id: 'e3-question', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', title: 'Question', content: '', data: { payload: { id: 1, text: 'Question' }, secret: 'hidden' }, history: [{ version: 1 }] },
+    { id: 'e3-category', engineId: 'engine3', parentId: 'SHORT_CATEGORIES', status: 'published', title: 'Category', content: '', data: { payload: { name: 'love' } } },
     { id: 'e3-admin', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', title: 'Admin only', content: '', data: { payload: {} } },
     { id: 'e3-wrong-parent', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } }
   ] }; } };
@@ -26,12 +27,13 @@ test('public prediction endpoint exposes only published allowlisted Engine 1, En
   const res = { statusCode: 200, headers, payload: null, setHeader(k,v){headers[k]=v;}, status(c){this.statusCode=c;return this;}, json(v){this.payload=v;return this;} };
   await handler({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question']);
+  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question', 'e3-category']);
   assert.equal(res.payload.runtime.Predictions[1].data.payload.godInfo.name, 'Deity');
   assert.equal(res.payload.runtime.Predictions[1].data.secret, undefined);
   assert.equal(res.payload.runtime.Predictions[1].history, undefined);
   assert.equal(res.payload.runtime.Predictions[2].data.payload.text, 'Question');
   assert.equal(res.payload.runtime.Predictions[2].data.secret, undefined);
+  assert.equal(res.payload.runtime.Predictions[3].data.payload.name, 'love');
   assert.match(headers['Cache-Control'], /s-maxage=60/);
 });
 
