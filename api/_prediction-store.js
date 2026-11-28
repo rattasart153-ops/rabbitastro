@@ -11,6 +11,7 @@ const COLLECTIONS = {
   Topics: "topics.json",
   Variables: "variables.json",
   Predictions: "predictions.json",
+  Engine3Predictions: "engine3-predictions.json",
   Rules: "rules.json",
   Mappings: "mappings.json"
 };
@@ -163,8 +164,27 @@ function validateRecord(collection, record) {
   }
 }
 
+async function readPredictionRecords() {
+  const pairs = await Promise.all([readCollection("Predictions"), readCollection("Engine3Predictions")]);
+  return pairs[0].records.concat(pairs[1].records);
+}
+
+async function readStorageCollection(collection, id, record) {
+  if (collection !== "Predictions") return { collection, current: await readCollection(collection) };
+  if (record && record.engineId === "engine3") {
+    return { collection: "Engine3Predictions", current: await readCollection("Engine3Predictions") };
+  }
+  const primary = await readCollection("Predictions");
+  if (primary.records.some((item) => item.id === id)) return { collection: "Predictions", current: primary };
+  const engine3 = await readCollection("Engine3Predictions");
+  if (engine3.records.some((item) => item.id === id)) return { collection: "Engine3Predictions", current: engine3 };
+  throw new Error("RECORD_NOT_FOUND");
+}
+
 async function list(collection, engineId) {
-  const result = await readCollection(collection);
+  const result = collection === "Predictions"
+    ? { records: await readPredictionRecords() }
+    : await readCollection(collection);
   let records = result.records;
   if (engineId) records = records.filter((record) => record.engineId === engineId);
   records.sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0) || String(a.name || "").localeCompare(String(b.name || "")));
@@ -177,7 +197,8 @@ async function list(collection, engineId) {
 
 async function save(collection, record, actor) {
   if (!record || typeof record !== "object" || Array.isArray(record) || JSON.stringify(record).length > 45000) throw new Error("INVALID_RECORD");
-  const current = await readCollection(collection);
+  const storageCollection = collection === "Predictions" && record.engineId === "engine3" ? "Engine3Predictions" : collection;
+  const current = await readCollection(storageCollection);
   const index = current.records.findIndex((item) => item.id === record.id);
   const old = index >= 0 ? current.records[index] : null;
   const normalized = cleanRecord(record, old, actor);
@@ -185,24 +206,28 @@ async function save(collection, record, actor) {
   const next = current.records.slice();
   if (index >= 0) next[index] = normalized;
   else next.push(normalized);
-  await writeCollection(collection, current, next, (old ? "Update " : "Create ") + collection + " record " + normalized.id);
+  await writeCollection(storageCollection, current, next, (old ? "Update " : "Create ") + collection + " record " + normalized.id);
   const output = Object.assign({}, normalized);
   delete output.history;
   return output;
 }
 
 async function archive(collection, id, actor) {
-  const current = await readCollection(collection);
+  const resolved = await readStorageCollection(collection, id);
+  const storageCollection = resolved.collection;
+  const current = resolved.current;
   const index = current.records.findIndex((item) => item.id === id);
   if (index < 0) throw new Error("RECORD_NOT_FOUND");
   const next = current.records.slice();
   next[index] = cleanRecord(Object.assign({}, next[index], { status: "archived" }), next[index], actor);
-  await writeCollection(collection, current, next, "Archive " + collection + " record " + id);
+  await writeCollection(storageCollection, current, next, "Archive " + collection + " record " + id);
   return { ok: true, id };
 }
 
 async function publish(collection, id, actor) {
-  const current = await readCollection(collection);
+  const resolved = await readStorageCollection(collection, id);
+  const storageCollection = resolved.collection;
+  const current = resolved.current;
   const index = current.records.findIndex((item) => item.id === id);
   if (index < 0) throw new Error("RECORD_NOT_FOUND");
   const target = current.records[index];
@@ -213,8 +238,8 @@ async function publish(collection, id, actor) {
     const isAgeCycleProfile = collection === "Rules" &&
       (target.parentId === "AGE_CYCLE_PROFILE" || data.ruleType === "AGE_CYCLE_PROFILE");
     if (!isAgeCycleProfile) {
-      const predictions = await readCollection("Predictions");
-      const linked = predictions.records.find((item) => item.id === data.predictionId);
+      const predictions = await readPredictionRecords();
+      const linked = predictions.find((item) => item.id === data.predictionId);
       if (!linked || linked.engineId !== target.engineId || linked.status !== "published") throw new Error("PUBLISHED_PREDICTION_REQUIRED");
     }
     validateRecord(collection, target);
@@ -222,14 +247,15 @@ async function publish(collection, id, actor) {
   const next = current.records.slice();
   next[index] = cleanRecord(Object.assign({}, target, { status: "published" }), target, actor);
   next[index].status = "published";
-  await writeCollection(collection, current, next, "Publish " + collection + " record " + id);
+  await writeCollection(storageCollection, current, next, "Publish " + collection + " record " + id);
   const output = Object.assign({}, next[index]);
   delete output.history;
   return output;
 }
 
 async function history(collection, id) {
-  const current = await readCollection(collection);
+  const resolved = await readStorageCollection(collection, id);
+  const current = resolved.current;
   const record = current.records.find((item) => item.id === id);
   if (!record) throw new Error("RECORD_NOT_FOUND");
   const versions = (Array.isArray(record.history) ? record.history : []).map((item) => ({
@@ -248,7 +274,9 @@ async function history(collection, id) {
 }
 
 async function rollback(collection, id, version, actor) {
-  const current = await readCollection(collection);
+  const resolved = await readStorageCollection(collection, id);
+  const storageCollection = resolved.collection;
+  const current = resolved.current;
   const index = current.records.findIndex((item) => item.id === id);
   if (index < 0) throw new Error("RECORD_NOT_FOUND");
   const target = current.records[index];
@@ -281,8 +309,8 @@ async function rollback(collection, id, version, actor) {
     const isAgeCycleProfile = collection === "Rules" &&
       (normalized.parentId === "AGE_CYCLE_PROFILE" || data.ruleType === "AGE_CYCLE_PROFILE");
     if (!isAgeCycleProfile) {
-      const predictions = await readCollection("Predictions");
-      const linked = predictions.records.find((item) => item.id === data.predictionId);
+      const predictions = await readPredictionRecords();
+      const linked = predictions.find((item) => item.id === data.predictionId);
       if (!linked || linked.engineId !== normalized.engineId || linked.status !== "published") {
         throw new Error("PUBLISHED_PREDICTION_REQUIRED");
       }
@@ -292,7 +320,7 @@ async function rollback(collection, id, version, actor) {
 
   const next = current.records.slice();
   next[index] = normalized;
-  await writeCollection(collection, current, next, "Rollback " + collection + " record " + id + " to version " + version);
+  await writeCollection(storageCollection, current, next, "Rollback " + collection + " record " + id + " to version " + version);
   const output = Object.assign({}, normalized);
   delete output.history;
   return { record: output, rolledBackFrom: Number(version) };
