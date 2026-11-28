@@ -4034,7 +4034,9 @@
       ? centralAdapter.getOreguramSpecificPrediction(qObj.cat, R4) : null;
     if (!catPred) catPred = (SPECIFIC_PREDICTIONS_DETAILED[qObj.cat] && SPECIFIC_PREDICTIONS_DETAILED[qObj.cat][R4])
       ? SPECIFIC_PREDICTIONS_DETAILED[qObj.cat][R4] : null;
-    var catName = (SHORT_CATEGORIES[qObj.cat] && SHORT_CATEGORIES[qObj.cat].name) || '';
+    var centralCategory = centralAdapter && typeof centralAdapter.getOreguramCategory === 'function'
+      ? centralAdapter.getOreguramCategory(qObj.cat) : null;
+    var catName = (centralCategory && centralCategory.name) || (SHORT_CATEGORIES[qObj.cat] && SHORT_CATEGORIES[qObj.cat].name) || '';
 
     return {
       questionId: questionId,
