@@ -8,13 +8,15 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'api', 'public-predictions.js'), 'utf8');
 
-test('public prediction endpoint exposes only published allowlisted Engine 1 and Engine 2 records', async () => {
+test('public prediction endpoint exposes only published allowlisted Engine 1, Engine 2 and Engine 3 records', async () => {
   const store = { async runtime() { return { Predictions: [
     { id: 'e1-matrix', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Arcana', content: '', data: { payload: { arcana: 1 }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e1-draft', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
     { id: 'e2-deity', engineId: 'engine2', parentId: 'GOD_DATA', status: 'published', title: 'Deity', content: '', data: { payload: { rabbitNumber: 1, godInfo: { name: 'Deity' }, godRitual: {} }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e2-wrong-parent', engineId: 'engine2', parentId: 'OTHER', status: 'published', title: 'Wrong', content: '', data: { payload: {} } },
-    { id: 'e3', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } }
+    { id: 'e3-question', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', title: 'Question', content: '', data: { payload: { id: 1, text: 'Question' }, secret: 'hidden' }, history: [{ version: 1 }] },
+    { id: 'e3-admin', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', title: 'Admin only', content: '', data: { payload: {} } },
+    { id: 'e3-wrong-parent', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } }
   ] }; } };
   const module = { exports: {} };
   const handler = vm.runInNewContext('(function(require, module) { ' + source + '\n; return module.exports; })', {})(
@@ -24,10 +26,12 @@ test('public prediction endpoint exposes only published allowlisted Engine 1 and
   const res = { statusCode: 200, headers, payload: null, setHeader(k,v){headers[k]=v;}, status(c){this.statusCode=c;return this;}, json(v){this.payload=v;return this;} };
   await handler({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity']);
+  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question']);
   assert.equal(res.payload.runtime.Predictions[1].data.payload.godInfo.name, 'Deity');
   assert.equal(res.payload.runtime.Predictions[1].data.secret, undefined);
   assert.equal(res.payload.runtime.Predictions[1].history, undefined);
+  assert.equal(res.payload.runtime.Predictions[2].data.payload.text, 'Question');
+  assert.equal(res.payload.runtime.Predictions[2].data.secret, undefined);
   assert.match(headers['Cache-Control'], /s-maxage=60/);
 });
 
