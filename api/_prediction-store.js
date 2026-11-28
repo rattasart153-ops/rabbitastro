@@ -125,14 +125,13 @@ function validateRecord(collection, record) {
   if (collection === "Rules" || collection === "Mappings") {
     const data = record.data || {};
     if (collection === "Mappings" && record.parentId === "SPECIFIC_PREDICTIONS_DETAILED") {
-      // Legacy Engine 1 specific predictions are addressed by category + result number,
-      // not by a slot/feature. Validate that legacy key and its target stay in sync.
+      // Engine 1 and Engine 3 retain independent category/result payload IDs.
       const categories = new Set(["work", "money", "health", "love", "interest"]);
       const category = data.legacyCategory;
       const number = data.resultNumber;
-      const expectedId = "engine1:prediction:specific:" + category + ":" + number;
+      const expectedId = record.engineId + ":prediction:specific:" + category + ":" + number;
       const expectedPath = "SPECIFIC_PREDICTIONS_DETAILED." + category + "." + number;
-      if (record.engineId !== "engine1" ||
+      if (!["engine1", "engine3"].includes(record.engineId) ||
           data.lookupType !== "legacy-category-result" ||
           !categories.has(category) ||
           !Number.isInteger(number) || number < 1 || number > 9 ||
@@ -140,6 +139,18 @@ function validateRecord(collection, record) {
           data.legacySourcePath !== expectedPath ||
           data.adapterRequired !== true) {
         throw new Error("INVALID_SPECIFIC_PREDICTION_MAPPING");
+      }
+      return;
+    }
+    if (collection === "Mappings" && record.parentId === "OREGURAM_QUESTIONS") {
+      const number = data.questionId;
+      if (record.engineId !== "engine3" ||
+          data.lookupType !== "legacy-question-id" ||
+          !Number.isInteger(number) || number < 1 || number > 125 ||
+          data.predictionId !== "engine3:question:" + number ||
+          data.legacyQuestionId !== number ||
+          data.adapterRequired !== true) {
+        throw new Error("INVALID_OREGURAM_QUESTION_MAPPING");
       }
       return;
     }
