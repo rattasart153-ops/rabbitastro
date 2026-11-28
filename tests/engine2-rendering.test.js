@@ -100,6 +100,6 @@ test('stepsHtml safely renders ritual steps with and without a valid accent colo
     sanitizeHTML: (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   });
   assert.match(helper(['ถวายดอกไม้', 'สวดมนต์'], '#9a3412'), /color:#9a3412/);
-  assert.match(helper(['ขั้นตอนปกติ'], 'not-a-color'), /<li>◆ ขั้นตอนปกติ<\\/li>/);
+  assert.match(helper(['ขั้นตอนปกติ'], 'not-a-color'), /<li>◆ ขั้นตอนปกติ<\/li>/);
   assert.equal(helper([], '#9a3412'), '');
 });
