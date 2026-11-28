@@ -47,7 +47,7 @@
       if (adminMode === true) {
         var adminRecord = byId['engine3:admin-question:' + n];
         var adminPayload = adminRecord && adminRecord.engineId === 'engine3' && adminRecord.parentId === 'OREGURAM_ADMIN_REPLACEMENTS' && adminRecord.status === 'published' && adminRecord.data && adminRecord.data.payload;
-        if (adminPayload && adminPayload.id === n) return adminPayload;
+        return adminPayload && adminPayload.id === n ? adminPayload : null;
       }
       return payload;
     }
