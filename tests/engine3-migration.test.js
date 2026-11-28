@@ -6,11 +6,12 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.join(__dirname, '..');
-const predictions = JSON.parse(fs.readFileSync(path.join(root, 'data/predictions/predictions.json'), 'utf8'));
+const predictions = JSON.parse(fs.readFileSync(path.join(root, 'data/predictions/engine3-predictions.json'), 'utf8'));
+const adminPredictions = JSON.parse(fs.readFileSync(path.join(root, 'data/predictions/engine3-admin-predictions.json'), 'utf8'));
 const mappings = JSON.parse(fs.readFileSync(path.join(root, 'data/predictions/mappings.json'), 'utf8'));
 
 function byParent(parentId) {
-  return predictions.records.filter(record => record.engineId === 'engine3' && record.parentId === parentId);
+  return predictions.records.concat(adminPredictions.records).filter(record => record.engineId === 'engine3' && record.parentId === parentId);
 }
 
 test('Engine 3 migrates all 125 original questions and 10 separate Admin replacements as drafts', () => {
@@ -18,6 +19,8 @@ test('Engine 3 migrates all 125 original questions and 10 separate Admin replace
   const adminQuestions = byParent('OREGURAM_ADMIN_REPLACEMENTS');
   assert.equal(questions.length, 125);
   assert.equal(adminQuestions.length, 10);
+  assert.equal(adminPredictions.collection, 'Engine3AdminPredictions');
+  assert.equal(predictions.collection, 'Engine3Predictions');
   for (let id = 1; id <= 125; id++) {
     const record = questions.find(item => item.id === 'engine3:question:' + id);
     assert.ok(record, 'missing question ' + id);
