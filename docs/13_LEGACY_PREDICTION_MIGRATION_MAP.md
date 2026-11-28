@@ -1,7 +1,7 @@
 # Legacy Prediction Migration Map
 
 Branch: `test-matrix-of-destiny-rhd` only  
-Status: Engine 1 and Engine 2 content have been copied into unpublished JSON drafts; Engines 3–4 have not been migrated in this pass.
+Status: Engine 1, Engine 2, and Engine 3 content have been copied into unpublished JSON drafts; Engine 4 has not yet been migrated.
 
 ## Non-negotiable migration rules
 
@@ -97,7 +97,7 @@ The exact IDs must be confirmed against every legacy lookup before import. Do no
 - Added `assets/js/prediction-compatibility.js`. The main app loads the endpoint at startup and exposes lookup helpers for Matrix Arcana 1–22 and the 45 Engine 1 category/result combinations.
 - Updated `assets/js/07-matrix-of-destiny.js` so `getArcana()` prefers the central structured subconscious payload (hidden belief, hidden need, subconscious pattern, reflection prompt and integration guidance), while retaining the original Arcana array as fallback.
 - Updated `assets/js/04-ui-renderers.js` so Matrix output reads those structured fields and turns them into the four existing reading sections. The language is exploratory, not diagnostic or deterministic.
-- Updated only Engine 1 monthly and 7-day specific-prediction lookups in `assets/js/02-horakratai-engine.js` to prefer published central records. Engine 3 Oraculum's direct legacy lookup remains unchanged.
+- At the Engine 1 migration stage, only Engine 1 monthly and 7-day lookups preferred published central records; Engine 3 was migrated in a later pass documented below.
 - Added `tests/prediction-compatibility.test.js`; local Node test run: 4 tests covering 22 Arcana, 45 specific predictions, missing-data fallback and runtime refresh.
 - No formulas/calculation functions were changed. All 67 migrated records and their mappings remain Draft; therefore the public endpoint currently returns no migrated content until an administrator publishes records. No production publish or manual deployment was performed. The branch's Vercel status check reported success; no browser smoke test was performed.
 - Browser/Preview parity testing remains pending because this work was kept on the test branch without a live deployment.
