@@ -118,6 +118,10 @@ test('unpublished Engine 3 records return null so legacy Oraculum data remains t
   ] });
   assert.equal(adapter.getOreguramQuestion(1, false), null);
   assert.equal(adapter.getOreguramResultData(1), null);
+  const publishedBaseOnly = adapterModule.create({ Predictions: [
+    { id: 'engine3:question:8', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', data: { payload: { id: 8, text: 'Main question' } } }
+  ] });
+  assert.equal(publishedBaseOnly.getOreguramQuestion(8, true), null, 'Admin legacy replacement remains the fallback until its override is published');
 });
 
 test('returns null when central records are unavailable so legacy fallback can run', () => {
