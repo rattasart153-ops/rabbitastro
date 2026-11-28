@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
   try {
     const runtime = await store.runtime();
     const allowedEngine1Parents = new Set(["MATRIX_ARCANA", "SPECIFIC_PREDICTIONS_DETAILED"]);
-    const allowedEngine3Parents = new Set(["OREGURAM_QUESTIONS", "OREGU_EASY", "OREGURAM_SYMBOLS", "OREGU_BUCKET", "OREGU_BUCKET_LABEL", "OREGU_ARCHETYPE", "OREGU_ADVICE", "SPECIFIC_PREDICTIONS_DETAILED"]);
+    const allowedEngine3Parents = new Set(["OREGURAM_QUESTIONS", "SHORT_CATEGORIES", "OREGU_EASY", "OREGURAM_SYMBOLS", "OREGU_BUCKET", "OREGU_BUCKET_LABEL", "OREGU_ARCHETYPE", "OREGU_ADVICE", "SPECIFIC_PREDICTIONS_DETAILED"]);
     const predictions = (runtime.Predictions || [])
       .filter((record) =>
         record.status === "published" && (
