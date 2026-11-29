@@ -108,6 +108,7 @@
       if (!Number.isInteger(n) || n < 1 || n > 9) return null;
       var record = byId['engine3:arch-deep:' + n];
       if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_ARCH_DEEP' || !isAvailable(record)) return null;
+      if (record.data && record.data.payload) activateRenderBlocks(record);
       return record.data && record.data.payload ? record.data.payload : null;
     }
 
@@ -143,6 +144,7 @@
     function getEngine4Record(id, parentId) {
       var record = byId[id];
       if (!record || record.engineId !== 'engine4' || record.parentId !== parentId || !isAvailable(record)) return null;
+      if (record.data && record.data.payload) activateRenderBlocks(record);
       return record.data && record.data.payload ? record.data.payload : null;
     }
     function getTarotMajor(number) {
