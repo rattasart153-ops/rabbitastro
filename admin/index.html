@@ -320,7 +320,7 @@
             <div class="prediction-fields">
               <p class="muted prediction-help">แก้ไขได้ด้วยข้อความธรรมดาเท่านั้น ระบบจะเก็บรหัส เงื่อนไข สูตรคำนวณ และข้อมูลเชื่อมโยงไว้เบื้องหลังโดยอัตโนมัติ</p>
               <input id="predictionEngineField" type="hidden" value="engine1">
-              <input id="predictionNameField" type="hidden">
+              <label>ชื่ออ้างอิง <input id="predictionNameField" maxlength="200" placeholder="พิมพ์ชื่อข้อมูล"></label>
               <input id="predictionParentField" type="hidden">
               <input id="predictionPriorityField" type="hidden" value="100">
               <input id="predictionSortOrderField" type="hidden" value="100">
@@ -332,7 +332,7 @@
               <label>ข้อความหลัก <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์ข้อความที่ต้องการให้แสดง"></textarea></label>
               <section class="render-block-manager">
                 <div class="render-block-manager-heading"><strong>ข้อความแต่ละส่วนที่แสดงบนหน้าเว็บ</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนข้อความ</button></div>
-                <p class="muted">แต่ละส่วนแก้ไขได้ด้วยข้อความธรรมดา สามารถเพิ่ม ลบ ซ่อน หรือปรับสีของกล่องได้ โดยไม่ต้องแตะโค้ดหรือข้อมูลระบบ</p>
+                <p class="muted">ข้อมูลแต่ละหัวข้อจะแสดงเป็นช่องข้อความธรรมดา สามารถแก้ไขข้อความ เพิ่มหรือลบส่วนที่แสดง และเลือกซ่อนส่วนจากหน้า Main ได้</p>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
               </section>
             </div>
