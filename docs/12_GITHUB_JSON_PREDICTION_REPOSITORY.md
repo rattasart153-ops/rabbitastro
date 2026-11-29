@@ -38,11 +38,13 @@ After adding or changing environment variables, redeploy the Preview deployment.
 
 ## API behavior
 
-- `POST /api/admin` proxies only authentication actions to Apps Script.
-- Prediction list/save/archive/publish/history/rollback actions are handled by `api/_prediction-store.js` and GitHub Contents API.
+- `POST /api/admin` proxies Admin login/session actions to Apps Script and handles authenticated prediction-management actions.
+- `POST /api/admin` with `action: "predictionSave"` saves prediction edits as `draft` in GitHub, even when the prior version was Published. Saving never publishes content.
+- `POST /api/admin` with `action: "predictionPublish"` is a separate Full Admin-only action that promotes the selected Draft to `published`.
+- `GET /api/public-predictions` is the Main Website read endpoint. It returns only Published records from the allowlisted content groups across Engines 1–4, strips internal history/metadata, and uses no-store caching so the next page load reads the current GitHub version.
+- `GET /api/predictions` validates the Admin session through Apps Script and returns the Admin runtime, including Draft records for Admin preview.
+- Both Full Admin and Read-Only Admin can list records. Only Full Admin can save, archive, publish, or roll back.
 - Each write includes the current file SHA. A stale SHA returns a conflict response rather than overwriting another administrator's newer change.
-- Full Admin can mutate collections. Read-Only Admin can list records but cannot mutate them.
-- `GET /api/predictions` validates the Admin session through Apps Script and returns only published content plus active Engines, Features, and Variables.
 - The browser never receives the GitHub token.
 
 ## Immutable originals and version snapshots
