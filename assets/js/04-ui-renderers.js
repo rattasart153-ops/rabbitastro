@@ -2871,6 +2871,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.RABBITASTRO_ADMIN_MODE === true) {
       var categoryDetail = res.catPrediction || {};
       var deepDetail = res.deep || {};
+      var archDeep = res.archDeep || {};
       h += '<div class="pred-block" style="background:#f0f9ff;border-color:#bae6fd;border-left:5px solid #0284c7;">';
       h += '<h4 style="color:#075985;">📚 วิเคราะห์แนวโน้มและแนวทางปฏิบัติ · รายละเอียดสำหรับ Admin</h4>';
       h += '<div class="pred-section-item"><b>1. ภาพรวมแนวโน้มของเรื่องนี้</b><br/>' + warmOreguramText(categoryDetail.overview || res.directAnswer || '-') + '</div>';
@@ -2879,6 +2880,11 @@ document.addEventListener("DOMContentLoaded", function () {
       h += '<div class="pred-section-item"><b>4. จังหวะเวลาและสัญญาณที่ควรติดตาม</b><br/>' + warmOreguramText(deepDetail.timing || 'ติดตามความคืบหน้าจากเหตุการณ์จริง และประเมินสถานการณ์เป็นระยะ') + (deepDetail.sign ? '<br/><b>สัญญาณประกอบ:</b> ' + warmOreguramText(deepDetail.sign) : '') + '</div>';
       h += '<div class="pred-section-item"><b>5. สิ่งที่ควรลงมือทำ</b><br/>' + warmOreguramText(categoryDetail.advice || deepDetail.action || res.advice || 'แบ่งเรื่องที่ต้องจัดการเป็นขั้นตอน และเริ่มจากสิ่งที่ควบคุมได้') + '</div>';
       h += '<div class="pred-section-item"><b>6. ข้อควรระวัง</b><br/>' + warmOreguramText(deepDetail.caution || 'อย่าด่วนสรุปจากข้อมูลเพียงด้านเดียว ควรตรวจสอบรายละเอียดก่อนลงมือ') + '</div>';
+      if (archDeep.deepen) h += '<div class="pred-section-item"><b>7. มุมมองเชิงลึกจากรหัสกระต่าย</b><br/>' + warmOreguramText(archDeep.deepen) + '</div>';
+      if (archDeep.timeline) h += '<div class="pred-section-item"><b>จังหวะที่ควรติดตาม</b><br/>' + warmOreguramText(archDeep.timeline) + '</div>';
+      var archAction = res.bucket === 'good' ? archDeep.goodBoost : (res.bucket === 'warn' ? archDeep.warnFix : archDeep.midBoost);
+      if (archAction || archDeep.boost) h += '<div class="pred-section-item"><b>แนวทางต่อยอด</b><br/>' + warmOreguramText(archAction || archDeep.boost) + '</div>';
+      if (archDeep.avoid) h += '<div class="pred-section-item"><b>สิ่งที่ควรหลีกเลี่ยง</b><br/>' + warmOreguramText(archDeep.avoid) + '</div>';
       h += '<div class="pred-section-item" style="font-size:12px;color:var(--text-muted);">รายละเอียดนี้อ้างอิงจากหมวดคำถาม รหัสคำทำนาย และข้อมูลประกอบที่ระบบคำนวณได้ ควรใช้เป็นแนวทางพิจารณาร่วมกับข้อเท็จจริง โดยเฉพาะเรื่องสุขภาพ กฎหมาย และการเงิน</div>';
       h += '</div>';
     }
