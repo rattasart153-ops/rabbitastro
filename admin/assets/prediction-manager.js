@@ -96,7 +96,9 @@
       return;
     }
     if(typeof value==="object"){Object.keys(value).forEach(function(key){flattenPayload(value[key],path?path+"."+key:key,output);});return;}
-    if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
+    var leaf=String(path||"").split(".").pop();
+    if(["id","number","rabbitNumber","cat","group","suit","rank"].indexOf(leaf)>=0)return;
+    if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
   }
   function blocksForRecord(record) {
     var data=record&&record.data||{};
