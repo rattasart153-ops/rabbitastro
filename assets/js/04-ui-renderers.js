@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
       wrap.appendChild(card);
     });
     resultsBox.appendChild(wrap);
+    window.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
   }
 
   // ปรับภาษาคำทำนายของทุก Engine ให้เป็นภาษาคนที่อ่านง่าย อบอุ่น และเข้าใจได้ทันที
