@@ -161,6 +161,82 @@ async function preserveBeforeMutation(collection, current, record, reason) {
   if (record) await preserveRecordVersion(collection, record, reason);
 }
 
+async function readArchivedVersions(collection, id) {
+  const cfg = config();
+  const idHash = crypto.createHash("sha256").update(String(id)).digest("hex").slice(0, 24);
+  const directory = ROOT + "history/" + collection.toLowerCase() + "/" + idHash;
+  let entries;
+  try {
+    entries = await github(contentApiPath(directory) + "?ref=" + encodeURIComponent(cfg.branch));
+  } catch (error) {
+    if (error.status === 404) return [];
+    throw error;
+  }
+  if (!Array.isArray(entries)) return [];
+  const files = entries.filter((entry) => entry && entry.type === "file" && /^v\\d+\\.json$/.test(entry.name || ""))
+    .sort((a, b) => String(b.name).localeCompare(String(a.name)))
+    .slice(0, 100);
+  const versions = await Promise.all(files.map(async (entry) => {
+    const data = await github(contentApiPath(directory + "/" + entry.name) + "?ref=" + encodeURIComponent(cfg.branch));
+    if (data.type !== "file" || !data.content) return null;
+    const snapshot = JSON.parse(Buffer.from(data.content.replace(/\\n/g, ""), "base64").toString("utf8"));
+    if (!snapshot || !snapshot.record || !Number.isFinite(Number(snapshot.version))) return null;
+    return {
+      version: Number(snapshot.version),
+      createdAt: snapshot.record.updatedAt || snapshot.record.createdAt,
+      updatedBy: snapshot.record.updatedBy,
+      record: snapshot.record
+    };
+  }));
+  return versions.filter(Boolean);
+}
+
+async function readArchivedVersion(collection, id, version) {
+  const cfg = config();
+  const idHash = crypto.createHash("sha256").update(String(id)).digest("hex").slice(0, 24);
+  const path = ROOT + "history/" + collection.toLowerCase() + "/" + idHash +
+    "/v" + String(Math.max(1, Number(version) || 1)).padStart(4, "0") + ".json";
+  let data;
+  try {
+    data = await github(contentApiPath(path) + "?ref=" + encodeURIComponent(cfg.branch));
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+  if (data.type !== "file" || !data.content) return null;
+  const snapshot = JSON.parse(Buffer.from(data.content.replace(/\\n/g, ""), "base64").toString("utf8"));
+  return snapshot && snapshot.record ? snapshot.record : null;
+}
+
+function collectRecordVersions(record, archived) {
+  const versionsByNumber = new Map();
+  (Array.isArray(record.history) ? record.history : []).forEach((item) => {
+    if (item && Number.isFinite(Number(item.version))) {
+      versionsByNumber.set(Number(item.version), {
+        version: Number(item.version),
+        createdAt: item.updatedAt || item.createdAt,
+        updatedBy: item.updatedBy,
+        record: item
+      });
+    }
+  });
+  (archived || []).forEach((item) => {
+    if (item && Number.isFinite(Number(item.version)) && !versionsByNumber.has(Number(item.version))) {
+      versionsByNumber.set(Number(item.version), item);
+    }
+  });
+  const current = Object.assign({}, record);
+  delete current.history;
+  const currentVersion = Number(record.version || 1);
+  versionsByNumber.delete(currentVersion);
+  return [{
+    version: currentVersion,
+    createdAt: record.updatedAt || record.createdAt,
+    updatedBy: record.updatedBy,
+    record: current
+  }].concat(Array.from(versionsByNumber.values()).sort((a, b) => b.version - a.version)).slice(0, 100);
+}
+
 function cleanRecord(record, old, actor) {
   const now = new Date().toISOString();
   const id = String(record.id || (crypto.randomUUID ? crypto.randomUUID() : "rec-" + Date.now() + "-" + Math.random().toString(16).slice(2)));
@@ -361,19 +437,8 @@ async function history(collection, id) {
   const current = resolved.current;
   const record = current.records.find((item) => item.id === id);
   if (!record) throw new Error("RECORD_NOT_FOUND");
-  const versions = (Array.isArray(record.history) ? record.history : []).map((item) => ({
-    version: item.version,
-    createdAt: item.updatedAt || item.createdAt,
-    updatedBy: item.updatedBy,
-    record: item
-  }));
-  versions.unshift({
-    version: record.version,
-    createdAt: record.updatedAt || record.createdAt,
-    updatedBy: record.updatedBy,
-    record: Object.assign({}, record, { history: undefined })
-  });
-  return versions.sort((a, b) => Number(b.version || 0) - Number(a.version || 0)).slice(0, 100);
+  const archived = await readArchivedVersions(resolved.collection, id);
+  return collectRecordVersions(record, archived);
 }
 
 async function rollback(collection, id, version, actor) {
@@ -383,21 +448,13 @@ async function rollback(collection, id, version, actor) {
   const index = current.records.findIndex((item) => item.id === id);
   if (index < 0) throw new Error("RECORD_NOT_FOUND");
   const target = current.records[index];
-  const versions = (Array.isArray(target.history) ? target.history : []).map((item) => ({
-    version: item.version,
-    createdAt: item.updatedAt || item.createdAt,
-    updatedBy: item.updatedBy,
-    record: item
-  }));
-  const currentVersion = Object.assign({}, target);
-  delete currentVersion.history;
-  versions.unshift({
-    version: target.version,
-    createdAt: target.updatedAt || target.createdAt,
-    updatedBy: target.updatedBy,
-    record: currentVersion
-  });
-  const selected = versions.find((item) => Number(item.version) === Number(version));
+  const archived = await readArchivedVersions(storageCollection, id);
+  const versions = collectRecordVersions(target, archived);
+  let selected = versions.find((item) => Number(item.version) === Number(version));
+  if (!selected) {
+    const archivedRecord = await readArchivedVersion(storageCollection, id, version);
+    if (archivedRecord) selected = { version: Number(version), record: archivedRecord };
+  }
   if (!selected || !selected.record) throw new Error("VERSION_NOT_FOUND");
 
   const restored = Object.assign({}, selected.record, { id });
