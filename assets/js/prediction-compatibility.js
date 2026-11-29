@@ -4,7 +4,12 @@
 })(typeof window !== 'undefined' ? window : this, function (root) {
   'use strict';
 
-  function create(runtime) {
+  function create(runtime, adminMode) {
+    var allowDrafts = adminMode === true;
+    function isAvailable(record) {
+      return !!record && (record.status === 'published' || (allowDrafts && record.status === 'draft'));
+    }
+
     var predictions = runtime && Array.isArray(runtime.Predictions) ? runtime.Predictions : [];
     var byId = Object.create(null);
     predictions.forEach(function (record) { if (record && record.id) byId[record.id] = record; });
@@ -46,8 +51,9 @@
       if (!payload || payload.id !== n || typeof payload.text !== 'string') return null;
       if (adminMode === true) {
         var adminRecord = byId['engine3:admin-question:' + n];
-        var adminPayload = adminRecord && adminRecord.engineId === 'engine3' && adminRecord.parentId === 'OREGURAM_ADMIN_REPLACEMENTS' && adminRecord.status === 'published' && adminRecord.data && adminRecord.data.payload;
-        return adminPayload && adminPayload.id === n ? adminPayload : null;
+        var adminPayload = adminRecord && adminRecord.engineId === 'engine3' && adminRecord.parentId === 'OREGURAM_ADMIN_REPLACEMENTS' && isAvailable(adminRecord) && adminRecord.data && adminRecord.data.payload;
+        // Use the Admin replacement when available; otherwise keep the centrally managed Main question.
+        return adminPayload && adminPayload.id === n ? adminPayload : payload;
       }
       return payload;
     }
@@ -65,7 +71,7 @@
       var n = Number(questionId);
       if (!Number.isInteger(n) || n < 1 || n > 32) return null;
       var record = byId['engine3:easy:' + n];
-      var payload = record && record.engineId === 'engine3' && record.parentId === 'OREGU_EASY' && record.status === 'published' && record.data && record.data.payload;
+      var payload = record && record.engineId === 'engine3' && record.parentId === 'OREGU_EASY' && isAvailable(record) && record.data && record.data.payload;
       return payload || null;
     }
 
@@ -138,25 +144,25 @@
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getDeity(number);
     },
     getOreguramQuestion: function (questionId, adminMode) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramQuestion(questionId, adminMode);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true || adminMode === true).getOreguramQuestion(questionId, adminMode);
     },
     getOreguramCategory: function (category) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramCategory(category);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramCategory(category);
     },
     getOreguramEasy: function (questionId) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramEasy(questionId);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramEasy(questionId);
     },
     getOreguramDeep: function (questionId) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramDeep(questionId);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramDeep(questionId);
     },
     getOreguramArchDeep: function (resultNumber) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramArchDeep(resultNumber);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramArchDeep(resultNumber);
     },
     getOreguramSpecificPrediction: function (category, resultNumber) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramSpecificPrediction(category, resultNumber);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramSpecificPrediction(category, resultNumber);
     },
     getOreguramResultData: function (resultNumber) {
-      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramResultData(resultNumber);
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramResultData(resultNumber);
     }
   };
 
