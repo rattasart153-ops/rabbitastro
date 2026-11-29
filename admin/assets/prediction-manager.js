@@ -100,21 +100,23 @@
   }
   function blocksForRecord(record) {
     var data=record&&record.data||{};
-    var blocks=[];
-    if(data.payload&&typeof data.payload==="object"){
-      flattenPayload(data.payload,"",blocks);
-      if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length){
-        data.renderBlocks.forEach(function(previous,index){
-          var current=blocks[index]; if(!current)return;
-          ["background","textColor","borderColor"].forEach(function(key){
-            if(/^#[0-9a-f]{6}$/i.test(previous[key]||""))current[key]=previous[key];
-          });
-        });
-      }
-    } else if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length) {
-      return JSON.parse(JSON.stringify(data.renderBlocks));
+    if(Array.isArray(data.renderBlocks)){
+      if(!data.renderBlocks.length)return [];
+      if(data.renderBlocks.some(function(block){return !!block.sourcePath;}))return JSON.parse(JSON.stringify(data.renderBlocks));
+      if(!data.payload||typeof data.payload!=="object")return JSON.parse(JSON.stringify(data.renderBlocks));
     }
-    if(!blocks.length&&record&&record.content)blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"คำทำนาย",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
+    var blocks=[];
+    if(data.payload&&typeof data.payload==="object")flattenPayload(data.payload,"",blocks);
+    if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length){
+      var savedByPath={};
+      data.renderBlocks.forEach(function(block){if(block.sourcePath)savedByPath[block.sourcePath]=block;});
+      blocks.forEach(function(block){
+        var previous=savedByPath[block.sourcePath]; if(!previous)return;
+        ["title","background","textColor","borderColor"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
+        block.styleCustomized=!!previous.styleCustomized;
+      });
+    }
+    if(!blocks.length&&record&&record.content)blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"คำทำนาย",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
     return blocks;
   }
   function renderBlockEditor(blocks) {
