@@ -2889,7 +2889,6 @@ document.addEventListener("DOMContentLoaded", function () {
       resultsBox.style.display = 'block';
       setSafeHTML(resultsBox, h);
       improvePredictionReadability(resultsBox, res.R4, 'oreguram', data);
-    applyManagedRenderBlocks();
       applyManagedRenderBlocks();
       if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({ behavior: 'smooth' });
       return true;
@@ -2927,6 +2926,7 @@ document.addEventListener("DOMContentLoaded", function () {
     resultsBox.style.display = 'block';
     setSafeHTML(resultsBox, h);
     improvePredictionReadability(resultsBox, res.R4, 'oreguram', data);
+    applyManagedRenderBlocks();
     if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({ behavior: 'smooth' });
     return true;
   }
