@@ -32,13 +32,16 @@
   function currentCollection() { return $("predictionCollection").value; }
   function currentEngine() { return $("predictionEngineFilter").value; }
   function displayName(record) { return record.title || record.name || record.id || "รายการไม่มีชื่อ"; }
+  function canEdit() { return window.RABBITASTRO_ADMIN_ROLE === "full"; }
 
   function setEditing(value) {
-    editing = Boolean(value);
+    editing = Boolean(value) && canEdit();
     fields.forEach(function (id) { $(id).disabled = !editing; });
     $("predictionStatusField").disabled = true;
-    $("predictionEdit").disabled = editing || !selectedRecord;
-    $("predictionConfirm").disabled = !editing;
+    $("predictionEdit").disabled = editing || !selectedRecord || !canEdit();
+    $("predictionConfirm").disabled = !editing || !canEdit();
+    $("predictionPublish").disabled = editing || !selectedRecord || !canEdit() ||
+      selectedRecord.status === "published" || selectedRecord.status === "archived";
     $("predictionCancel").disabled = !editing;
     $("predictionBackToLibrary").disabled = editing;
     $("predictionEditorTitle").textContent = selectedRecord
@@ -167,7 +170,7 @@
       fillEditor(selectedRecord);
       setEditing(false);
       renderList();
-      setMessage("บันทึก GitHub เรียบร้อย พร้อมเก็บข้อมูลต้นฉบับและประวัติเวอร์ชัน");
+      setMessage("บันทึกเป็น Draft บน GitHub แล้ว หน้า Main ยังไม่เปลี่ยนจนกว่าจะเผยแพร่");
     } catch (error) {
       $("predictionConfirm").disabled = false;
       setMessage(error.message, true);
@@ -192,9 +195,30 @@
     if (!selectedRecord) { setMessage("กรุณาเลือกรายการคำทำนายก่อน", true); return; }
     setEditing(true);
     renderList();
+    if (!canEdit()) { setMessage("บัญชี Read-Only ดูข้อมูลได้อย่างเดียว", true); return; }
     setMessage("เข้าสู่โหมดแก้ไขแล้ว");
   });
   $("predictionConfirm").addEventListener("click", confirmEdit);
+  $("predictionPublish").addEventListener("click", async function () {
+    if (!canEdit() || editing || !selectedRecord || selectedRecord.status === "archived" || selectedRecord.status === "published") return;
+    $("predictionPublish").disabled = true;
+    try {
+      var result = await request("predictionPublish", { collection: currentCollection(), id: selectedId });
+      var fresh = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
+      records = fresh.records || [];
+      selectedRecord = records.find(function (item) { return item.id === selectedId; }) || result.record;
+      fillEditor(selectedRecord);
+      setEditing(false);
+      renderList();
+      if (typeof window.RABBITASTRO_RELOAD_PREDICTIONS === "function") {
+        await window.RABBITASTRO_RELOAD_PREDICTIONS();
+      }
+      setMessage("เผยแพร่ Published บน GitHub แล้ว หน้า Main จะอ่านคำทำนายเวอร์ชันนี้");
+    } catch (error) {
+      setEditing(false);
+      setMessage(error.message, true);
+    }
+  });
   $("predictionCancel").addEventListener("click", cancelEdit);
   $("predictionBackToLibrary").addEventListener("click", function () {
     if (editing) return;
