@@ -173,13 +173,13 @@ async function readArchivedVersions(collection, id) {
     throw error;
   }
   if (!Array.isArray(entries)) return [];
-  const files = entries.filter((entry) => entry && entry.type === "file" && /^v\\d+\\.json$/.test(entry.name || ""))
+  const files = entries.filter((entry) => entry && entry.type === "file" && /^v\d+\.json$/.test(entry.name || ""))
     .sort((a, b) => String(b.name).localeCompare(String(a.name)))
     .slice(0, 100);
   const versions = await Promise.all(files.map(async (entry) => {
     const data = await github(contentApiPath(directory + "/" + entry.name) + "?ref=" + encodeURIComponent(cfg.branch));
     if (data.type !== "file" || !data.content) return null;
-    const snapshot = JSON.parse(Buffer.from(data.content.replace(/\\n/g, ""), "base64").toString("utf8"));
+    const snapshot = JSON.parse(Buffer.from(data.content.replace(/\n/g, ""), "base64").toString("utf8"));
     if (!snapshot || !snapshot.record || !Number.isFinite(Number(snapshot.version))) return null;
     return {
       version: Number(snapshot.version),
@@ -204,7 +204,7 @@ async function readArchivedVersion(collection, id, version) {
     throw error;
   }
   if (data.type !== "file" || !data.content) return null;
-  const snapshot = JSON.parse(Buffer.from(data.content.replace(/\\n/g, ""), "base64").toString("utf8"));
+  const snapshot = JSON.parse(Buffer.from(data.content.replace(/\n/g, ""), "base64").toString("utf8"));
   return snapshot && snapshot.record ? snapshot.record : null;
 }
 
