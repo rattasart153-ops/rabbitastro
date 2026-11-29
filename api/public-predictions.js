@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
         status: record.status,
         data: { payload: record.data && record.data.payload ? record.data.payload : {} }
       }));
-    res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+    res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
     res.setHeader("X-Content-Type-Options", "nosniff");
     return res.status(200).json({ ok: true, runtime: { Predictions: predictions } });
   } catch (error) {
