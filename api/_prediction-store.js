@@ -13,6 +13,7 @@ const COLLECTIONS = {
   Predictions: "predictions.json",
   Engine3Predictions: "engine3-predictions.json",
   Engine3AdminPredictions: "engine3-admin-predictions.json",
+  Engine4Predictions: "engine4-predictions.json",
   Rules: "rules.json",
   Mappings: "mappings.json"
 };
@@ -351,7 +352,7 @@ async function rollback(collection, id, version, actor) {
 }
 
 async function runtime() {
-  const names = ["Engines", "Features", "Categories", "Topics", "Variables", "Predictions", "Rules", "Mappings"];
+  const names = ["Engines", "Features", "Categories", "Topics", "Variables", "Predictions", "Engine4Predictions", "Rules", "Mappings"];
   const pairs = await Promise.all(names.map(async (name) => [name, await list(name)]));
   const output = Object.fromEntries(pairs);
   output.Engines = output.Engines.filter((item) => item.status === "active");
@@ -363,7 +364,7 @@ async function runtime() {
     if (!enabledFeatures[feature.engineId]) enabledFeatures[feature.engineId] = new Set();
     if (feature.data && feature.data.key) enabledFeatures[feature.engineId].add(feature.data.key);
   });
-  ["Predictions", "Rules", "Mappings"].forEach((name) => {
+  ["Predictions", "Engine4Predictions", "Rules", "Mappings"].forEach((name) => {
     output[name] = output[name].filter((record) => {
       if (!activeEngines.has(record.engineId) || record.status !== "published") return false;
       const data = record.data || {};
@@ -380,6 +381,8 @@ async function runtime() {
       return true;
     });
   });
+  output.Predictions = output.Predictions.concat(output.Engine4Predictions);
+  delete output.Engine4Predictions;
   output.Categories = output.Categories.filter((item) => item.status === "published" || item.status === "active");
   output.Topics = output.Topics.filter((item) => item.status === "published" || item.status === "active");
   return output;
