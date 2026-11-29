@@ -7,7 +7,7 @@
   var selectedRecord = null;
   var records = [];
   var editing = false;
-  var fields = ["predictionEngineField","predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField","predictionPriorityField","predictionSortOrderField","predictionParentField","predictionDataField"];
+  var fields = ["predictionTitleField","predictionDescriptionField","predictionContentField"];
 
   function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
   function setMessage(message, isError) {
@@ -271,8 +271,6 @@
     $("predictionPriorityField").value = Number.isFinite(Number(record.priority)) ? record.priority : 100;
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
     $("predictionParentField").value = record.parentId || "";
-    var editableData = editorDataForRecord(record); delete editableData.renderBlocks;
-    $("predictionDataField").value = JSON.stringify(editableData, null, 2);
     renderBlockEditor(blocksForRecord(record));
   }
   function selectRecord(record) {
@@ -290,22 +288,21 @@
     setMessage("ยกเลิกการแก้ไขแล้ว ข้อมูลกลับเป็นฉบับเดิม");
   }
   function readEditor() {
-    var data;
-    try { data = JSON.parse($("predictionDataField").value || "{}"); }
-    catch (error) { throw new Error("ข้อมูลเพิ่มเติมไม่ใช่ JSON ที่ถูกต้อง"); }
-    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("ข้อมูลเพิ่มเติมต้องเป็น JSON Object");
+    // Keep all machine-managed metadata, mappings, conditions and calculation settings unchanged.
+    // Full Admin edits only human-readable text and Render blocks.
+    var data = editorDataForRecord(selectedRecord);
     var record = {
       id: selectedId,
-      engineId: $("predictionEngineField").value,
-      parentId: $("predictionParentField").value.trim(),
-      name: $("predictionNameField").value.trim(),
+      engineId: selectedRecord.engineId,
+      parentId: selectedRecord.parentId || "",
+      name: selectedRecord.name || "",
       title: $("predictionTitleField").value.trim(),
       description: $("predictionDescriptionField").value.trim(),
       content: $("predictionContentField").value,
       data: Object.assign({}, data),
-      priority: Number($("predictionPriorityField").value || 100),
+      priority: Number(selectedRecord.priority || 100),
       status: selectedRecord.status,
-      sortOrder: Number($("predictionSortOrderField").value || 100)
+      sortOrder: Number(selectedRecord.sortOrder || 100)
     };
     record.data.renderBlocks = readRenderBlocks(record.data);
     if (record.data.__recordContent != null) { record.content = record.data.__recordContent; delete record.data.__recordContent; }
