@@ -77,7 +77,9 @@ Engine 1 has now had a first-pass, non-destructive extraction into JSON draft re
 2. Update the Apps Script Web App deployment with this branch's auth-only `Code.gs`.
 3. Sign in with Full Admin; verify Read-Only Admin can sign in but cannot write.
 4. Open Engine/Feature management; toggle one item off and back on.
-5. Create a draft Prediction, save it, publish it, and confirm it appears in the central prediction section for its matching slot.
-6. Inspect history and rollback. Confirm each write creates a Git commit on the test branch.
-7. Verify all four built-in Engines still calculate using the unchanged original JavaScript modules.
-8. Confirm `main`, `Admin`, and Production remain unchanged.
+5. Edit an existing Published Prediction and save it. Confirm the new version is Draft and the Main Website still receives the prior Published version.
+6. Publish the Draft as a separate action. Confirm `GET /api/public-predictions` now returns the new Published version and excludes Draft/Archived records across all four Engines.
+7. Verify Read-Only Admin can browse records but cannot see or invoke edit, save, archive, publish, or rollback controls.
+8. Inspect history and rollback. Confirm each write creates a Git commit on the test branch.
+9. Verify all four built-in Engines still calculate using the unchanged original JavaScript modules.
+10. Confirm `main`, `Admin`, and Production remain unchanged.
