@@ -38,10 +38,18 @@
     editing = Boolean(value) && canEdit();
     fields.forEach(function (id) { $(id).disabled = !editing; });
     $("predictionStatusField").disabled = true;
-    $("predictionEdit").disabled = editing || !selectedRecord || !canEdit();
+
+    // View mode: Library + Edit. Edit mode: Save Draft + Publish + Back only.
+    $("predictionBackToLibrary").hidden = editing;
+    $("predictionEdit").hidden = editing || !canEdit();
+    $("predictionConfirm").hidden = !editing;
+    $("predictionPublish").hidden = !editing;
+    $("predictionCancel").hidden = !editing;
+
+    $("predictionEdit").disabled = !selectedRecord || !canEdit();
     $("predictionConfirm").disabled = !editing || !canEdit();
-    $("predictionPublish").disabled = editing || !selectedRecord || !canEdit() ||
-      selectedRecord.status === "published" || selectedRecord.status === "archived";
+    $("predictionPublish").disabled = !editing || !selectedRecord || !canEdit() ||
+      selectedRecord.status === "archived";
     $("predictionCancel").disabled = !editing;
     $("predictionBackToLibrary").disabled = editing;
     $("predictionEditorTitle").textContent = selectedRecord
@@ -200,9 +208,13 @@
   });
   $("predictionConfirm").addEventListener("click", confirmEdit);
   $("predictionPublish").addEventListener("click", async function () {
-    if (!canEdit() || editing || !selectedRecord || selectedRecord.status === "archived" || selectedRecord.status === "published") return;
+    if (!canEdit() || !editing || !selectedRecord || selectedRecord.status === "archived") return;
     $("predictionPublish").disabled = true;
+    $("predictionConfirm").disabled = true;
     try {
+      // Publish the current editor contents: first persist them as Draft, then publish.
+      var record = readEditor();
+      await request("predictionSave", { collection: currentCollection(), record: record });
       var result = await request("predictionPublish", { collection: currentCollection(), id: selectedId });
       var fresh = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
       records = fresh.records || [];
@@ -213,9 +225,10 @@
       if (typeof window.RABBITASTRO_RELOAD_PREDICTIONS === "function") {
         await window.RABBITASTRO_RELOAD_PREDICTIONS();
       }
-      setMessage("เผยแพร่ Published บน GitHub แล้ว หน้า Main จะอ่านคำทำนายเวอร์ชันนี้");
+      setMessage("บันทึกและเผยแพร่คำทำนายบน GitHub แล้ว หน้า Main จะอ่านเวอร์ชันนี้");
     } catch (error) {
-      setEditing(false);
+      $("predictionPublish").disabled = false;
+      $("predictionConfirm").disabled = false;
       setMessage(error.message, true);
     }
   });
