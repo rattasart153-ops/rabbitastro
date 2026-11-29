@@ -26,7 +26,7 @@
       var n = Number(number);
       if (!Number.isInteger(n) || n < 1 || n > 9) return null;
       var record = byId['engine2:deity:' + n];
-      if (!record || record.engineId !== 'engine2' || record.parentId !== 'GOD_DATA' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine2' || record.parentId !== 'GOD_DATA' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
       if (!payload || payload.rabbitNumber !== n || !payload.godInfo || !payload.godRitual) return null;
       return { godInfo: payload.godInfo, godRitual: payload.godRitual };
@@ -46,7 +46,7 @@
       var n = Number(questionId);
       if (!Number.isInteger(n) || n < 1 || n > 125) return null;
       var record = byId['engine3:question:' + n];
-      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGURAM_QUESTIONS' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGURAM_QUESTIONS' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
       if (!payload || payload.id !== n || typeof payload.text !== 'string') return null;
       if (adminMode === true) {
@@ -62,7 +62,7 @@
       var key = String(category || '');
       if (['work', 'money', 'health', 'love', 'interest', 'other'].indexOf(key) < 0) return null;
       var record = byId['engine3:category:' + key];
-      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SHORT_CATEGORIES' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SHORT_CATEGORIES' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
       return payload && typeof payload.name === 'string' ? payload : null;
     }
@@ -79,7 +79,7 @@
       var n = Number(questionId);
       if (!Number.isInteger(n) || n < 1 || n > 32) return null;
       var record = byId['engine3:deep:' + n];
-      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_DEEP' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_DEEP' || !isAvailable(record)) return null;
       return record.data && record.data.payload ? record.data.payload : null;
     }
 
@@ -87,7 +87,7 @@
       var n = Number(resultNumber);
       if (!Number.isInteger(n) || n < 1 || n > 9) return null;
       var record = byId['engine3:arch-deep:' + n];
-      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_ARCH_DEEP' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_ARCH_DEEP' || !isAvailable(record)) return null;
       return record.data && record.data.payload ? record.data.payload : null;
     }
 
@@ -96,7 +96,7 @@
       var n = Number(resultNumber);
       if (categories.indexOf(String(category)) < 0 || !Number.isInteger(n) || n < 1 || n > 9) return null;
       var record = byId['engine3:prediction:specific:' + category + ':' + n];
-      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SPECIFIC_PREDICTIONS_DETAILED' || record.status !== 'published') return null;
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'SPECIFIC_PREDICTIONS_DETAILED' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
       return payload && typeof payload.overview === 'string' ? payload : null;
     }
@@ -109,11 +109,11 @@
       var archetypeRecord = byId['engine3:archetype:' + n];
       var adviceRecord = byId['engine3:advice:' + n];
       var bucketLabelRecord = bucketRecord && bucketRecord.data && bucketRecord.data.payload && byId['engine3:bucket-label:' + bucketRecord.data.payload.bucket];
-      var bucket = bucketRecord && bucketRecord.engineId === 'engine3' && bucketRecord.parentId === 'OREGU_BUCKET' && bucketRecord.status === 'published' && bucketRecord.data && bucketRecord.data.payload && bucketRecord.data.payload.bucket;
-      var symbol = symbolRecord && symbolRecord.engineId === 'engine3' && symbolRecord.parentId === 'OREGURAM_SYMBOLS' && symbolRecord.status === 'published' && symbolRecord.data && symbolRecord.data.payload && symbolRecord.data.payload.symbol;
-      var bucketInfo = bucketLabelRecord && bucketLabelRecord.engineId === 'engine3' && bucketLabelRecord.parentId === 'OREGU_BUCKET_LABEL' && bucketLabelRecord.status === 'published' && bucketLabelRecord.data && bucketLabelRecord.data.payload;
-      var archetype = archetypeRecord && archetypeRecord.engineId === 'engine3' && archetypeRecord.parentId === 'OREGU_ARCHETYPE' && archetypeRecord.status === 'published' && archetypeRecord.data && archetypeRecord.data.payload;
-      var advice = adviceRecord && adviceRecord.engineId === 'engine3' && adviceRecord.parentId === 'OREGU_ADVICE' && adviceRecord.status === 'published' && adviceRecord.data && adviceRecord.data.payload && adviceRecord.data.payload.advice;
+      var bucket = bucketRecord && bucketRecord.engineId === 'engine3' && bucketRecord.parentId === 'OREGU_BUCKET' && isAvailable(bucketRecord) && bucketRecord.data && bucketRecord.data.payload && bucketRecord.data.payload.bucket;
+      var symbol = symbolRecord && symbolRecord.engineId === 'engine3' && symbolRecord.parentId === 'OREGURAM_SYMBOLS' && isAvailable(symbolRecord) && symbolRecord.data && symbolRecord.data.payload && symbolRecord.data.payload.symbol;
+      var bucketInfo = bucketLabelRecord && bucketLabelRecord.engineId === 'engine3' && bucketLabelRecord.parentId === 'OREGU_BUCKET_LABEL' && isAvailable(bucketLabelRecord) && bucketLabelRecord.data && bucketLabelRecord.data.payload;
+      var archetype = archetypeRecord && archetypeRecord.engineId === 'engine3' && archetypeRecord.parentId === 'OREGU_ARCHETYPE' && isAvailable(archetypeRecord) && archetypeRecord.data && archetypeRecord.data.payload;
+      var advice = adviceRecord && adviceRecord.engineId === 'engine3' && adviceRecord.parentId === 'OREGU_ADVICE' && isAvailable(adviceRecord) && adviceRecord.data && adviceRecord.data.payload && adviceRecord.data.payload.advice;
       if (!bucket || !symbol || !bucketInfo || !archetype || !advice) return null;
       return { bucket: bucket, symbol: symbol, bucketInfo: bucketInfo, archetype: archetype, advice: advice };
     }
