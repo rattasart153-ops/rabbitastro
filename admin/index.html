@@ -318,35 +318,23 @@
             <p class="muted">Full Admin แก้ไขได้ทั้งคลังคำทำนายและข้อมูลระบบที่เกี่ยวข้องหรือไม่เกี่ยวข้องกับคำทำนาย เช่น Engine, Feature, Category, Topic, Variable, Rule และ Mapping โดยแก้ไขโครงสร้างข้อมูลทั้งหมดในช่อง JSON ได้ ประวัติเวอร์ชันและเวลาบันทึกยังคงให้ระบบจัดการอัตโนมัติ</p>
             <input id="predictionRecordId" type="hidden">
             <div class="prediction-fields">
-              <label>Engine
-                <select id="predictionEngineField">
-                  <option value="engine1">Engine 1 · ดวงบุคคล</option>
-                  <option value="engine2">Engine 2 · เทพประจำตัว</option>
-                  <option value="engine3">Engine 3 · โอเรกุรัม</option>
-                  <option value="engine4">Engine 4 · ไพ่ทาโรต์ + รูน</option>
-                </select>
-              </label>
-              <label>ชื่ออ้างอิง <input id="predictionNameField" maxlength="160" placeholder="เช่น love-overview"></label>
-              <label>ชื่อหัวข้อ <input id="predictionTitleField" maxlength="200" placeholder="ชื่อที่แสดงในระบบ"></label>
-              <label>คำอธิบาย <input id="predictionDescriptionField" maxlength="1000" placeholder="รายละเอียดสั้น ๆ"></label>
-              <label>เนื้อหาคำทำนายเดิม <textarea id="predictionContentField" rows="4" maxlength="40000" placeholder="เนื้อหาสำรองเดิม"></textarea></label>
-              <section class="render-block-manager"><div class="render-block-manager-heading"><strong>จัดการกล่อง Render</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มกล่อง</button></div><p class="muted">แยกหัวข้อและเนื้อหาเป็นกล่อง พร้อมกำหนดสีพื้นหลัง สีตัวอักษร และสีเส้นขอบได้อิสระ</p><div id="predictionRenderBlocks" class="render-block-list"></div></section>
-              <div class="prediction-field-row">
-                <label>สถานะ
-                  <select id="predictionStatusField">
-                    <option value="draft">Draft · ฉบับร่าง</option>
-                    <option value="inactive">Inactive · ปิดใช้งาน</option>
-                    <option value="active">Active · ใช้งานภายใน</option>
-                    <option value="archived">Archived · เก็บเข้าคลัง</option>
-                  </select>
-                </label>
-                <label>ลำดับความสำคัญ <input id="predictionPriorityField" type="number" value="100"></label>
-                <label>ลำดับแสดงผล <input id="predictionSortOrderField" type="number" value="100"></label>
-              </div>
-              <label>รหัสข้อมูลแม่ (ถ้ามี) <input id="predictionParentField" maxlength="100" placeholder="Parent ID"></label>
-              <label>ข้อมูลทั้งหมดของรายการนี้ (JSON) · รวมข้อมูลเงื่อนไข ตัวแปร และ Metadata
-                <textarea id="predictionDataField" rows="16" spellcheck="false">{}</textarea>
-              </label>
+              <p class="muted prediction-help">แก้ไขได้ด้วยข้อความธรรมดาเท่านั้น ระบบจะเก็บรหัส เงื่อนไข สูตรคำนวณ และข้อมูลเชื่อมโยงไว้เบื้องหลังโดยอัตโนมัติ</p>
+              <input id="predictionEngineField" type="hidden" value="engine1">
+              <input id="predictionNameField" type="hidden">
+              <input id="predictionParentField" type="hidden">
+              <input id="predictionPriorityField" type="hidden" value="100">
+              <input id="predictionSortOrderField" type="hidden" value="100">
+              <select id="predictionStatusField" hidden>
+                <option value="draft">Draft</option><option value="inactive">Inactive</option><option value="active">Active</option><option value="archived">Archived</option><option value="published">Published</option>
+              </select>
+              <label>ชื่อหัวข้อ <input id="predictionTitleField" maxlength="200" placeholder="พิมพ์ชื่อหัวข้อที่ต้องการแสดง"></label>
+              <label>คำอธิบาย <input id="predictionDescriptionField" maxlength="1000" placeholder="พิมพ์คำอธิบาย"></label>
+              <label>ข้อความหลัก <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์ข้อความที่ต้องการให้แสดง"></textarea></label>
+              <section class="render-block-manager">
+                <div class="render-block-manager-heading"><strong>ข้อความแต่ละส่วนที่แสดงบนหน้าเว็บ</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนข้อความ</button></div>
+                <p class="muted">แต่ละส่วนแก้ไขได้ด้วยข้อความธรรมดา สามารถเพิ่ม ลบ ซ่อน หรือปรับสีของกล่องได้ โดยไม่ต้องแตะโค้ดหรือข้อมูลระบบ</p>
+                <div id="predictionRenderBlocks" class="render-block-list"></div>
+              </section>
             </div>
             <div class="prediction-editor-actions">
               <button type="button" id="predictionBackToLibrary" class="secondary">คลังทำนายเดิม</button>
