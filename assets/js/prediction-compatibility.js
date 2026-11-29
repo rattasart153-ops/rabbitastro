@@ -54,6 +54,17 @@
     var byId = Object.create(null);
     predictions.forEach(function (record) { if (record && record.id) byId[record.id] = record; });
 
+    function getEngine1Prediction(parentId, resultNumber) {
+      var allowed=["BASE_DEEP","ASC_DEEP","ASC_INNER","ASC_FACE","NAME_PREDICTIONS","RABBIT_EXTRA_DEEP"];
+      var parent=String(parentId||"").toUpperCase(),n=Number(resultNumber);
+      if(allowed.indexOf(parent)<0||!Number.isInteger(n)||n<1||n>9)return null;
+      var record=byId["engine1:prediction:"+parent.toLowerCase()+":"+n];
+      if(!record||record.engineId!=="engine1"||record.parentId!==parent||!isAvailable(record))return null;
+      var payload=record.data&&record.data.payload;
+      if(payload&&typeof payload==="object"){activateRenderBlocks(record);return payload;}
+      return null;
+    }
+
     function getMatrixArcana(number) {
       var n = Number(number);
       if (!Number.isInteger(n) || n < 1 || n > 22) return null;
@@ -214,6 +225,7 @@
 
     return {
       getMatrixArcana: getMatrixArcana,
+      getEngine1Prediction: getEngine1Prediction,
       getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
       getHiddenRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_HIDDEN_RENDER_BLOCKS) ? root.RABBITASTRO_HIDDEN_RENDER_BLOCKS.slice() : []; },
       getSpecificPrediction: getSpecificPrediction,
