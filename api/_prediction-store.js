@@ -351,7 +351,7 @@ async function rollback(collection, id, version, actor) {
   return { record: output, rolledBackFrom: Number(version) };
 }
 
-async function runtime() {
+async function runtime(includeDrafts) {
   const names = ["Engines", "Features", "Categories", "Topics", "Variables", "Predictions", "Engine4Predictions", "Rules", "Mappings"];
   const pairs = await Promise.all(names.map(async (name) => [name, await list(name)]));
   const output = Object.fromEntries(pairs);
@@ -366,7 +366,7 @@ async function runtime() {
   });
   ["Predictions", "Engine4Predictions", "Rules", "Mappings"].forEach((name) => {
     output[name] = output[name].filter((record) => {
-      if (!activeEngines.has(record.engineId) || record.status !== "published") return false;
+      if (!activeEngines.has(record.engineId) || (record.status !== "published" && !(includeDrafts === true && record.status === "draft"))) return false;
       const data = record.data || {};
       const enabled = enabledFeatures[record.engineId] || new Set();
       if (data.feature && !enabled.has(data.feature)) return false;
