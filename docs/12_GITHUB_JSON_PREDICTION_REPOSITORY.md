@@ -45,6 +45,18 @@ After adding or changing environment variables, redeploy the Preview deployment.
 - `GET /api/predictions` validates the Admin session through Apps Script and returns only published content plus active Engines, Features, and Variables.
 - The browser never receives the GitHub token.
 
+## Immutable originals and version snapshots
+
+The store now preserves two additional layers before each collection mutation:
+
+- The first write to a collection creates an immutable copy at `data/predictions/original/<collection-file>`. This is a point-in-time copy of the complete collection immediately before its first managed change. It is never overwritten by later edits.
+- Before an existing record is updated, archived, published, or rolled back, its prior version is written once to `data/predictions/history/<collection>/<record-hash>/vNNNN.json`. The record hash keeps arbitrary record IDs from becoming unsafe file paths. These snapshots are immutable.
+- The current collection remains at its existing path under `data/predictions/`. The existing per-record history (last 50 versions) remains available to the Admin history/rollback actions. Git commits also provide repository-level history.
+
+The original and history snapshots are created through the server-side GitHub Contents API using the same branch-pinned token. A snapshot path is created only if it does not already exist. A stale current-file SHA still fails with a conflict instead of overwriting another administrator's change. If snapshot creation fails, the current collection is not updated.
+
+No client-side GitHub token is used. Vercel Preview must have `GITHUB_TOKEN`, `GITHUB_REPOSITORY`, and `PREDICTION_BRANCH` configured as described above. The branch must remain pinned to `test-matrix-of-destiny-rhd` for this experiment.
+
 ## Apps Script
 
 The branch's `google-apps-script/Code.gs` now contains authentication/session functions only. It does not use Google Sheets, SpreadsheetApp, or LockService. Copy this file into the existing Apps Script project and deploy a new Web App version while keeping the existing deployment URL. No spreadsheet initialization is required.
