@@ -81,6 +81,7 @@
       var record = byId['engine3:category:' + key];
       if (!record || record.engineId !== 'engine3' || record.parentId !== 'SHORT_CATEGORIES' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
+      if (payload && typeof payload.name === 'string') activateRenderBlocks(record);
       return payload && typeof payload.name === 'string' ? payload : null;
     }
 
@@ -89,6 +90,7 @@
       if (!Number.isInteger(n) || n < 1 || n > 32) return null;
       var record = byId['engine3:easy:' + n];
       var payload = record && record.engineId === 'engine3' && record.parentId === 'OREGU_EASY' && isAvailable(record) && record.data && record.data.payload;
+      if (payload) activateRenderBlocks(record);
       return payload || null;
     }
 
@@ -97,6 +99,7 @@
       if (!Number.isInteger(n) || n < 1 || n > 32) return null;
       var record = byId['engine3:deep:' + n];
       if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_DEEP' || !isAvailable(record)) return null;
+      if (record.data && record.data.payload) activateRenderBlocks(record);
       return record.data && record.data.payload ? record.data.payload : null;
     }
 
@@ -133,6 +136,7 @@
       var archetype = archetypeRecord && archetypeRecord.engineId === 'engine3' && archetypeRecord.parentId === 'OREGU_ARCHETYPE' && isAvailable(archetypeRecord) && archetypeRecord.data && archetypeRecord.data.payload;
       var advice = adviceRecord && adviceRecord.engineId === 'engine3' && adviceRecord.parentId === 'OREGU_ADVICE' && isAvailable(adviceRecord) && adviceRecord.data && adviceRecord.data.payload && adviceRecord.data.payload.advice;
       if (!bucket || !symbol || !bucketInfo || !archetype || !advice) return null;
+      [bucketRecord, symbolRecord, bucketLabelRecord, archetypeRecord, adviceRecord].forEach(activateRenderBlocks);
       return { bucket: bucket, symbol: symbol, bucketInfo: bucketInfo, archetype: archetype, advice: advice };
     }
 
