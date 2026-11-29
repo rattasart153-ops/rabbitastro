@@ -69,6 +69,22 @@
       return payload || null;
     }
 
+    function getOreguramDeep(questionId) {
+      var n = Number(questionId);
+      if (!Number.isInteger(n) || n < 1 || n > 32) return null;
+      var record = byId['engine3:deep:' + n];
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_DEEP' || record.status !== 'published') return null;
+      return record.data && record.data.payload ? record.data.payload : null;
+    }
+
+    function getOreguramArchDeep(resultNumber) {
+      var n = Number(resultNumber);
+      if (!Number.isInteger(n) || n < 1 || n > 9) return null;
+      var record = byId['engine3:arch-deep:' + n];
+      if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGU_ARCH_DEEP' || record.status !== 'published') return null;
+      return record.data && record.data.payload ? record.data.payload : null;
+    }
+
     function getOreguramSpecificPrediction(category, resultNumber) {
       var categories = ['work', 'money', 'health', 'love', 'interest'];
       var n = Number(resultNumber);
@@ -103,6 +119,8 @@
       getOreguramQuestion: getOreguramQuestion,
       getOreguramCategory: getOreguramCategory,
       getOreguramEasy: getOreguramEasy,
+      getOreguramDeep: getOreguramDeep,
+      getOreguramArchDeep: getOreguramArchDeep,
       getOreguramSpecificPrediction: getOreguramSpecificPrediction,
       getOreguramResultData: getOreguramResultData
     };
@@ -128,6 +146,12 @@
     getOreguramEasy: function (questionId) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramEasy(questionId);
     },
+    getOreguramDeep: function (questionId) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramDeep(questionId);
+    },
+    getOreguramArchDeep: function (resultNumber) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramArchDeep(resultNumber);
+    },
     getOreguramSpecificPrediction: function (category, resultNumber) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getOreguramSpecificPrediction(category, resultNumber);
     },
@@ -136,7 +160,7 @@
     }
   };
 
-  if (typeof window !== 'undefined' && typeof window.fetch === 'function') {
+  if (typeof window !== 'undefined' && window.RABBITASTRO_ADMIN_MODE !== true && typeof window.fetch === 'function') {
     window.fetch('/api/public-predictions', { method: 'GET', cache: 'no-store', credentials: 'same-origin' })
       .then(function (response) { if (!response.ok) throw new Error('PUBLIC_PREDICTIONS_UNAVAILABLE'); return response.json(); })
       .then(function (data) {
