@@ -85,56 +85,80 @@
   }
 
   var renderBlocks = [];
-  function renderBlockEditor(blocks) {
-    renderBlocks = JSON.parse(JSON.stringify(Array.isArray(blocks) ? blocks : []));
-    var host = $("predictionRenderBlocks");
-    if (!host) return;
-    host.textContent = "";
-    renderBlocks.forEach(function (block, index) {
-      var card = document.createElement("section");
-      card.className = "render-block-editor";
-      var head = document.createElement("div"); head.className = "render-block-heading";
-      var label = document.createElement("strong"); label.textContent = "กล่อง Render " + (index + 1);
-      var remove = document.createElement("button"); remove.type = "button"; remove.className = "danger"; remove.textContent = "ลบกล่อง"; remove.disabled = !editing;
-      remove.addEventListener("click", function () { renderBlocks.splice(index, 1); renderBlockEditor(renderBlocks); });
-      head.append(label, remove); card.appendChild(head);
-      function addField(caption, key, multiline) {
-        var wrap = document.createElement("label"); wrap.textContent = caption;
-        var input = document.createElement(multiline ? "textarea" : "input");
-        input.value = block[key] || ""; input.disabled = !editing;
-        input.addEventListener("input", function () { block[key] = input.value; updatePreview(); });
-        wrap.appendChild(input); card.appendChild(wrap);
-      }
-      addField("หัวข้อกล่อง", "title", false);
-      addField("เนื้อหา", "content", true);
-      var colors = document.createElement("div"); colors.className = "render-block-colors";
-      [["สีพื้นหลัง","background"],["สีตัวอักษร","textColor"],["สีเส้นขอบ","borderColor"]].forEach(function (item) {
-        var wrap = document.createElement("label"); wrap.textContent = item[0];
-        var input = document.createElement("input"); input.type = "color";
-        input.value = /^#[0-9a-f]{6}$/i.test(block[item[1]] || "") ? block[item[1]] : "#ffffff";
-        input.disabled = !editing;
-        input.addEventListener("input", function () { block[item[1]] = input.value; updatePreview(); });
-        wrap.appendChild(input); colors.appendChild(wrap);
-      });
-      card.appendChild(colors);
-      var preview = document.createElement("div"); preview.className = "render-block-live-preview"; card.appendChild(preview);
-      function updatePreview() {
-        preview.textContent = ""; preview.style.backgroundColor = block.background || "#fffaf0";
-        preview.style.color = block.textColor || "#3b3028"; preview.style.borderColor = block.borderColor || "#ead7bd";
-        var title = document.createElement("strong"); title.textContent = block.title || "หัวข้อกล่อง";
-        var body = document.createElement("p"); body.textContent = block.content || "ตัวอย่างเนื้อหา";
-        preview.append(title, body);
-      }
-      updatePreview(); host.appendChild(card);
-    });
-    $("predictionAddRenderBlock").hidden = !editing;
-    $("predictionAddRenderBlock").disabled = !editing;
+  var renderLabels = {overview:"ภาพรวมคำทำนาย",detail:"รายละเอียดคำทำนาย",advice:"คำแนะนำ",text:"คำถาม",good:"ผลลัพธ์เชิงบวก",mid:"ผลลัพธ์ระดับกลาง",warn:"ผลลัพธ์ที่ควรระวัง",easy:"คำอธิบายภาษาง่าย",next3:"แนวทางลงมือ 3 ขั้น",focus:"ประเด็นสำคัญ",timing:"ช่วงเวลา",action:"แนวทางปฏิบัติ",caution:"สิ่งที่ควรใส่ใจ",deepen:"คำอ่านเชิงลึก",timeline:"จังหวะเวลา",boost:"สิ่งที่ช่วยส่งเสริม",meaning:"ความหมาย",reflection:"คำถามสะท้อนตัวเอง",healing:"ความหมายด้านการเยียวยา",support:"สิ่งที่ช่วยสนับสนุน",name:"ชื่อ",type:"ประเภท",bless:"พร",mantra:"บทสวด",offerings:"เครื่องสักการะ",ritual:"ขั้นตอนการบูชา",bestDay:"วันที่เหมาะสม",bestTime:"เวลาที่เหมาะสม",chantCount:"จำนวนครั้งในการสวด",chantMeaning:"ความหมายของบทสวด"};
+  function labelForPath(path) { var key=String(path||"").split(".").pop(); return renderLabels[key] || key.replace(/([A-Z])/g," $1").replace(/_/g," "); }
+  function flattenPayload(value,path,output) {
+    if(value==null)return;
+    if(Array.isArray(value)){
+      if(value.every(function(item){return item==null || ["string","number","boolean"].indexOf(typeof item)>=0;})){
+        output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:value.map(function(item){return item==null?"":String(item);}).join("\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
+      } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output);});
+      return;
+    }
+    if(typeof value==="object"){Object.keys(value).forEach(function(key){flattenPayload(value[key],path?path+"."+key:key,output);});return;}
+    if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
   }
-  function readRenderBlocks() {
-    return renderBlocks.map(function (block, i) {
-      if (!String(block.title || "").trim() && !String(block.content || "").trim()) throw new Error("กล่อง Render ที่ " + (i + 1) + " ต้องมีหัวข้อหรือเนื้อหา");
-      function color(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback; }
-      return { id: String(block.id || "render-" + (i + 1)).slice(0, 80), title: String(block.title || "").slice(0, 200), content: String(block.content || "").slice(0, 12000), background: color(block.background, "#fffaf0"), textColor: color(block.textColor, "#3b3028"), borderColor: color(block.borderColor, "#ead7bd") };
+  function blocksForRecord(record) {
+    var data=record&&record.data||{};
+    if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length)return JSON.parse(JSON.stringify(data.renderBlocks));
+    var blocks=[];
+    if(data.payload&&typeof data.payload==="object")flattenPayload(data.payload,"",blocks);
+    if(!blocks.length&&record&&record.content)blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"คำทำนาย",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
+    return blocks;
+  }
+  function renderBlockEditor(blocks) {
+    renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
+    var host=$("predictionRenderBlocks"); if(!host)return; host.textContent="";
+    renderBlocks.forEach(function(block,index){
+      var card=document.createElement("section"); card.className="render-block-editor";
+      var head=document.createElement("div"); head.className="render-block-heading";
+      var label=document.createElement("strong"); label.textContent="กล่อง Render "+(index+1)+(block.sourcePath?" · "+block.sourcePath:"");
+      var remove=document.createElement("button"); remove.type="button"; remove.className="danger"; remove.textContent="ลบกล่อง"; remove.disabled=!editing;
+      remove.addEventListener("click",function(){renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
+      head.append(label,remove);card.appendChild(head);
+      function addField(caption,key,multiline){
+        var wrap=document.createElement("label");wrap.textContent=caption;
+        var input=document.createElement(multiline?"textarea":"input");input.value=block[key]==null?"":String(block[key]);input.disabled=!editing;
+        input.addEventListener("input",function(){block[key]=input.value;});
+        wrap.appendChild(input);card.appendChild(wrap);return input;
+      }
+      var titleInput=addField("หัวข้อกล่อง","title",false);
+      var contentInput=addField("เนื้อหาคำทำนายส่วนนี้","content",true);
+      var colors=document.createElement("div");colors.className="render-block-colors";
+      var preview=document.createElement("div");preview.className="render-block-live-preview";
+      preview.style.backgroundColor=block.background||"#fffaf0";preview.style.color=block.textColor||"#3b3028";preview.style.borderColor=block.borderColor||"#ead7bd";
+      var previewTitle=document.createElement("strong");previewTitle.textContent=block.title||"หัวข้อกล่อง";
+      var previewBody=document.createElement("p");previewBody.textContent=block.content||"ตัวอย่างคำทำนายส่วนนี้";preview.append(previewTitle,previewBody);
+      titleInput.addEventListener("input",function(){previewTitle.textContent=titleInput.value||"หัวข้อกล่อง";});
+      contentInput.addEventListener("input",function(){previewBody.textContent=contentInput.value;});
+      [["สีพื้นหลัง","background"],["สีตัวอักษร","textColor"],["สีเส้นขอบ","borderColor"]].forEach(function(item){
+        var wrap=document.createElement("label");wrap.textContent=item[0];
+        var input=document.createElement("input");input.type="color";input.value=/^#[0-9a-f]{6}$/i.test(block[item[1]]||"")?block[item[1]]:"#ffffff";input.disabled=!editing;
+        input.addEventListener("input",function(){block[item[1]]=input.value;preview.style[item[1]==="background"?"backgroundColor":item[1]==="textColor"?"color":"borderColor"]=input.value;});
+        wrap.appendChild(input);colors.appendChild(wrap);
+      });
+      card.append(colors,preview);host.appendChild(card);
+    });
+    $("predictionAddRenderBlock").hidden=!editing;$("predictionAddRenderBlock").disabled=!editing;
+  }
+  function setPayloadPath(target,path,value,sourceType) {
+    if(!path||path==="__recordContent")return;
+    var parts=path.split("."),node=target;
+    for(var i=0;i<parts.length-1;i++){var key=parts[i],nextIsIndex=/^\\d+$/.test(parts[i+1]);if(node[key]==null||typeof node[key]!=="object")node[key]=nextIsIndex?[]:{};node=node[key];}
+    var last=parts[parts.length-1];
+    if(sourceType==="array")node[last]=String(value||"").split("\n");
+    else if(sourceType==="number"){var number=Number(value);node[last]=Number.isFinite(number)?number:0;}
+    else if(sourceType==="boolean")node[last]=String(value).toLowerCase()==="true";
+    else node[last]=String(value==null?"":value);
+  }
+  function readRenderBlocks(data) {
+    return renderBlocks.map(function(block,index){
+      if(!String(block.title||"").trim()&&!String(block.content||"").trim())throw new Error("กล่อง Render ที่ "+(index+1)+" ต้องมีหัวข้อหรือเนื้อหา");
+      function color(value,fallback){return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;}
+      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd")};
+      if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
+      else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
+      return clean;
     });
   }
   function fillEditor(record) {
@@ -148,8 +172,9 @@
     $("predictionPriorityField").value = Number.isFinite(Number(record.priority)) ? record.priority : 100;
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
     $("predictionParentField").value = record.parentId || "";
-    $("predictionDataField").value = JSON.stringify(record.data || {}, null, 2);
-    renderBlockEditor(record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : (record.content ? [{id:"legacy-1",title:record.title || "คำทำนาย",content:record.content,background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"}] : []));
+    var editableData = Object.assign({}, record.data || {}); delete editableData.renderBlocks;
+    $("predictionDataField").value = JSON.stringify(editableData, null, 2);
+    renderBlockEditor(blocksForRecord(record));
   }
   function selectRecord(record) {
     if (editing) return;
@@ -178,11 +203,13 @@
       title: $("predictionTitleField").value.trim(),
       description: $("predictionDescriptionField").value.trim(),
       content: $("predictionContentField").value,
-      data: Object.assign({}, data, { renderBlocks: readRenderBlocks() }),
+      data: Object.assign({}, data),
       priority: Number($("predictionPriorityField").value || 100),
       status: selectedRecord.status,
       sortOrder: Number($("predictionSortOrderField").value || 100)
     };
+    record.data.renderBlocks = readRenderBlocks(record.data);
+    if (record.data.__recordContent != null) { record.content = record.data.__recordContent; delete record.data.__recordContent; }
     if (!record.name && !record.title) throw new Error("กรุณากรอกชื่ออ้างอิงหรือชื่อหัวข้อ");
     return record;
   }
@@ -263,7 +290,7 @@
     setMessage("เข้าสู่โหมดแก้ไขแล้ว");
   });
   $("predictionConfirm").addEventListener("click", confirmEdit);
-  $("predictionAddRenderBlock").addEventListener("click", function () { if (!editing) return; renderBlocks.push({id:"render-" + Date.now(),title:"",content:"",background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"}); renderBlockEditor(renderBlocks); });
+  $("predictionAddRenderBlock").addEventListener("click", function () { if (!editing) return; renderBlocks.push({id:"render-" + Date.now(),sourcePath:"",sourceType:"string",title:"กล่องคำทำนายใหม่",content:"",background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"}); renderBlockEditor(renderBlocks); });
   $("predictionPublish").addEventListener("click", async function () {
     if (!canEdit() || !editing || !selectedRecord || selectedRecord.status === "archived") return;
     $("predictionPublish").disabled = true;
