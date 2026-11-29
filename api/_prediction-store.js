@@ -377,7 +377,11 @@ async function save(collection, record, actor) {
   const current = await readCollection(storageCollection);
   const index = current.records.findIndex((item) => item.id === record.id);
   const old = index >= 0 ? current.records[index] : null;
-  const normalized = cleanRecord(record, old, actor);
+  const predictionCollections = new Set(["Predictions", "Engine4Predictions", "Engine3Predictions", "Engine3AdminPredictions"]);
+  const saveInput = predictionCollections.has(collection)
+    ? Object.assign({}, record, { status: "draft" })
+    : record;
+  const normalized = cleanRecord(saveInput, old, actor);
   validateRecord(collection, normalized);
   const next = current.records.slice();
   if (index >= 0) next[index] = normalized;
