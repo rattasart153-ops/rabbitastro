@@ -17,7 +17,7 @@
         function safeColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback; }
         var id = String(block.id || record.id + '-' + index);
         if (active.some(function (item) { return item.id === id; })) return;
-        active.push({ id:id, title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') });
+        active.push({ id:id, sourcePath:String(block.sourcePath || ''), title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') });
       });
       root.RABBITASTRO_ACTIVE_RENDER_BLOCKS = active;
     }
