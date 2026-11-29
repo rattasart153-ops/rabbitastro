@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
         title: record.title,
         content: record.content,
         status: record.status,
-        data: { payload: record.data && record.data.payload ? record.data.payload : {} }
+        data: { payload: record.data && record.data.payload ? record.data.payload : {}, renderBlocks: record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : [] }
       }));
     res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
     res.setHeader("X-Content-Type-Options", "nosniff");
