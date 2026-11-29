@@ -30,7 +30,12 @@
     return data;
   }
   function currentCollection() { return $("predictionCollection").value; }
-  function currentEngine() { return $("predictionEngineFilter").value; }
+  function currentEngine() {
+    var collection=currentCollection();
+    // System-definition collections are shared across engines; do not hide records by the Engine filter.
+    if (["Engines","Features","Categories","Topics","Variables","Rules","Mappings"].indexOf(collection)>=0) return "";
+    return $("predictionEngineFilter").value;
+  }
   function displayName(record) { return record.title || record.name || record.id || "รายการไม่มีชื่อ"; }
   function canEdit() { return window.RABBITASTRO_ADMIN_ROLE === "full"; }
 
@@ -428,5 +433,11 @@
     if (editing) cancelEdit();
     loadRecords();
   });
+  $("predictionCollection").addEventListener("change", function () {
+    var shared=["Engines","Features","Categories","Topics","Variables","Rules","Mappings"].indexOf(currentCollection())>=0;
+    $("predictionEngineFilter").disabled=shared;
+    if(shared)$("predictionEngineFilter").value="";
+  });
+  $("predictionCollection").dispatchEvent(new Event("change"));
   setEditing(false);
 })();
