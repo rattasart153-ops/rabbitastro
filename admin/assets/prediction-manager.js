@@ -186,8 +186,21 @@
     var data=editorDataForRecord(record);
     var blocks=[];
     // Always expose all data leaves as plain text fields. Saved render settings only decorate them.
-    if(data.payload&&typeof data.payload==="object") flattenPayload(data.payload,"",blocks);
-    else flattenPayload(data,"data",blocks);
+    if(data.payload&&typeof data.payload==="object") {
+      flattenPayload(data.payload,"",blocks);
+      Object.keys(data).forEach(function(key){
+        if(key==="payload"||key==="renderBlocks")return;
+        flattenPayload(data[key],"data."+key,blocks);
+      });
+    } else flattenPayload(data,"data",blocks);
+    // Expose additional human-editable record fields without exposing identity or audit metadata.
+    if(record&&typeof record==="object"){
+      var extras={};
+      Object.keys(record).forEach(function(key){
+        if(["id","engineId","parentId","name","title","description","content","data","priority","status","sortOrder","version","history","createdAt","updatedAt","createdBy","updatedBy"].indexOf(key)<0)extras[key]=record[key];
+      });
+      if(Object.keys(extras).length)flattenPayload(extras,"__recordFields",blocks);
+    }
     if(!blocks.length&&record&&record.content){
       var legacy=parseLegacyObject(record.content);
       if(legacy&&typeof legacy==="object") flattenPayload(legacy,"__recordContentObject",blocks);
@@ -251,6 +264,10 @@
       var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized,visible:block.visible!==false};
       if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
       else if(clean.sourcePath.indexOf("__recordContentObject.")===0)setPayloadPath(data.__recordContentObject,clean.sourcePath.slice("__recordContentObject.".length),clean.content,clean.sourceType);
+      else if(clean.sourcePath.indexOf("__recordFields.")===0){
+        data.__recordFields=data.__recordFields||{};
+        setPayloadPath(data.__recordFields,clean.sourcePath.slice("__recordFields.".length),clean.content,clean.sourceType);
+      }
       else if(clean.sourcePath.indexOf("data.")===0)setPayloadPath(data,clean.sourcePath.slice(5),clean.content,clean.sourceType);
       else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
       return clean;
@@ -304,6 +321,10 @@
       sortOrder: Number(selectedRecord.sortOrder || 100)
     });
     record.data.renderBlocks = readRenderBlocks(record.data);
+    if(record.data.__recordFields&&typeof record.data.__recordFields==="object"){
+      Object.keys(record.data.__recordFields).forEach(function(key){record[key]=record.data.__recordFields[key];});
+      delete record.data.__recordFields;
+    }
     if (record.data.__recordContent != null) { record.content = record.data.__recordContent; delete record.data.__recordContent; }
     if (record.data.__recordContentObject && typeof record.data.__recordContentObject === "object") { record.content = JSON.stringify(record.data.__recordContentObject); delete record.data.__recordContentObject; }
     if (!record.name && !record.title) throw new Error("กรุณากรอกชื่ออ้างอิงหรือชื่อหัวข้อ");
