@@ -1,11 +1,7 @@
 {
   "schemaVersion": 1,
   "collection": "Engine4Predictions",
-  "updatedAt": "2026-11-29T00:00:00.000Z",
-  "sourceFiles": [
-    "assets/js/02-horakratai-engine.js"
-  ],
-  "sourceNote": "Draft migration only. Formula and calculation paths remain in the legacy engine unchanged.",
+  "updatedAt": "2026-11-29T10:06:08.835Z",
   "records": [
     {
       "id": "engine4:tarot-major:1",
@@ -23,12 +19,75 @@
           "name": "The Magician",
           "thai": "นักมายากล",
           "meaning": "พลังเริ่มต้นและการใช้ความสามารถ"
-        }
+        },
+        "renderBlocks": [
+          {
+            "id": "render-name",
+            "sourcePath": "name",
+            "sourceType": "string",
+            "title": "ชื่อ",
+            "content": "The Magician",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false
+          },
+          {
+            "id": "render-thai",
+            "sourcePath": "thai",
+            "sourceType": "string",
+            "title": "thai",
+            "content": "นักมายากล",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false
+          },
+          {
+            "id": "render-meaning",
+            "sourcePath": "meaning",
+            "sourceType": "string",
+            "title": "ความหมาย",
+            "content": "พลังเริ่มต้นและการใช้ความสามารถ",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false
+          }
+        ]
       },
       "priority": 100,
       "status": "draft",
-      "version": 1,
-      "sortOrder": 1
+      "version": 2,
+      "sortOrder": 1,
+      "createdAt": "2026-11-29T10:06:06.055Z",
+      "updatedAt": "2026-11-29T10:06:06.055Z",
+      "updatedBy": "RabbitNobi",
+      "history": [
+        {
+          "id": "engine4:tarot-major:1",
+          "engineId": "engine4",
+          "parentId": "TAROT_MAJOR",
+          "name": "The Magician",
+          "title": "The Magician",
+          "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+          "content": "{\"number\":1,\"group\":\"Major Arcana\",\"name\":\"The Magician\",\"thai\":\"นักมายากล\",\"meaning\":\"พลังเริ่มต้นและการใช้ความสามารถ\"}",
+          "data": {
+            "source": "assets/js/02-horakratai-engine.js",
+            "payload": {
+              "number": 1,
+              "group": "Major Arcana",
+              "name": "The Magician",
+              "thai": "นักมายากล",
+              "meaning": "พลังเริ่มต้นและการใช้ความสามารถ"
+            }
+          },
+          "priority": 100,
+          "status": "draft",
+          "version": 1,
+          "sortOrder": 1
+        }
+      ]
     },
     {
       "id": "engine4:tarot-reflection:1",
