@@ -320,7 +320,8 @@
               <label>ชื่ออ้างอิง <input id="predictionNameField" maxlength="160" placeholder="เช่น love-overview"></label>
               <label>ชื่อหัวข้อ <input id="predictionTitleField" maxlength="200" placeholder="ชื่อที่แสดงในระบบ"></label>
               <label>คำอธิบาย <input id="predictionDescriptionField" maxlength="1000" placeholder="รายละเอียดสั้น ๆ"></label>
-              <label>เนื้อหาคำทำนาย <textarea id="predictionContentField" rows="7" maxlength="40000" placeholder="เขียนเนื้อหาคำทำนายที่นี่"></textarea></label>
+              <label>เนื้อหาคำทำนายเดิม <textarea id="predictionContentField" rows="4" maxlength="40000" placeholder="เนื้อหาสำรองเดิม"></textarea></label>
+              <section class="render-block-manager"><div class="render-block-manager-heading"><strong>จัดการกล่อง Render</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มกล่อง</button></div><p class="muted">แยกหัวข้อและเนื้อหาเป็นกล่อง พร้อมกำหนดสีพื้นหลัง สีตัวอักษร และสีเส้นขอบได้อิสระ</p><div id="predictionRenderBlocks" class="render-block-list"></div></section>
               <div class="prediction-field-row">
                 <label>สถานะ
                   <select id="predictionStatusField">
