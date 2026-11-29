@@ -7,28 +7,29 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!resultsBox || !adapter || typeof adapter.getActiveRenderBlocks !== "function") return;
     var blocks = adapter.getActiveRenderBlocks();
     if (!blocks.length) return;
-    var wrap = document.createElement("div");
-    wrap.className = "managed-render-blocks";
+    var selectors = ".pred-section-item,.answer-box,.pred-block,.mth,.role-box,.god-detail-box,.dd-box";
     blocks.forEach(function (block) {
-      var card = document.createElement("section");
-      card.className = "pred-block";
-      card.style.backgroundColor = block.background;
-      card.style.color = block.textColor;
-      card.style.borderColor = block.borderColor;
-      card.style.borderLeftWidth = "5px";
-      if (block.title) {
-        var heading = document.createElement("h4");
-        heading.textContent = block.title;
-        card.appendChild(heading);
-      }
-      var body = document.createElement("div");
-      body.className = "pred-section-item";
-      body.style.whiteSpace = "pre-wrap";
-      body.textContent = block.content;
-      card.appendChild(body);
-      wrap.appendChild(card);
+      var needle = String(block.content || "").trim();
+      if (!needle) return;
+      var candidates = Array.prototype.slice.call(resultsBox.querySelectorAll(selectors)).filter(function (node) {
+        return node.textContent && node.textContent.indexOf(needle) >= 0;
+      });
+      candidates.sort(function (a,b) { return a.textContent.length - b.textContent.length; });
+      var target = candidates[0];
+      if (!target) return;
+      target.style.backgroundColor = block.background;
+      target.style.color = block.textColor;
+      target.style.borderColor = block.borderColor;
+      target.style.borderStyle = "solid";
+      target.style.borderLeftWidth = "4px";
+      target.style.borderRadius = "9px";
+      target.style.padding = "10px 12px";
+      target.style.marginTop = "8px";
+      target.style.whiteSpace = "pre-wrap";
+      var heading = target.querySelector("b,strong");
+      if (heading && block.title) heading.textContent = block.title;
+      target.setAttribute("data-render-block", block.id || block.sourcePath || "custom");
     });
-    resultsBox.appendChild(wrap);
     window.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
   }
 
