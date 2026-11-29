@@ -1,32 +1,7 @@
 {
   "schemaVersion": 1,
   "collection": "Predictions",
-  "updatedAt": "2026-11-28T08:16:52.773Z",
-  "importBatch": "engine1-central-deepening-2026-11-28",
-  "sourceFiles": [
-    "assets/js/02-horakratai-engine.js",
-    "assets/js/07-matrix-of-destiny.js",
-    "assets/js/04-ui-renderers.js"
-  ],
-  "sourceObjects": [
-    "TOPIC_PRED",
-    "PRED_DEEP",
-    "BASE_DEEP",
-    "ASC_DEEP",
-    "ASC_INNER",
-    "ASC_FACE",
-    "NAME_PREDICTIONS",
-    "RABBITS",
-    "RABBIT_DEEP",
-    "RHD_HABITS",
-    "RHD_SELF_QUESTIONS",
-    "MATRIX_ARCANA",
-    "RABBIT_EXTRA_DEEP",
-    "FEATURE_DEEP_GUIDE.base",
-    "FEATURE_DEEP_GUIDE.asc",
-    "FEATURE_DEEP_GUIDE.topicShort",
-    "FEATURE_DEEP_GUIDE.topicMonth"
-  ],
+  "updatedAt": "2026-11-29T10:53:07.498Z",
   "records": [
     {
       "id": "engine1:prediction:topic_pred:work",
@@ -3653,15 +3628,254 @@
             "luckyColor": "แดง ทอง และดำ",
             "warning": "ห้ามถวายของคาว ของดิบ หรือเนื้อสัตว์ทุกชนิด และไม่ควรไหว้ในเวลามืดค่ำเกินไป"
           }
-        }
+        },
+        "renderBlocks": [
+          {
+            "id": "render-godInfo.name",
+            "sourcePath": "godInfo.name",
+            "sourceType": "string",
+            "title": "ชื่อ",
+            "content": "ท้าวเวสสุวรรณ",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godInfo.type",
+            "sourcePath": "godInfo.type",
+            "sourceType": "string",
+            "title": "ประเภท",
+            "content": "เทพพราหมณ์ / พุทธมหายาน",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godInfo.bless",
+            "sourcePath": "godInfo.bless",
+            "sourceType": "string",
+            "title": "พร",
+            "content": "ขจัดอุปสรรค สิ่งอัปมงคล คุ้มครองภัย เสริมโชคลาภ การเงินขยับขยาย",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godInfo.advice",
+            "sourcePath": "godInfo.advice",
+            "sourceType": "string",
+            "title": "คำแนะนำ",
+            "content": "ถวายดอกกุหลาบแดง 9 ดอก, ธูป 9 ดอก, น้ำแดง หรือผลไม้สด ห้ามถวายของคาว",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godInfo.mantra",
+            "sourcePath": "godInfo.mantra",
+            "sourceType": "string",
+            "title": "บทสวด",
+            "content": "นโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ (3 จบ)\nปุตตะ กาโม ละเภ ปุตตัง ธะนะ กาโม ละเภ ธะนัง อัตถิกาเย กายะ ญายะ เทวานัง ปิยะตัง สุตวาฯ อิติปิ โส ภะคะวา ยะมะราชาโน ท้าวเวสสุวัณโณ มะระณัง สุขัง อะระหัง สุคะโต นะโม พุทธายะฯ",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.why",
+            "sourcePath": "godRitual.why",
+            "sourceType": "string",
+            "title": "why",
+            "content": "รหัสพลังกระต่ายเลข 1 สะท้อนพลังงานแห่งการเริ่มต้นและความมั่งคั่งแบบท้าวเวสสุวรรณ ผู้เป็นใหญ่แห่งทิศเหนือและเจ้าแห่งทรัพย์ ท่านจึงเหมาะกับช่วงที่คุณต้องเปิดทางใหม่ ขจัดอุปสรรค และดึงโชคลาภให้เข้ามา",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.bestDay",
+            "sourcePath": "godRitual.bestDay",
+            "sourceType": "string",
+            "title": "วันที่เหมาะสม",
+            "content": "วันอังคารหรือวันพฤหัสบดี (วันของท้าวเวสสุวรรณ)",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godRitual.bestTime",
+            "sourcePath": "godRitual.bestTime",
+            "sourceType": "string",
+            "title": "เวลาที่เหมาะสม",
+            "content": "07.00-09.00 น. หรือ 18.00-20.00 น.",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.offerings",
+            "sourcePath": "godRitual.offerings",
+            "sourceType": "array",
+            "title": "เครื่องสักการะ",
+            "content": "ธูป 9 ดอก เทียนแดง 1 เล่ม\nดอกกุหลาบแดง 9 ดอก\nน้ำแดง 1 แก้ว หรือผลไม้รสหวาน 1 ชุด\nห้ามถวายของคาวและเนื้อสัตว์ทุกชนิด",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.chantCount",
+            "sourcePath": "godRitual.chantCount",
+            "sourceType": "string",
+            "title": "จำนวนครั้งในการสวด",
+            "content": "3 จบ ต่อเนื่อง 9 วันติดกัน หรือ 108 จบในวันเกิดของเจ้าชะตา",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.chantMeaning",
+            "sourcePath": "godRitual.chantMeaning",
+            "sourceType": "string",
+            "title": "ความหมายของบทสวด",
+            "content": "คาถาบูชาท้าวเวสสุวรรณเพื่อขจัดสิ่งอัปมงคล คุ้มครองภัย และเปิดทางโชคลาภให้การเงินขยับขยาย",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godRitual.ritual",
+            "sourcePath": "godRitual.ritual",
+            "sourceType": "array",
+            "title": "ขั้นตอนการบูชา",
+            "content": "ตั้งจิตให้สงบ กล่าวคำนับพระรัตนตรัย 3 จบ เพื่อปรับจิตให้เป็นกุศลก่อนเริ่ม\nจุดธูป 9 ดอกและเทียนแดง 1 เล่ม แล้วตั้งจิตอธิษฐานเรื่องที่ต้องการให้ชัดเจนเพียง 1 เรื่อง\nสวดคาถา 3 จบ แล้วกล่าวคำขอบคุณและขอขมาต่อองค์ท่าน\nตั้งน้ำแดงหรือผลไม้ไว้หน้าองค์ท่าน ทำต่อเนื่อง 9 วันติดกัน และเมื่อสำเร็จให้แก้บนตามที่ตั้งใจไว้จริง",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.after",
+            "sourcePath": "godRitual.after",
+            "sourceType": "string",
+            "title": "after",
+            "content": "เมื่อสมปรารถนา ควรแก้บนด้วยดอกกุหลาบแดง 9 ดอก น้ำแดง และธูป 9 ดอก พร้อมทำบุญหรือแบ่งปันให้ผู้อื่นเพื่อส่งต่อโชค",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": false
+          },
+          {
+            "id": "render-godRitual.luckyColor",
+            "sourcePath": "godRitual.luckyColor",
+            "sourceType": "string",
+            "title": "lucky Color",
+            "content": "แดง ทอง และดำ",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          },
+          {
+            "id": "render-godRitual.warning",
+            "sourcePath": "godRitual.warning",
+            "sourceType": "string",
+            "title": "warning",
+            "content": "ห้ามถวายของคาว ของดิบ หรือเนื้อสัตว์ทุกชนิด และไม่ควรไหว้ในเวลามืดค่ำเกินไป",
+            "background": "#fffaf0",
+            "textColor": "#3b3028",
+            "borderColor": "#ead7bd",
+            "styleCustomized": false,
+            "visible": true
+          }
+        ]
       },
       "priority": 100,
       "status": "draft",
-      "version": 1,
+      "version": 2,
       "sortOrder": 1,
       "createdAt": "2026-11-28T08:16:52.773Z",
-      "updatedAt": "2026-11-28T08:16:52.773Z",
-      "updatedBy": "migration"
+      "updatedAt": "2026-11-29T10:53:04.460Z",
+      "updatedBy": "RabbitNobi",
+      "history": [
+        {
+          "id": "engine2:deity:1",
+          "engineId": "engine2",
+          "parentId": "GOD_DATA",
+          "name": "GOD_DATA.1",
+          "title": "ท้าวเวสสุวรรณ",
+          "description": "ข้อมูลเทพประจำตัวรหัสกระต่าย 1 · นำเข้าจากข้อมูลต้นฉบับโดยคงเนื้อหาเดิม",
+          "content": "เทพพราหมณ์ / พุทธมหายาน\nพร: ขจัดอุปสรรค สิ่งอัปมงคล คุ้มครองภัย เสริมโชคลาภ การเงินขยับขยาย\nคำแนะนำ: ถวายดอกกุหลาบแดง 9 ดอก, ธูป 9 ดอก, น้ำแดง หรือผลไม้สด ห้ามถวายของคาว\nคาถา: นโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ (3 จบ)\nปุตตะ กาโม ละเภ ปุตตัง ธะนะ กาโม ละเภ ธะนัง อัตถิกาเย กายะ ญายะ เทวานัง ปิยะตัง สุตวาฯ อิติปิ โส ภะคะวา ยะมะราชาโน ท้าวเวสสุวัณโณ มะระณัง สุขัง อะระหัง สุคะโต นะโม พุทธายะฯ\nแนวทางบูชา: รหัสพลังกระต่ายเลข 1 สะท้อนพลังงานแห่งการเริ่มต้นและความมั่งคั่งแบบท้าวเวสสุวรรณ ผู้เป็นใหญ่แห่งทิศเหนือและเจ้าแห่งทรัพย์ ท่านจึงเหมาะกับช่วงที่คุณต้องเปิดทางใหม่ ขจัดอุปสรรค และดึงโชคลาภให้เข้ามา\nวันเหมาะสม: วันอังคารหรือวันพฤหัสบดี (วันของท้าวเวสสุวรรณ)\nเวลาเหมาะสม: 07.00-09.00 น. หรือ 18.00-20.00 น.\nของถวาย: ธูป 9 ดอก เทียนแดง 1 เล่ม / ดอกกุหลาบแดง 9 ดอก / น้ำแดง 1 แก้ว หรือผลไม้รสหวาน 1 ชุด / ห้ามถวายของคาวและเนื้อสัตว์ทุกชนิด\nจำนวนสวด: 3 จบ ต่อเนื่อง 9 วันติดกัน หรือ 108 จบในวันเกิดของเจ้าชะตา\nความหมายบทสวด: คาถาบูชาท้าวเวสสุวรรณเพื่อขจัดสิ่งอัปมงคล คุ้มครองภัย และเปิดทางโชคลาภให้การเงินขยับขยาย\nขั้นตอน: ตั้งจิตให้สงบ กล่าวคำนับพระรัตนตรัย 3 จบ เพื่อปรับจิตให้เป็นกุศลก่อนเริ่ม / จุดธูป 9 ดอกและเทียนแดง 1 เล่ม แล้วตั้งจิตอธิษฐานเรื่องที่ต้องการให้ชัดเจนเพียง 1 เรื่อง / สวดคาถา 3 จบ แล้วกล่าวคำขอบคุณและขอขมาต่อองค์ท่าน / ตั้งน้ำแดงหรือผลไม้ไว้หน้าองค์ท่าน ทำต่อเนื่อง 9 วันติดกัน และเมื่อสำเร็จให้แก้บนตามที่ตั้งใจไว้จริง\nหลังบูชา: เมื่อสมปรารถนา ควรแก้บนด้วยดอกกุหลาบแดง 9 ดอก น้ำแดง และธูป 9 ดอก พร้อมทำบุญหรือแบ่งปันให้ผู้อื่นเพื่อส่งต่อโชค\nสีมงคล: แดง ทอง และดำ\nข้อควรระวัง: ห้ามถวายของคาว ของดิบ หรือเนื้อสัตว์ทุกชนิด และไม่ควรไหว้ในเวลามืดค่ำเกินไป",
+          "data": {
+            "legacySourceFile": "assets/js/02-horakratai-engine.js",
+            "legacySourceObject": "GOD_DATA + GOD_RITUAL",
+            "legacySourcePath": "GOD_DATA.1 + GOD_RITUAL.1",
+            "importBatch": "engine2-central-draft-2026-11-28",
+            "rabbitNumber": 1,
+            "payload": {
+              "rabbitNumber": 1,
+              "godInfo": {
+                "name": "ท้าวเวสสุวรรณ",
+                "type": "เทพพราหมณ์ / พุทธมหายาน",
+                "bless": "ขจัดอุปสรรค สิ่งอัปมงคล คุ้มครองภัย เสริมโชคลาภ การเงินขยับขยาย",
+                "advice": "ถวายดอกกุหลาบแดง 9 ดอก, ธูป 9 ดอก, น้ำแดง หรือผลไม้สด ห้ามถวายของคาว",
+                "mantra": "นโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ (3 จบ)\nปุตตะ กาโม ละเภ ปุตตัง ธะนะ กาโม ละเภ ธะนัง อัตถิกาเย กายะ ญายะ เทวานัง ปิยะตัง สุตวาฯ อิติปิ โส ภะคะวา ยะมะราชาโน ท้าวเวสสุวัณโณ มะระณัง สุขัง อะระหัง สุคะโต นะโม พุทธายะฯ"
+              },
+              "godRitual": {
+                "why": "รหัสพลังกระต่ายเลข 1 สะท้อนพลังงานแห่งการเริ่มต้นและความมั่งคั่งแบบท้าวเวสสุวรรณ ผู้เป็นใหญ่แห่งทิศเหนือและเจ้าแห่งทรัพย์ ท่านจึงเหมาะกับช่วงที่คุณต้องเปิดทางใหม่ ขจัดอุปสรรค และดึงโชคลาภให้เข้ามา",
+                "bestDay": "วันอังคารหรือวันพฤหัสบดี (วันของท้าวเวสสุวรรณ)",
+                "bestTime": "07.00-09.00 น. หรือ 18.00-20.00 น.",
+                "offerings": [
+                  "ธูป 9 ดอก เทียนแดง 1 เล่ม",
+                  "ดอกกุหลาบแดง 9 ดอก",
+                  "น้ำแดง 1 แก้ว หรือผลไม้รสหวาน 1 ชุด",
+                  "ห้ามถวายของคาวและเนื้อสัตว์ทุกชนิด"
+                ],
+                "chantCount": "3 จบ ต่อเนื่อง 9 วันติดกัน หรือ 108 จบในวันเกิดของเจ้าชะตา",
+                "chantMeaning": "คาถาบูชาท้าวเวสสุวรรณเพื่อขจัดสิ่งอัปมงคล คุ้มครองภัย และเปิดทางโชคลาภให้การเงินขยับขยาย",
+                "ritual": [
+                  "ตั้งจิตให้สงบ กล่าวคำนับพระรัตนตรัย 3 จบ เพื่อปรับจิตให้เป็นกุศลก่อนเริ่ม",
+                  "จุดธูป 9 ดอกและเทียนแดง 1 เล่ม แล้วตั้งจิตอธิษฐานเรื่องที่ต้องการให้ชัดเจนเพียง 1 เรื่อง",
+                  "สวดคาถา 3 จบ แล้วกล่าวคำขอบคุณและขอขมาต่อองค์ท่าน",
+                  "ตั้งน้ำแดงหรือผลไม้ไว้หน้าองค์ท่าน ทำต่อเนื่อง 9 วันติดกัน และเมื่อสำเร็จให้แก้บนตามที่ตั้งใจไว้จริง"
+                ],
+                "after": "เมื่อสมปรารถนา ควรแก้บนด้วยดอกกุหลาบแดง 9 ดอก น้ำแดง และธูป 9 ดอก พร้อมทำบุญหรือแบ่งปันให้ผู้อื่นเพื่อส่งต่อโชค",
+                "luckyColor": "แดง ทอง และดำ",
+                "warning": "ห้ามถวายของคาว ของดิบ หรือเนื้อสัตว์ทุกชนิด และไม่ควรไหว้ในเวลามืดค่ำเกินไป"
+              }
+            }
+          },
+          "priority": 100,
+          "status": "draft",
+          "version": 1,
+          "sortOrder": 1,
+          "createdAt": "2026-11-28T08:16:52.773Z",
+          "updatedAt": "2026-11-28T08:16:52.773Z",
+          "updatedBy": "migration"
+        }
+      ]
     },
     {
       "id": "engine2:deity:2",
