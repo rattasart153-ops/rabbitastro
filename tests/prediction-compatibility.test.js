@@ -27,6 +27,8 @@ function makePublishedFixture() {
   Predictions.push({ id: 'engine3:admin-question:8', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', data: { payload: { id: 8, text: 'Admin question 8', topic: 'admin', cat: 'interest', good: 'good', mid: 'mid', warn: 'warn' } } });
   for (const category of ['work', 'money', 'health', 'love', 'interest', 'other']) Predictions.push({ id: `engine3:category:${category}`, engineId: 'engine3', parentId: 'SHORT_CATEGORIES', status: 'published', data: { payload: { name: category, plus: 1, subs: {} } } });
   for (let n = 1; n <= 32; n++) Predictions.push({ id: `engine3:easy:${n}`, engineId: 'engine3', parentId: 'OREGU_EASY', status: 'published', data: { payload: { easy: `easy-${n}`, next3: [] } } });
+  for (let n = 1; n <= 32; n++) Predictions.push({ id: `engine3:deep:${n}`, engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', data: { payload: { focus: `focus-${n}`, timing: 'timing', action: 'action', caution: 'caution' } } });
+  for (let n = 1; n <= 9; n++) Predictions.push({ id: `engine3:arch-deep:${n}`, engineId: 'engine3', parentId: 'OREGU_ARCH_DEEP', status: 'published', data: { payload: { deepen: `deepen-${n}`, timeline: 'timeline', boost: 'boost', avoid: 'avoid' } } });
   for (let n = 1; n <= 9; n++) {
     Predictions.push({ id: `engine3:bucket:${n}`, engineId: 'engine3', parentId: 'OREGU_BUCKET', status: 'published', data: { payload: { bucket: n === 1 ? 'good' : 'mid' } } });
     Predictions.push({ id: `engine3:symbol:${n}`, engineId: 'engine3', parentId: 'OREGURAM_SYMBOLS', status: 'published', data: { payload: { symbol: `symbol-${n}` } } });
@@ -98,6 +100,10 @@ test('resolves Engine 3 Oraculum questions, result data, category details and si
   assert.equal(adapter.getOreguramQuestion(8, true).text, 'Admin question 8');
   assert.equal(adapter.getOreguramQuestion(0, false), null);
   assert.equal(adapter.getOreguramEasy(32).easy, 'easy-32');
+  assert.equal(adapter.getOreguramDeep(32).focus, 'focus-32');
+  assert.equal(adapter.getOreguramArchDeep(9).deepen, 'deepen-9');
+  assert.equal(adapter.getOreguramDeep(33), null);
+  assert.equal(adapter.getOreguramArchDeep(10), null);
   assert.equal(adapter.getOreguramCategory('love').name, 'love');
   assert.equal(adapter.getOreguramCategory('unknown'), null);
   assert.equal(adapter.getOreguramEasy(33), null);
