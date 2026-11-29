@@ -16,6 +16,7 @@
   function showDashboard(nextRole) {
     role = nextRole || role || "readonly";
     window.RABBITASTRO_ADMIN_ROLE = role;
+    window.RABBITASTRO_ADMIN_MODE = true;
     sessionStorage.setItem("rabbitastro_admin_role", role);
     loginPanel.hidden = true;
     dashboard.hidden = false;
@@ -37,6 +38,7 @@
     sessionStorage.removeItem("rabbitastro_admin_token");
     sessionStorage.removeItem("rabbitastro_admin_role");
     role = "";
+    window.RABBITASTRO_ADMIN_MODE = false;
   }
 
   async function api(payload) {
