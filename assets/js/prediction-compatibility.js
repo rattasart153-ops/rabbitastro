@@ -199,6 +199,7 @@
 
   var adapter = {
     create: create,
+    getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
     getMatrixArcana: function (number) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getMatrixArcana(number);
     },
