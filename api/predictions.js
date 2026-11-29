@@ -20,7 +20,7 @@ module.exports = async function handler(req, res) {
     });
     const auth = await authResponse.json();
     if (!auth.ok) return res.status(401).json({ ok: false, code: "UNAUTHORIZED", message: auth.message || "กรุณาเข้าสู่ระบบใหม่" });
-    const runtime = await store.runtime();
+    const runtime = await store.runtime(true);
     res.setHeader("Cache-Control", "no-store, max-age=0");
     return res.status(200).json({ ok: true, runtime, publishedAt: new Date().toISOString() });
   } catch (error) {
