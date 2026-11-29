@@ -9,6 +9,14 @@
     function isAvailable(record) {
       return !!record && (record.status === 'published' || (allowDrafts && record.status === 'draft'));
     }
+    function activateRenderBlocks(record) {
+      if (!record || !isAvailable(record)) return;
+      var blocks = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : [];
+      root.RABBITASTRO_ACTIVE_RENDER_BLOCKS = blocks.map(function (block) {
+        function safeColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback; }
+        return { id:String(block.id || ''), title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') };
+      });
+    }
 
     var predictions = runtime && Array.isArray(runtime.Predictions) ? runtime.Predictions : [];
     var byId = Object.create(null);
@@ -19,6 +27,7 @@
       if (!Number.isInteger(n) || n < 1 || n > 22) return null;
       var record = byId['engine1:prediction:matrix-arcana:' + n];
       var payload = record && record.data && record.data.payload;
+      if (payload && payload.arcana === n) activateRenderBlocks(record);
       return payload && payload.arcana === n ? payload : null;
     }
 
@@ -29,6 +38,7 @@
       if (!record || record.engineId !== 'engine2' || record.parentId !== 'GOD_DATA' || record.status !== 'published') return null;
       var payload = record.data && record.data.payload;
       if (!payload || payload.rabbitNumber !== n || !payload.godInfo || !payload.godRitual) return null;
+      activateRenderBlocks(record);
       return { godInfo: payload.godInfo, godRitual: payload.godRitual };
     }
 
@@ -39,6 +49,7 @@
       var record = byId['engine1:prediction:specific:' + category + ':' + n];
       var payload = record && record.data && record.data.payload;
       if (!payload || typeof payload.overview !== 'string') return null;
+      activateRenderBlocks(record);
       return { overview: payload.overview, detail: payload.detail || '', advice: payload.advice || '' };
     }
 
@@ -49,10 +60,12 @@
       if (!record || record.engineId !== 'engine3' || record.parentId !== 'OREGURAM_QUESTIONS' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
       if (!payload || payload.id !== n || typeof payload.text !== 'string') return null;
+      activateRenderBlocks(record);
       if (adminMode === true) {
         var adminRecord = byId['engine3:admin-question:' + n];
         var adminPayload = adminRecord && adminRecord.engineId === 'engine3' && adminRecord.parentId === 'OREGURAM_ADMIN_REPLACEMENTS' && isAvailable(adminRecord) && adminRecord.data && adminRecord.data.payload;
         // Use the Admin replacement when available; otherwise keep the centrally managed Main question.
+        if (adminPayload && adminPayload.id === n) activateRenderBlocks(adminRecord);
         return adminPayload && adminPayload.id === n ? adminPayload : payload;
       }
       return payload;
@@ -98,6 +111,7 @@
       var record = byId['engine3:prediction:specific:' + category + ':' + n];
       if (!record || record.engineId !== 'engine3' || record.parentId !== 'SPECIFIC_PREDICTIONS_DETAILED' || !isAvailable(record)) return null;
       var payload = record.data && record.data.payload;
+      if (payload && typeof payload.overview === 'string') activateRenderBlocks(record);
       return payload && typeof payload.overview === 'string' ? payload : null;
     }
 
@@ -150,6 +164,7 @@
     }
     function getRuneReflection(name) {
       var record = predictions.filter(function (item) { return item && item.engineId === 'engine4' && item.parentId === 'RUNE_SELF_REFLECTION' && item.name === name && isAvailable(item); })[0];
+      if (record && record.data && record.data.payload) activateRenderBlocks(record);
       return record && record.data && record.data.payload ? record.data.payload : null;
     }
     function getTarotRankReflection(rank) {
@@ -161,6 +176,7 @@
 
     return {
       getMatrixArcana: getMatrixArcana,
+      getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
       getSpecificPrediction: getSpecificPrediction,
       getDeity: getDeity,
       getOreguramQuestion: getOreguramQuestion,
