@@ -288,8 +288,17 @@
           </label>
           <label>คลังข้อมูล
             <select id="predictionCollection">
-              <option value="Predictions">คลังทำนายเดิม</option>
-              <option value="Engine4Predictions">คลังไพ่ รูน และคริสตัล</option>
+              <option value="Predictions">คลังทำนายหลัก (รวม Engine 1–3)</option>
+              <option value="Engine3Predictions">คลัง Engine 3 · คำทำนายหลัก</option>
+              <option value="Engine3AdminPredictions">คลัง Engine 3 · คำทำนาย Admin</option>
+              <option value="Engine4Predictions">คลัง Engine 4 · ไพ่ รูน และคริสตัล</option>
+              <option value="Engines">ข้อมูล Engine</option>
+              <option value="Features">ข้อมูล Features</option>
+              <option value="Categories">ข้อมูล Categories</option>
+              <option value="Topics">ข้อมูล Topics</option>
+              <option value="Variables">ข้อมูล Variables</option>
+              <option value="Rules">ข้อมูล Rules / เงื่อนไข</option>
+              <option value="Mappings">ข้อมูล Mappings / การเชื่อมโยง</option>
             </select>
           </label>
         </div>
@@ -306,7 +315,7 @@
           </div>
           <div class="prediction-editor">
             <div class="prediction-records-heading"><strong id="predictionEditorTitle">ตัวแก้ไขข้อมูล</strong><span class="muted">JSON Editor</span></div>
-            <p class="muted">แก้ไขเนื้อหาและสถานะได้โดยตรง ส่วนข้อมูลเงื่อนไขขั้นสูงจัดเก็บในช่องข้อมูลเพิ่มเติม</p>
+            <p class="muted">Full Admin แก้ไขได้ทั้งคลังคำทำนายและข้อมูลระบบที่เกี่ยวข้องหรือไม่เกี่ยวข้องกับคำทำนาย เช่น Engine, Feature, Category, Topic, Variable, Rule และ Mapping โดยแก้ไขโครงสร้างข้อมูลทั้งหมดในช่อง JSON ได้ ประวัติเวอร์ชันและเวลาบันทึกยังคงให้ระบบจัดการอัตโนมัติ</p>
             <input id="predictionRecordId" type="hidden">
             <div class="prediction-fields">
               <label>Engine
@@ -335,8 +344,8 @@
                 <label>ลำดับแสดงผล <input id="predictionSortOrderField" type="number" value="100"></label>
               </div>
               <label>รหัสข้อมูลแม่ (ถ้ามี) <input id="predictionParentField" maxlength="100" placeholder="Parent ID"></label>
-              <label>ข้อมูลเพิ่มเติม (JSON)
-                <textarea id="predictionDataField" rows="9" spellcheck="false">{}</textarea>
+              <label>ข้อมูลทั้งหมดของรายการนี้ (JSON) · รวมข้อมูลเงื่อนไข ตัวแปร และ Metadata
+                <textarea id="predictionDataField" rows="16" spellcheck="false">{}</textarea>
               </label>
             </div>
             <div class="prediction-editor-actions">
