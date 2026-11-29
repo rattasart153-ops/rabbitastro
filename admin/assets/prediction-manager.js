@@ -75,7 +75,8 @@
       var title = document.createElement("strong");
       title.textContent = displayName(record);
       var meta = document.createElement("small");
-      meta.textContent = record.engineId + " · " + record.status + " · v" + record.version;
+      var hiddenBlockCount = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks.filter(function (block) { return block && block.visible === false; }).length : 0;
+      meta.textContent = record.engineId + " · " + record.status + " · v" + record.version + (hiddenBlockCount ? " · ซ่อนจาก Main " + hiddenBlockCount + " กล่อง" : "");
       button.appendChild(title);
       button.appendChild(meta);
       button.disabled = editing;
@@ -213,6 +214,10 @@
       }
       var titleInput=addField("หัวข้อกล่อง","title",false);
       var contentInput=addField("เนื้อหาคำทำนายส่วนนี้","content",true);
+      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงกล่องนี้บนหน้า Main";
+      var visibilityInput=document.createElement("input");visibilityInput.type="checkbox";visibilityInput.checked=block.visible!==false;visibilityInput.disabled=!editing;
+      visibilityInput.addEventListener("change",function(){block.visible=visibilityInput.checked;});
+      visibilityWrap.appendChild(visibilityInput);card.appendChild(visibilityWrap);
       var colors=document.createElement("div");colors.className="render-block-colors";
       var preview=document.createElement("div");preview.className="render-block-live-preview";
       preview.style.backgroundColor=block.background||"#fffaf0";preview.style.color=block.textColor||"#3b3028";preview.style.borderColor=block.borderColor||"#ead7bd";
@@ -244,7 +249,7 @@
     return renderBlocks.map(function(block,index){
       if(!String(block.title||"").trim()&&!String(block.content||"").trim())throw new Error("กล่อง Render ที่ "+(index+1)+" ต้องมีหัวข้อหรือเนื้อหา");
       function color(value,fallback){return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;}
-      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized};
+      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized,visible:block.visible!==false};
       if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
       else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
       return clean;
