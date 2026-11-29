@@ -1604,3 +1604,39 @@ header.hero,
   .hero h1 { font-size: 22px; }
   .hero p { font-size: 12px; }
 }
+
+
+/* Admin entry point on the main page */
+header.hero { position: relative; }
+.main-admin-login {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid #eadccf;
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  color: #7c4a24;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(80,48,20,.06);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.main-admin-login:hover {
+  background: #fff5eb;
+  border-color: #e8bd91;
+  transform: translateY(-1px);
+}
+.main-admin-login:focus-visible {
+  outline: 3px solid rgba(230,106,0,.3);
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .main-admin-login { top: 4px; right: 0; min-height: 30px; padding: 4px 10px; }
+}
