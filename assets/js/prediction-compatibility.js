@@ -36,8 +36,12 @@
         var id=String(block.id||record.id+"-"+index);
         var sourcePath=String(block.sourcePath||"");
         if(sourcePath)visiblePaths[sourcePath]=true;
+        if(block.visible===false && root.RABBITASTRO_ADMIN_MODE!==true){
+          if(!hidden.some(function(item){return item.id===id;}))hidden.push({id:id,sourcePath:sourcePath,content:String(block.content||"")});
+          return;
+        }
         if(active.some(function(item){return item.id===id;}))return;
-        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,engineId:record.engineId});
+        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,visible:block.visible!==false,engineId:record.engineId});
       });
       var allFields=[];
       collectRenderFields(record.data.payload,"",allFields);
