@@ -3,34 +3,48 @@ document.addEventListener("DOMContentLoaded", function () {
   var Engine = window.Horakratai;
   var resultsBox = document.getElementById("results");
   function applyManagedRenderBlocks() {
-    var adapter = window.RABBITASTRO_PREDICTION_ADAPTER;
-    if (!resultsBox || !adapter || typeof adapter.getActiveRenderBlocks !== "function") return;
-    var blocks = adapter.getActiveRenderBlocks();
-    if (!blocks.length) return;
-    var selectors = ".pred-section-item,.answer-box,.pred-block,.mth,.role-box,.god-detail-box,.dd-box";
-    blocks.forEach(function (block) {
-      var needle = String(block.content || "").trim();
-      if (!needle) return;
-      var candidates = Array.prototype.slice.call(resultsBox.querySelectorAll(selectors)).filter(function (node) {
-        return node.textContent && node.textContent.indexOf(needle) >= 0;
-      });
-      candidates.sort(function (a,b) { return a.textContent.length - b.textContent.length; });
-      var target = candidates[0];
-      if (!target) return;
-      target.style.backgroundColor = block.background;
-      target.style.color = block.textColor;
-      target.style.borderColor = block.borderColor;
-      target.style.borderStyle = "solid";
-      target.style.borderLeftWidth = "4px";
-      target.style.borderRadius = "9px";
-      target.style.padding = "10px 12px";
-      target.style.marginTop = "8px";
-      target.style.whiteSpace = "pre-wrap";
-      var heading = target.querySelector("b,strong");
-      if (heading && block.title) heading.textContent = block.title;
-      target.setAttribute("data-render-block", block.id || block.sourcePath || "custom");
+    var adapter=window.RABBITASTRO_PREDICTION_ADAPTER;
+    if(!resultsBox||!adapter||typeof adapter.getActiveRenderBlocks!=="function")return;
+    var blocks=adapter.getActiveRenderBlocks();
+    var hidden=typeof adapter.getHiddenRenderBlocks==="function"?adapter.getHiddenRenderBlocks():[];
+    var selectors=".pred-section-item,.answer-box,.pred-block,.mth,.role-box,.god-detail-box,.dd-box";
+    function findTarget(content) {
+      var needle=String(content||"").trim(); if(!needle)return null;
+      var candidates=Array.prototype.slice.call(resultsBox.querySelectorAll(selectors)).filter(function(node){return node.textContent&&node.textContent.indexOf(needle)>=0;});
+      candidates.sort(function(a,b){return a.textContent.length-b.textContent.length;});
+      return candidates[0]||null;
+    }
+    hidden.forEach(function(block){
+      var target=findTarget(block.content);
+      if(target){target.style.display="none";target.setAttribute("data-render-hidden",block.sourcePath||"");}
     });
-    window.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
+    blocks.forEach(function(block){
+      var target=findTarget(block.content);
+      if(!target&&(!block.sourcePath||block.sourcePath==="__recordContent")){
+        target=document.createElement("section");
+        target.className="pred-block managed-render-block";
+        var heading=document.createElement("h4");heading.textContent=block.title||"คำทำนาย";
+        var body=document.createElement("div");body.className="pred-section-item";body.style.whiteSpace="pre-wrap";body.textContent=block.content||"";
+        target.append(heading,body);resultsBox.appendChild(target);
+      }
+      if(!target)return;
+      if(block.styleCustomized===true){
+        target.style.backgroundColor=block.background;
+        target.style.color=block.textColor;
+        target.style.borderColor=block.borderColor;
+        target.style.borderStyle="solid";
+        target.style.borderLeftWidth="4px";
+        target.style.borderRadius="9px";
+        target.style.padding="10px 12px";
+        target.style.marginTop="8px";
+      }
+      target.style.whiteSpace="pre-wrap";
+      var heading=target.querySelector("b,strong,h4");
+      if(heading&&block.title)heading.textContent=block.title;
+      target.setAttribute("data-render-block",block.id||block.sourcePath||"custom");
+    });
+    window.RABBITASTRO_ACTIVE_RENDER_BLOCKS=[];
+    window.RABBITASTRO_HIDDEN_RENDER_BLOCKS=[];
   }
 
   // ปรับภาษาคำทำนายของทุก Engine ให้เป็นภาษาคนที่อ่านง่าย อบอุ่น และเข้าใจได้ทันที
