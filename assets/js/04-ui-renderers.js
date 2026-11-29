@@ -1625,10 +1625,9 @@ document.addEventListener("DOMContentLoaded", function () {
     var esc=typeof escapeHTML==='function'?escapeHTML:function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
     var h='';
     h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;border-left:5px solid #ea580c;">';
-    h+='<h4 style="color:#9a3412;">🪞 คำทำนายประจำตัว · ไพ่ + รูน + คริสตัล</h4>';
+    h+='<h4 style="color:#9a3412;">🪞 คำทำนายประจำตัว · ไพ่ + '+(res.rune?'รูน + ':'')+'คริสตัล</h4>';
     h+='<div class="pred-section-item"><b>🃏 ไพ่ประจำตัว: '+esc(birthName)+'</b><br/>'+esc(birthMeaning)+'</div>';
     if(res.rune) h+='<div class="pred-section-item"><b>ᚠ รูนประจำตัว: '+esc(rune[0]||'')+' '+esc(rune[1]||'')+'</b><br/>'+esc(runeMeaning)+'</div>';
-    else h+='<div class="pred-section-item"><b>ᚠ รูนประจำตัว</b><br/>ไม่มีข้อมูลเวลาเกิดสำหรับส่วนนี้ จึงอ่านจากไพ่ประจำตัวและคริสตัลประจำตัวที่คำนวณได้</div>';
     h+='<div class="pred-section-item"><b>💎 คริสตัลประจำตัว: '+esc(personalCrystal.name||'-')+'</b><br/>'+esc(personalCrystal.healing||'')+'</div>';
     h+='<div class="pred-section-item"><b>🐇 พื้นฐานของคุณ</b><br/>'+esc(personalPrediction)+'</div>';
     h+='<div class="pred-section-item"><b>✨ จุดแข็งที่ส่งเสริมคุณ</b><br/>'+esc(personalStrength)+'</div>';
@@ -1648,7 +1647,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Render คำแนะนำภาพรวมในรูปแบบชวนสำรวจตัวเองอย่างอ่อนโยน
     h+='<div class="pred-block" style="background:#faf5ff;border-color:#ddd6fe;border-left:5px solid #8b5cf6;">';
     h+='<h4 style="color:#6d28d9;">🔮 คำแนะนำภาพรวม</h4>';
-    h+='<div class="pred-section-item"><b>🌙 สิ่งที่ชวนให้ลองสังเกต</b><br/>ไพ่ รูน และคริสตัลประจำตัวสะท้อนมุมหนึ่งของตัวคุณ ส่วนสัญลักษณ์ประจำวันชวนให้กลับมามองสิ่งที่กำลังเกิดขึ้น ลองดูว่าความหมายใดตรงกับประสบการณ์ของคุณในช่วงนี้ โดยไม่จำเป็นต้องรู้สึกหรือเป็นไปตามคำทำนายทุกข้อ</div>';
+    h+='<div class="pred-section-item"><b>🌙 สิ่งที่ชวนให้ลองสังเกต</b><br/>'+(res.rune?'ไพ่ รูน และคริสตัลประจำตัว':'ไพ่และคริสตัลประจำตัว')+'สะท้อนมุมหนึ่งของตัวคุณ ส่วนสัญลักษณ์ประจำวันชวนให้กลับมามองสิ่งที่กำลังเกิดขึ้น ลองดูว่าความหมายใดตรงกับประสบการณ์ของคุณในช่วงนี้ โดยไม่จำเป็นต้องรู้สึกหรือเป็นไปตามคำทำนายทุกข้อ</div>';
     h+='<div class="pred-section-item"><b>🤍 ลองถามใจตัวเอง</b><br/>ตอนนี้อะไรสำคัญกับฉันที่สุด? มีความต้องการอะไรที่ฉันยังไม่ได้รับฟัง? และมีเรื่องไหนที่ฉันอยากให้เวลากับตัวเองมากขึ้น?</div>';
     h+='<div class="pred-section-item"><b>🍃 ก้าวเล็ก ๆ ที่อยากชวนให้ลอง</b><br/>เลือกดูแลตัวเองสักหนึ่งเรื่องในวันนี้ อาจเป็นการพัก การพูดความต้องการอย่างตรงไปตรงมา หรือค่อย ๆ จัดการสิ่งที่อยู่ตรงหน้า ในแบบที่ไม่กดดันตัวเองเกินไป</div>';
     h+='<div class="pred-section-item" style="font-size:12px;color:var(--text-muted);">ใช้คำแนะนำนี้เป็นพื้นที่ทบทวนใจ เลือกเก็บเฉพาะสิ่งที่สอดคล้องกับความรู้สึกและประสบการณ์จริงของคุณ</div>';
@@ -1657,7 +1656,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.RABBITASTRO_ADMIN_MODE === true) {
       h+='<div class="pred-block" style="background:#fdf4ff;border-color:#e9d5ff;border-left:5px solid #a855f7;">';
       h+='<h4 style="color:#7e22ce;">🔮 คำทำนายเชื่อมโยงไพ่ รูน และคริสตัล · รายละเอียดสำหรับ Admin</h4>';
-      h+='<div class="pred-section-item"><b>1. พื้นฐานและแนวโน้มส่วนตัว</b><br/>ไพ่ประจำตัว '+esc(birthName)+' สะท้อนประเด็นหลักของพื้นฐานชีวิตผ่านความหมายว่า '+esc(birthMeaning||'ยังไม่มีคำอธิบายไพ่ประจำตัว')+' ส่วนรูนประจำตัว '+esc(rune[0]||'')+' '+esc(rune[1]||'')+' เพิ่มมุมมองเรื่อง '+esc(runeMeaning||'ไม่มีข้อมูลรูนประจำตัว')+'. เมื่อนำมาอ่านร่วมกัน ให้ใช้เป็นแนวทางพิจารณาว่าจุดแข็งและประสบการณ์เดิมจะช่วยรับมือเรื่องที่กำลังเกิดขึ้นอย่างไร</div>';
+      h+='<div class="pred-section-item"><b>1. พื้นฐานและแนวโน้มส่วนตัว</b><br/>ไพ่ประจำตัว '+esc(birthName)+' สะท้อนประเด็นหลักของพื้นฐานชีวิตผ่านความหมายว่า '+esc(birthMeaning||'ยังไม่มีคำอธิบายไพ่ประจำตัว')+(res.rune?' ส่วนรูนประจำตัว '+esc(rune[0]||'')+' '+esc(rune[1]||'')+' เพิ่มมุมมองเรื่อง '+esc(runeMeaning||'ไม่มีข้อมูลรูนประจำตัว'): '')+'. เมื่อนำมาอ่านร่วมกับคริสตัลประจำตัว ให้ใช้เป็นแนวทางพิจารณาว่าจุดแข็งและประสบการณ์เดิมจะช่วยรับมือเรื่องที่กำลังเกิดขึ้นอย่างไร</div>';
       h+='<div class="pred-section-item"><b>2. แนวโน้มของสถานการณ์ปัจจุบัน</b><br/>ไพ่ประจำวัน '+esc(dailyCardName)+' ให้ภาพของสถานการณ์ผ่านความหมายว่า '+esc(dailyCardMeaning||'ยังไม่มีคำอธิบายไพ่ประจำวัน')+' ขณะที่รูนประจำวัน '+esc(dailyRune[0]||'')+' สะท้อนประเด็นว่า '+esc(dailyMeaning||'ยังไม่มีคำอธิบายรูนประจำวัน')+'. จึงควรพิจารณาทั้งโอกาสและเงื่อนไขที่ต้องจัดการก่อนสรุปผล</div>';
       h+='<div class="pred-section-item"><b>3. สิ่งสนับสนุนและจุดที่ควรระวัง</b><br/>จุดแข็งจากธาตุประจำตัวคือ '+esc(personalStrength)+'. ส่วนข้อควรระวังคือ '+esc(personalCaution)+'. สำหรับจังหวะวันนี้ สิ่งที่ช่วยสนับสนุนคือ '+esc(todayStrength)+' และเรื่องที่ควรระวังคือ '+esc(todayCaution)+'. ใช้ข้อมูลเหล่านี้ประกอบการตัดสินใจ ไม่จำเป็นต้องเร่งทุกเรื่องพร้อมกัน</div>';
       h+='<div class="pred-section-item"><b>4. คริสตัลกับแนวทางรับมือ</b><br/>คริสตัลประจำตัว '+esc(personalCrystal.name||'-')+' มีคำแนะนำว่า '+esc(personalCrystal.healing||'')+'. คริสตัลประจำวัน '+esc(dailyCrystal.name||'-')+' มีคำแนะนำว่า '+esc(dailyCrystal.healing||'')+'. เลือกนำคำแนะนำที่เหมาะกับสถานการณ์จริงมาใช้เป็นเครื่องเตือนใจ และตรวจสอบข้อเท็จจริงควบคู่กัน</div>';
@@ -2601,7 +2600,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.error('Tarot/Rune detailed renderer failed; using safe fallback:', renderError);
       var bc = res.birthCard || {}, ec = res.eventCard || {}, pr = res.personalCrystal || {}, dc = res.dailyCrystalDate || {};
       var esc = function(v){return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
-      body = '<div class="pred-block"><h4>🌙 ผลประจำตัว</h4><p><b>ไพ่ประจำตัว:</b> '+esc(bc.name || 'Not specified')+'</p><p><b>รูนประจำตัว:</b> '+esc(res.rune ? (res.rune[0]+' '+(res.rune[1]||'')) : 'ไม่ได้ระบุเวลาเกิด')+'</p><p><b>คริสตัลประจำตัว:</b> '+esc(pr.name || 'ยังไม่ระบุ')+'</p></div>'+
+      body = '<div class="pred-block"><h4>🌙 ผลประจำตัว</h4><p><b>ไพ่ประจำตัว:</b> '+esc(bc.name || 'Not specified')+'</p>'+(res.rune ? '<p><b>รูนประจำตัว:</b> '+esc(res.rune[0]+' '+(res.rune[1]||''))+'</p>' : '')+'<p><b>คริสตัลประจำตัว:</b> '+esc(pr.name || 'ยังไม่ระบุ')+'</p></div>'+
         '<div class="pred-block"><h4>☀️ ผลประจำวัน</h4><p><b>ไพ่ประจำวัน:</b> '+esc(ec.name || 'Not specified')+'</p><p><b>รูนประจำวัน:</b> '+esc(res.dailyRune ? (res.dailyRune[0]+' '+(res.dailyRune[1]||'')) : 'ยังไม่ระบุ')+'</p><p><b>คริสตัลประจำวัน</b><br/><b>'+esc(dc.name || 'ยังไม่ระบุ')+'</b></p><p>แสดงข้อมูลที่มีอยู่ก่อน</p></div>';
     }
     setSafeHTML(resultsBox, '<span class="card-title result-heading">ผลการวิเคราะห์ไพ่ทาโรต์ + อักษรรูน · ร่วมกับโหรกระต่าย</span>' + body + featureCtaHtml('tarotRune'));
