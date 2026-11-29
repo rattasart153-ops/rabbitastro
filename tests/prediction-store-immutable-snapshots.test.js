@@ -52,6 +52,11 @@ test('first edit preserves immutable original collection and prior record versio
         content: encoded({ schemaVersion: 1, collection: 'Predictions', records })
       });
     }
+    const historyDirectory = 'data/predictions/history/predictions/' +
+      require('crypto').createHash('sha256').update('immutable-fixture').digest('hex').slice(0, 24);
+    if (method === 'GET' && relative === historyDirectory) {
+      return response(200, [{ type: 'file', name: 'v0001.json' }]);
+    }
     if (method === 'GET' && files.has(relative)) {
       return response(200, { type: 'file', sha: 'immutable-sha', content: encoded(files.get(relative)) });
     }
@@ -92,6 +97,15 @@ test('first edit preserves immutable original collection and prior record versio
   assert.equal(files.get(historyPath).version, 1);
   assert.equal(records[0].content, 'after edit');
   assert.equal(calls.filter(call => call.method === 'PUT').length, 3);
+
+  const versions = await store.history('Predictions', 'immutable-fixture');
+  assert.deepEqual(versions.map(item => item.version), [2, 1]);
+  assert.equal(versions[1].record.content, 'before edit');
+
+  const restored = await store.rollback('Predictions', 'immutable-fixture', 1, 'Tester');
+  assert.equal(restored.record.content, 'before edit');
+  assert.equal(restored.record.version, 3);
+  assert.equal(records[0].content, 'before edit');
 });
 
 test('original collection snapshot is immutable across later edits', async t => {
