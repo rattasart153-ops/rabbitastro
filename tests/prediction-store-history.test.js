@@ -103,6 +103,21 @@ test('save keeps at most 50 history snapshots and appends the previous current v
   assert.equal(saved.history[49].content, 'version 56');
 });
 
+test('editing a published prediction saves as Draft until Full Admin explicitly publishes it', async t => {
+  const current = record({ status: 'published', version: 8, content: 'published before edit' });
+  const mock = installMock(t, { collection: 'Predictions', records: [current] });
+
+  const saved = await store.save('Predictions', Object.assign({}, current, { content: 'edited draft content' }), 'Tester');
+  assert.equal(saved.status, 'draft');
+  assert.equal(mock.getRecords()[0].status, 'draft');
+  assert.equal(mock.getRecords()[0].content, 'edited draft content');
+
+  const published = await store.publish('Predictions', current.id, 'Tester');
+  assert.equal(published.status, 'published');
+  assert.equal(mock.getRecords()[0].status, 'published');
+  assert.equal(mock.getRecords()[0].content, 'edited draft content');
+});
+
 test('history returns current version first, followed by prior versions in descending order', async t => {
   const current = record({
     version: 3,
