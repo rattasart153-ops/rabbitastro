@@ -1,0 +1,3981 @@
+{
+  "schemaVersion": 1,
+  "collection": "Engine4Predictions",
+  "preservedAt": "2026-11-29T10:06:06.055Z",
+  "source": "first-write-before-migration",
+  "records": [
+    {
+      "id": "engine4:tarot-major:1",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Magician",
+      "title": "The Magician",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"group\":\"Major Arcana\",\"name\":\"The Magician\",\"thai\":\"นักมายากล\",\"meaning\":\"พลังเริ่มต้นและการใช้ความสามารถ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "group": "Major Arcana",
+          "name": "The Magician",
+          "thai": "นักมายากล",
+          "meaning": "พลังเริ่มต้นและการใช้ความสามารถ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 1
+    },
+    {
+      "id": "engine4:tarot-reflection:1",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Magician",
+      "title": "The Magician",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"reflection\":\"คุณอาจมีความสามารถหรือไอเดียอยู่แล้ว แต่ยังรอให้มั่นใจกว่านี้ ไพ่ใบนี้ชวนให้ถามตัวเองว่า วันนี้มีอะไรเล็ก ๆ ที่คุณเริ่มได้ด้วยสิ่งที่มีอยู่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "reflection": "คุณอาจมีความสามารถหรือไอเดียอยู่แล้ว แต่ยังรอให้มั่นใจกว่านี้ ไพ่ใบนี้ชวนให้ถามตัวเองว่า วันนี้มีอะไรเล็ก ๆ ที่คุณเริ่มได้ด้วยสิ่งที่มีอยู่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 101
+    },
+    {
+      "id": "engine4:tarot-major:2",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The High Priestess",
+      "title": "The High Priestess",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"group\":\"Major Arcana\",\"name\":\"The High Priestess\",\"thai\":\"มหาปุโรหิตหญิง\",\"meaning\":\"สัญชาตญาณและสิ่งที่ยังไม่เปิดเผย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "group": "Major Arcana",
+          "name": "The High Priestess",
+          "thai": "มหาปุโรหิตหญิง",
+          "meaning": "สัญชาตญาณและสิ่งที่ยังไม่เปิดเผย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 2
+    },
+    {
+      "id": "engine4:tarot-reflection:2",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The High Priestess",
+      "title": "The High Priestess",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"reflection\":\"อาจมีความรู้สึกบางอย่างที่คุณยังอธิบายไม่ได้ ไม่จำเป็นต้องรีบหาคำตอบ ลองฟังใจตัวเองพร้อมตรวจสอบข้อเท็จจริงไปด้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "reflection": "อาจมีความรู้สึกบางอย่างที่คุณยังอธิบายไม่ได้ ไม่จำเป็นต้องรีบหาคำตอบ ลองฟังใจตัวเองพร้อมตรวจสอบข้อเท็จจริงไปด้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 102
+    },
+    {
+      "id": "engine4:tarot-major:3",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Empress",
+      "title": "The Empress",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"group\":\"Major Arcana\",\"name\":\"The Empress\",\"thai\":\"จักรพรรดินี\",\"meaning\":\"การเติบโตและความอุดมสมบูรณ์\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "group": "Major Arcana",
+          "name": "The Empress",
+          "thai": "จักรพรรดินี",
+          "meaning": "การเติบโตและความอุดมสมบูรณ์"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 3
+    },
+    {
+      "id": "engine4:tarot-reflection:3",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Empress",
+      "title": "The Empress",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"reflection\":\"คุณอาจทุ่มเทดูแลสิ่งอื่นจนลืมดูแลตัวเอง ไพ่ใบนี้ชวนให้สังเกตว่าอะไรทำให้คุณรู้สึกเติบโต และคุณต้องการการดูแลแบบไหน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "reflection": "คุณอาจทุ่มเทดูแลสิ่งอื่นจนลืมดูแลตัวเอง ไพ่ใบนี้ชวนให้สังเกตว่าอะไรทำให้คุณรู้สึกเติบโต และคุณต้องการการดูแลแบบไหน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 103
+    },
+    {
+      "id": "engine4:tarot-major:4",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Emperor",
+      "title": "The Emperor",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"group\":\"Major Arcana\",\"name\":\"The Emperor\",\"thai\":\"จักรพรรดิ\",\"meaning\":\"โครงสร้าง อำนาจ และความรับผิดชอบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "group": "Major Arcana",
+          "name": "The Emperor",
+          "thai": "จักรพรรดิ",
+          "meaning": "โครงสร้าง อำนาจ และความรับผิดชอบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 4
+    },
+    {
+      "id": "engine4:tarot-reflection:4",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Emperor",
+      "title": "The Emperor",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"reflection\":\"คุณอาจพยายามจัดการทุกอย่างให้มั่นคง เพราะไม่อยากให้สิ่งต่าง ๆ หลุดมือ ลองแยกดูว่าอะไรควบคุมได้ และอะไรไม่จำเป็นต้องแบกไว้คนเดียว\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "reflection": "คุณอาจพยายามจัดการทุกอย่างให้มั่นคง เพราะไม่อยากให้สิ่งต่าง ๆ หลุดมือ ลองแยกดูว่าอะไรควบคุมได้ และอะไรไม่จำเป็นต้องแบกไว้คนเดียว"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 104
+    },
+    {
+      "id": "engine4:tarot-major:5",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Hierophant",
+      "title": "The Hierophant",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"group\":\"Major Arcana\",\"name\":\"The Hierophant\",\"thai\":\"พระสังฆราช\",\"meaning\":\"ความรู้ กฎ และคำแนะนำ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "group": "Major Arcana",
+          "name": "The Hierophant",
+          "thai": "พระสังฆราช",
+          "meaning": "ความรู้ กฎ และคำแนะนำ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 5
+    },
+    {
+      "id": "engine4:tarot-reflection:5",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Hierophant",
+      "title": "The Hierophant",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"reflection\":\"คุณอาจกำลังมองหาคำตอบจากกฎเกณฑ์หรือคำแนะนำของคนอื่น ลองถามตัวเองด้วยว่าอะไรสอดคล้องกับคุณค่าที่คุณเชื่อจริง ๆ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "reflection": "คุณอาจกำลังมองหาคำตอบจากกฎเกณฑ์หรือคำแนะนำของคนอื่น ลองถามตัวเองด้วยว่าอะไรสอดคล้องกับคุณค่าที่คุณเชื่อจริง ๆ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 105
+    },
+    {
+      "id": "engine4:tarot-major:6",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Lovers",
+      "title": "The Lovers",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"group\":\"Major Arcana\",\"name\":\"The Lovers\",\"thai\":\"คู่รัก\",\"meaning\":\"ความสัมพันธ์และทางเลือก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "group": "Major Arcana",
+          "name": "The Lovers",
+          "thai": "คู่รัก",
+          "meaning": "ความสัมพันธ์และทางเลือก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 6
+    },
+    {
+      "id": "engine4:tarot-reflection:6",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Lovers",
+      "title": "The Lovers",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"reflection\":\"เรื่องนี้อาจเกี่ยวกับการเลือกให้ตรงกับหัวใจ โดยไม่ละเลยผลกระทบต่อคนอื่น ลองสำรวจว่าคุณกำลังเลือกจากความต้องการจริงหรือจากความกลัวว่าจะทำให้ใครผิดหวัง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "reflection": "เรื่องนี้อาจเกี่ยวกับการเลือกให้ตรงกับหัวใจ โดยไม่ละเลยผลกระทบต่อคนอื่น ลองสำรวจว่าคุณกำลังเลือกจากความต้องการจริงหรือจากความกลัวว่าจะทำให้ใครผิดหวัง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 106
+    },
+    {
+      "id": "engine4:tarot-major:7",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Chariot",
+      "title": "The Chariot",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"group\":\"Major Arcana\",\"name\":\"The Chariot\",\"thai\":\"รถศึก\",\"meaning\":\"การเดินหน้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "group": "Major Arcana",
+          "name": "The Chariot",
+          "thai": "รถศึก",
+          "meaning": "การเดินหน้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 7
+    },
+    {
+      "id": "engine4:tarot-reflection:7",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Chariot",
+      "title": "The Chariot",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"reflection\":\"คุณมีแรงผลักดันให้เดินหน้า แต่ไม่จำเป็นต้องเร่งจนเหนื่อย ไพ่ใบนี้ชวนให้เลือกทิศทางที่สำคัญ แล้วค่อย ๆ ไปในจังหวะที่ดูแลตัวเองได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "reflection": "คุณมีแรงผลักดันให้เดินหน้า แต่ไม่จำเป็นต้องเร่งจนเหนื่อย ไพ่ใบนี้ชวนให้เลือกทิศทางที่สำคัญ แล้วค่อย ๆ ไปในจังหวะที่ดูแลตัวเองได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 107
+    },
+    {
+      "id": "engine4:tarot-major:8",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Strength",
+      "title": "Strength",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"group\":\"Major Arcana\",\"name\":\"Strength\",\"thai\":\"พละกำลัง\",\"meaning\":\"ความกล้าและการควบคุมอารมณ์\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "group": "Major Arcana",
+          "name": "Strength",
+          "thai": "พละกำลัง",
+          "meaning": "ความกล้าและการควบคุมอารมณ์"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 8
+    },
+    {
+      "id": "engine4:tarot-reflection:8",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Strength",
+      "title": "Strength",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"reflection\":\"ความเข้มแข็งไม่ใช่การเก็บทุกอย่างไว้คนเดียว ลองยอมรับความรู้สึกที่เกิดขึ้นโดยไม่ตำหนิตัวเอง แล้วเลือกตอบสนองอย่างที่คุณภูมิใจได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "reflection": "ความเข้มแข็งไม่ใช่การเก็บทุกอย่างไว้คนเดียว ลองยอมรับความรู้สึกที่เกิดขึ้นโดยไม่ตำหนิตัวเอง แล้วเลือกตอบสนองอย่างที่คุณภูมิใจได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 108
+    },
+    {
+      "id": "engine4:tarot-major:9",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Hermit",
+      "title": "The Hermit",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"group\":\"Major Arcana\",\"name\":\"The Hermit\",\"thai\":\"ฤๅษี\",\"meaning\":\"การค้นหาคำตอบภายใน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "group": "Major Arcana",
+          "name": "The Hermit",
+          "thai": "ฤๅษี",
+          "meaning": "การค้นหาคำตอบภายใน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 9
+    },
+    {
+      "id": "engine4:tarot-reflection:9",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Hermit",
+      "title": "The Hermit",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"reflection\":\"บางทีคุณอาจต้องการพื้นที่เงียบ ๆ เพื่อฟังเสียงตัวเอง การพักหรือถอยออกมาทบทวนไม่ใช่ความล้มเหลว แต่เป็นส่วนหนึ่งของการรู้จักตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "reflection": "บางทีคุณอาจต้องการพื้นที่เงียบ ๆ เพื่อฟังเสียงตัวเอง การพักหรือถอยออกมาทบทวนไม่ใช่ความล้มเหลว แต่เป็นส่วนหนึ่งของการรู้จักตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 109
+    },
+    {
+      "id": "engine4:tarot-major:10",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Wheel of Fortune",
+      "title": "Wheel of Fortune",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":10,\"group\":\"Major Arcana\",\"name\":\"Wheel of Fortune\",\"thai\":\"กงล้อแห่งโชคชะตา\",\"meaning\":\"การเปลี่ยนแปลงและโอกาส\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 10,
+          "group": "Major Arcana",
+          "name": "Wheel of Fortune",
+          "thai": "กงล้อแห่งโชคชะตา",
+          "meaning": "การเปลี่ยนแปลงและโอกาส"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 10
+    },
+    {
+      "id": "engine4:tarot-reflection:10",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Wheel of Fortune",
+      "title": "Wheel of Fortune",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":10,\"reflection\":\"ชีวิตมีจังหวะที่เปลี่ยนไปโดยเราไม่ได้เลือกทั้งหมด ลองสังเกตว่าคุณกำลังยึดกับแผนเดิมเพราะยังเหมาะอยู่ หรือเพราะกลัวการเริ่มใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 10,
+          "reflection": "ชีวิตมีจังหวะที่เปลี่ยนไปโดยเราไม่ได้เลือกทั้งหมด ลองสังเกตว่าคุณกำลังยึดกับแผนเดิมเพราะยังเหมาะอยู่ หรือเพราะกลัวการเริ่มใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 110
+    },
+    {
+      "id": "engine4:tarot-major:11",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Justice",
+      "title": "Justice",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":11,\"group\":\"Major Arcana\",\"name\":\"Justice\",\"thai\":\"ความยุติธรรม\",\"meaning\":\"เหตุผลและความสมดุล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 11,
+          "group": "Major Arcana",
+          "name": "Justice",
+          "thai": "ความยุติธรรม",
+          "meaning": "เหตุผลและความสมดุล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 11
+    },
+    {
+      "id": "engine4:tarot-reflection:11",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Justice",
+      "title": "Justice",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":11,\"reflection\":\"คุณอาจกำลังตัดสินตัวเองเข้มงวดเกินไป ไพ่ใบนี้ชวนให้มองเรื่องเดียวกันอย่างเป็นธรรม ทั้งต่อคนอื่นและต่อตัวคุณเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 11,
+          "reflection": "คุณอาจกำลังตัดสินตัวเองเข้มงวดเกินไป ไพ่ใบนี้ชวนให้มองเรื่องเดียวกันอย่างเป็นธรรม ทั้งต่อคนอื่นและต่อตัวคุณเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 111
+    },
+    {
+      "id": "engine4:tarot-major:12",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Hanged Man",
+      "title": "The Hanged Man",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":12,\"group\":\"Major Arcana\",\"name\":\"The Hanged Man\",\"thai\":\"คนแขวนคอ\",\"meaning\":\"การหยุดและมองมุมใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 12,
+          "group": "Major Arcana",
+          "name": "The Hanged Man",
+          "thai": "คนแขวนคอ",
+          "meaning": "การหยุดและมองมุมใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 12
+    },
+    {
+      "id": "engine4:tarot-reflection:12",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Hanged Man",
+      "title": "The Hanged Man",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":12,\"reflection\":\"หากตอนนี้อะไรยังไม่เดินหน้า อาจถึงเวลาลองมองจากอีกมุม ไม่จำเป็นต้องฝืนแก้ทุกอย่างในทันที\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 12,
+          "reflection": "หากตอนนี้อะไรยังไม่เดินหน้า อาจถึงเวลาลองมองจากอีกมุม ไม่จำเป็นต้องฝืนแก้ทุกอย่างในทันที"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 112
+    },
+    {
+      "id": "engine4:tarot-major:13",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Death",
+      "title": "Death",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":13,\"group\":\"Major Arcana\",\"name\":\"Death\",\"thai\":\"ความตาย\",\"meaning\":\"การจบของเก่าและเริ่มบทใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 13,
+          "group": "Major Arcana",
+          "name": "Death",
+          "thai": "ความตาย",
+          "meaning": "การจบของเก่าและเริ่มบทใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 13
+    },
+    {
+      "id": "engine4:tarot-reflection:13",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Death",
+      "title": "Death",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":13,\"reflection\":\"การจบลงบางอย่างอาจทำให้ใจเสียดาย แม้รู้ว่าถึงเวลาปล่อยแล้ว คุณไม่จำเป็นต้องลืมอดีต แค่ค่อย ๆ ให้พื้นที่กับสิ่งใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 13,
+          "reflection": "การจบลงบางอย่างอาจทำให้ใจเสียดาย แม้รู้ว่าถึงเวลาปล่อยแล้ว คุณไม่จำเป็นต้องลืมอดีต แค่ค่อย ๆ ให้พื้นที่กับสิ่งใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 113
+    },
+    {
+      "id": "engine4:tarot-major:14",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Temperance",
+      "title": "Temperance",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":14,\"group\":\"Major Arcana\",\"name\":\"Temperance\",\"thai\":\"พอดี\",\"meaning\":\"การปรับสมดุล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 14,
+          "group": "Major Arcana",
+          "name": "Temperance",
+          "thai": "พอดี",
+          "meaning": "การปรับสมดุล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 14
+    },
+    {
+      "id": "engine4:tarot-reflection:14",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Temperance",
+      "title": "Temperance",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":14,\"reflection\":\"คุณอาจกำลังพยายามทำหลายเรื่องให้ลงตัว ไพ่ใบนี้เตือนอย่างอ่อนโยนว่า คุณไม่จำเป็นต้องแก้ทุกอย่างพร้อมกัน ค่อย ๆ ปรับทีละส่วนได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 14,
+          "reflection": "คุณอาจกำลังพยายามทำหลายเรื่องให้ลงตัว ไพ่ใบนี้เตือนอย่างอ่อนโยนว่า คุณไม่จำเป็นต้องแก้ทุกอย่างพร้อมกัน ค่อย ๆ ปรับทีละส่วนได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 114
+    },
+    {
+      "id": "engine4:tarot-major:15",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Devil",
+      "title": "The Devil",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":15,\"group\":\"Major Arcana\",\"name\":\"The Devil\",\"thai\":\"ปีศาจ\",\"meaning\":\"แรงยึดติดและสิ่งที่ต้องรู้เท่าทัน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 15,
+          "group": "Major Arcana",
+          "name": "The Devil",
+          "thai": "ปีศาจ",
+          "meaning": "แรงยึดติดและสิ่งที่ต้องรู้เท่าทัน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 15
+    },
+    {
+      "id": "engine4:tarot-reflection:15",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Devil",
+      "title": "The Devil",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":15,\"reflection\":\"ลองสังเกตสิ่งที่คุณรู้สึกว่าขาดไม่ได้ ทั้งความคาดหวัง ความสัมพันธ์ หรือความสำเร็จ โดยไม่ต้องตำหนิตัวเอง การเห็นมันชัดคือจุดเริ่มต้นของการเลือกใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 15,
+          "reflection": "ลองสังเกตสิ่งที่คุณรู้สึกว่าขาดไม่ได้ ทั้งความคาดหวัง ความสัมพันธ์ หรือความสำเร็จ โดยไม่ต้องตำหนิตัวเอง การเห็นมันชัดคือจุดเริ่มต้นของการเลือกใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 115
+    },
+    {
+      "id": "engine4:tarot-major:16",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Tower",
+      "title": "The Tower",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":16,\"group\":\"Major Arcana\",\"name\":\"The Tower\",\"thai\":\"หอคอย\",\"meaning\":\"การเปลี่ยนฉับพลัน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 16,
+          "group": "Major Arcana",
+          "name": "The Tower",
+          "thai": "หอคอย",
+          "meaning": "การเปลี่ยนฉับพลัน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 16
+    },
+    {
+      "id": "engine4:tarot-reflection:16",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Tower",
+      "title": "The Tower",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":16,\"reflection\":\"เมื่อสิ่งที่เคยมั่นคงเปลี่ยนไป คุณอาจรู้สึกเสียหลักได้ ให้เวลาตัวเองตั้งตัว แล้วค่อยดูว่าอะไรยังสำคัญและอะไรควรสร้างขึ้นใหม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 16,
+          "reflection": "เมื่อสิ่งที่เคยมั่นคงเปลี่ยนไป คุณอาจรู้สึกเสียหลักได้ ให้เวลาตัวเองตั้งตัว แล้วค่อยดูว่าอะไรยังสำคัญและอะไรควรสร้างขึ้นใหม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 116
+    },
+    {
+      "id": "engine4:tarot-major:17",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Star",
+      "title": "The Star",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":17,\"group\":\"Major Arcana\",\"name\":\"The Star\",\"thai\":\"ดาว\",\"meaning\":\"ความหวัง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 17,
+          "group": "Major Arcana",
+          "name": "The Star",
+          "thai": "ดาว",
+          "meaning": "ความหวัง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 17
+    },
+    {
+      "id": "engine4:tarot-reflection:17",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Star",
+      "title": "The Star",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":17,\"reflection\":\"แม้คุณยังไม่เห็นคำตอบทั้งหมด ความหวังเล็ก ๆ ก็มีความหมาย ลองจำไว้ว่าสิ่งที่คุณผ่านมาบอกถึงความพยายามของคุณด้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 17,
+          "reflection": "แม้คุณยังไม่เห็นคำตอบทั้งหมด ความหวังเล็ก ๆ ก็มีความหมาย ลองจำไว้ว่าสิ่งที่คุณผ่านมาบอกถึงความพยายามของคุณด้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 117
+    },
+    {
+      "id": "engine4:tarot-major:18",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Moon",
+      "title": "The Moon",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":18,\"group\":\"Major Arcana\",\"name\":\"The Moon\",\"thai\":\"ดวงจันทร์\",\"meaning\":\"ความไม่แน่ใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 18,
+          "group": "Major Arcana",
+          "name": "The Moon",
+          "thai": "ดวงจันทร์",
+          "meaning": "ความไม่แน่ใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 18
+    },
+    {
+      "id": "engine4:tarot-reflection:18",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Moon",
+      "title": "The Moon",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":18,\"reflection\":\"ความไม่แน่ใจอาจทำให้ใจเติมเรื่องราวขึ้นมาเอง ลองแยกสิ่งที่รู้จริงออกจากสิ่งที่กลัว แล้วอ่อนโยนกับตัวเองระหว่างรอความชัดเจน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 18,
+          "reflection": "ความไม่แน่ใจอาจทำให้ใจเติมเรื่องราวขึ้นมาเอง ลองแยกสิ่งที่รู้จริงออกจากสิ่งที่กลัว แล้วอ่อนโยนกับตัวเองระหว่างรอความชัดเจน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 118
+    },
+    {
+      "id": "engine4:tarot-major:19",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The Sun",
+      "title": "The Sun",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":19,\"group\":\"Major Arcana\",\"name\":\"The Sun\",\"thai\":\"ดวงอาทิตย์\",\"meaning\":\"ความชัดเจน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 19,
+          "group": "Major Arcana",
+          "name": "The Sun",
+          "thai": "ดวงอาทิตย์",
+          "meaning": "ความชัดเจน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 19
+    },
+    {
+      "id": "engine4:tarot-reflection:19",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The Sun",
+      "title": "The Sun",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":19,\"reflection\":\"คุณมีสิทธิ์ยอมรับความสุขและความสำเร็จของตัวเองโดยไม่ต้องรู้สึกผิด ลองสังเกตว่าอะไรทำให้คุณรู้สึกเป็นตัวเองอย่างสบายใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 19,
+          "reflection": "คุณมีสิทธิ์ยอมรับความสุขและความสำเร็จของตัวเองโดยไม่ต้องรู้สึกผิด ลองสังเกตว่าอะไรทำให้คุณรู้สึกเป็นตัวเองอย่างสบายใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 119
+    },
+    {
+      "id": "engine4:tarot-major:20",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "Judgement",
+      "title": "Judgement",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":20,\"group\":\"Major Arcana\",\"name\":\"Judgement\",\"thai\":\"พิพากษา\",\"meaning\":\"การตื่นรู้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 20,
+          "group": "Major Arcana",
+          "name": "Judgement",
+          "thai": "พิพากษา",
+          "meaning": "การตื่นรู้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 20
+    },
+    {
+      "id": "engine4:tarot-reflection:20",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "Judgement",
+      "title": "Judgement",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":20,\"reflection\":\"บางเรื่องกำลังชวนให้คุณกลับมาทบทวนตัวเอง ไม่ใช่เพื่อโทษอดีต แต่เพื่อเข้าใจว่าคุณเรียนรู้อะไรและอยากเลือกต่างไปอย่างไร\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 20,
+          "reflection": "บางเรื่องกำลังชวนให้คุณกลับมาทบทวนตัวเอง ไม่ใช่เพื่อโทษอดีต แต่เพื่อเข้าใจว่าคุณเรียนรู้อะไรและอยากเลือกต่างไปอย่างไร"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 120
+    },
+    {
+      "id": "engine4:tarot-major:21",
+      "engineId": "engine4",
+      "parentId": "TAROT_MAJOR",
+      "name": "The World",
+      "title": "The World",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":21,\"group\":\"Major Arcana\",\"name\":\"The World\",\"thai\":\"โลก\",\"meaning\":\"ความสมบูรณ์และการปิดวงจร\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 21,
+          "group": "Major Arcana",
+          "name": "The World",
+          "thai": "โลก",
+          "meaning": "ความสมบูรณ์และการปิดวงจร"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 21
+    },
+    {
+      "id": "engine4:tarot-reflection:21",
+      "engineId": "engine4",
+      "parentId": "TAROT_SELF_REFLECTION",
+      "name": "The World",
+      "title": "The World",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":21,\"reflection\":\"คุณอาจมาถึงจุดที่ควรเห็นคุณค่าของสิ่งที่ผ่านมาด้วย ไม่ต้องรอให้ทุกอย่างสมบูรณ์แบบก่อนจึงจะภูมิใจในตัวเองได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 21,
+          "reflection": "คุณอาจมาถึงจุดที่ควรเห็นคุณค่าของสิ่งที่ผ่านมาด้วย ไม่ต้องรอให้ทุกอย่างสมบูรณ์แบบก่อนจึงจะภูมิใจในตัวเองได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 121
+    },
+    {
+      "id": "engine4:tarot-minor:1",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ace of Wands",
+      "title": "Ace of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Ace\",\"name\":\"Ace of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ace ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Ace",
+          "name": "Ace of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ace ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 201
+    },
+    {
+      "id": "engine4:tarot-minor:2",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Two of Wands",
+      "title": "Two of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Two\",\"name\":\"Two of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Two ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Two",
+          "name": "Two of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Two ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 202
+    },
+    {
+      "id": "engine4:tarot-minor:3",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Three of Wands",
+      "title": "Three of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Three\",\"name\":\"Three of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Three ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Three",
+          "name": "Three of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Three ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 203
+    },
+    {
+      "id": "engine4:tarot-minor:4",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Four of Wands",
+      "title": "Four of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Four\",\"name\":\"Four of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Four ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Four",
+          "name": "Four of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Four ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 204
+    },
+    {
+      "id": "engine4:tarot-minor:5",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Five of Wands",
+      "title": "Five of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Five\",\"name\":\"Five of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Five ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Five",
+          "name": "Five of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Five ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 205
+    },
+    {
+      "id": "engine4:tarot-minor:6",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Six of Wands",
+      "title": "Six of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Six\",\"name\":\"Six of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Six ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Six",
+          "name": "Six of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Six ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 206
+    },
+    {
+      "id": "engine4:tarot-minor:7",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Seven of Wands",
+      "title": "Seven of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Seven\",\"name\":\"Seven of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Seven ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Seven",
+          "name": "Seven of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Seven ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 207
+    },
+    {
+      "id": "engine4:tarot-minor:8",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Eight of Wands",
+      "title": "Eight of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Eight\",\"name\":\"Eight of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Eight ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Eight",
+          "name": "Eight of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Eight ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 208
+    },
+    {
+      "id": "engine4:tarot-minor:9",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Nine of Wands",
+      "title": "Nine of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Nine\",\"name\":\"Nine of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Nine ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Nine",
+          "name": "Nine of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Nine ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 209
+    },
+    {
+      "id": "engine4:tarot-minor:10",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ten of Wands",
+      "title": "Ten of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":10,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Ten\",\"name\":\"Ten of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ten ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 10,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Ten",
+          "name": "Ten of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ten ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 210
+    },
+    {
+      "id": "engine4:tarot-minor:11",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Page of Wands",
+      "title": "Page of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":11,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Page\",\"name\":\"Page of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Page ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 11,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Page",
+          "name": "Page of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Page ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 211
+    },
+    {
+      "id": "engine4:tarot-minor:12",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Knight of Wands",
+      "title": "Knight of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":12,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Knight\",\"name\":\"Knight of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Knight ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 12,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Knight",
+          "name": "Knight of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Knight ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 212
+    },
+    {
+      "id": "engine4:tarot-minor:13",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Queen of Wands",
+      "title": "Queen of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":13,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"Queen\",\"name\":\"Queen of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Queen ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 13,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "Queen",
+          "name": "Queen of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Queen ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 213
+    },
+    {
+      "id": "engine4:tarot-minor:14",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "King of Wands",
+      "title": "King of Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":14,\"group\":\"Minor Arcana\",\"suit\":\"Wands\",\"thaiSuit\":\"ไม้เท้า\",\"rank\":\"King\",\"name\":\"King of Wands\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"King ไม้เท้า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 14,
+          "group": "Minor Arcana",
+          "suit": "Wands",
+          "thaiSuit": "ไม้เท้า",
+          "rank": "King",
+          "name": "King of Wands",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "King ไม้เท้า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 214
+    },
+    {
+      "id": "engine4:tarot-minor:15",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ace of Cups",
+      "title": "Ace of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":15,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Ace\",\"name\":\"Ace of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ace ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 15,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Ace",
+          "name": "Ace of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ace ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 215
+    },
+    {
+      "id": "engine4:tarot-minor:16",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Two of Cups",
+      "title": "Two of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":16,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Two\",\"name\":\"Two of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Two ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 16,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Two",
+          "name": "Two of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Two ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 216
+    },
+    {
+      "id": "engine4:tarot-minor:17",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Three of Cups",
+      "title": "Three of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":17,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Three\",\"name\":\"Three of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Three ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 17,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Three",
+          "name": "Three of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Three ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 217
+    },
+    {
+      "id": "engine4:tarot-minor:18",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Four of Cups",
+      "title": "Four of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":18,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Four\",\"name\":\"Four of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Four ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 18,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Four",
+          "name": "Four of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Four ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 218
+    },
+    {
+      "id": "engine4:tarot-minor:19",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Five of Cups",
+      "title": "Five of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":19,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Five\",\"name\":\"Five of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Five ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 19,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Five",
+          "name": "Five of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Five ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 219
+    },
+    {
+      "id": "engine4:tarot-minor:20",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Six of Cups",
+      "title": "Six of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":20,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Six\",\"name\":\"Six of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Six ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 20,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Six",
+          "name": "Six of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Six ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 220
+    },
+    {
+      "id": "engine4:tarot-minor:21",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Seven of Cups",
+      "title": "Seven of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":21,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Seven\",\"name\":\"Seven of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Seven ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 21,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Seven",
+          "name": "Seven of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Seven ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 221
+    },
+    {
+      "id": "engine4:tarot-minor:22",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Eight of Cups",
+      "title": "Eight of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":22,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Eight\",\"name\":\"Eight of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Eight ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 22,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Eight",
+          "name": "Eight of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Eight ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 222
+    },
+    {
+      "id": "engine4:tarot-minor:23",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Nine of Cups",
+      "title": "Nine of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":23,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Nine\",\"name\":\"Nine of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Nine ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 23,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Nine",
+          "name": "Nine of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Nine ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 223
+    },
+    {
+      "id": "engine4:tarot-minor:24",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ten of Cups",
+      "title": "Ten of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":24,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Ten\",\"name\":\"Ten of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ten ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 24,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Ten",
+          "name": "Ten of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ten ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 224
+    },
+    {
+      "id": "engine4:tarot-minor:25",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Page of Cups",
+      "title": "Page of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":25,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Page\",\"name\":\"Page of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Page ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 25,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Page",
+          "name": "Page of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Page ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 225
+    },
+    {
+      "id": "engine4:tarot-minor:26",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Knight of Cups",
+      "title": "Knight of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":26,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Knight\",\"name\":\"Knight of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Knight ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 26,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Knight",
+          "name": "Knight of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Knight ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 226
+    },
+    {
+      "id": "engine4:tarot-minor:27",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Queen of Cups",
+      "title": "Queen of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":27,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"Queen\",\"name\":\"Queen of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Queen ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 27,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "Queen",
+          "name": "Queen of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Queen ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 227
+    },
+    {
+      "id": "engine4:tarot-minor:28",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "King of Cups",
+      "title": "King of Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":28,\"group\":\"Minor Arcana\",\"suit\":\"Cups\",\"thaiSuit\":\"ถ้วย\",\"rank\":\"King\",\"name\":\"King of Cups\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"King ถ้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 28,
+          "group": "Minor Arcana",
+          "suit": "Cups",
+          "thaiSuit": "ถ้วย",
+          "rank": "King",
+          "name": "King of Cups",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "King ถ้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 228
+    },
+    {
+      "id": "engine4:tarot-minor:29",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ace of Pentacles",
+      "title": "Ace of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":29,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Ace\",\"name\":\"Ace of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ace เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 29,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Ace",
+          "name": "Ace of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ace เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 229
+    },
+    {
+      "id": "engine4:tarot-minor:30",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Two of Pentacles",
+      "title": "Two of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":30,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Two\",\"name\":\"Two of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Two เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 30,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Two",
+          "name": "Two of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Two เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 230
+    },
+    {
+      "id": "engine4:tarot-minor:31",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Three of Pentacles",
+      "title": "Three of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":31,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Three\",\"name\":\"Three of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Three เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 31,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Three",
+          "name": "Three of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Three เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 231
+    },
+    {
+      "id": "engine4:tarot-minor:32",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Four of Pentacles",
+      "title": "Four of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":32,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Four\",\"name\":\"Four of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Four เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 32,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Four",
+          "name": "Four of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Four เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 232
+    },
+    {
+      "id": "engine4:tarot-minor:33",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Five of Pentacles",
+      "title": "Five of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":33,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Five\",\"name\":\"Five of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Five เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 33,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Five",
+          "name": "Five of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Five เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 233
+    },
+    {
+      "id": "engine4:tarot-minor:34",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Six of Pentacles",
+      "title": "Six of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":34,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Six\",\"name\":\"Six of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Six เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 34,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Six",
+          "name": "Six of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Six เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 234
+    },
+    {
+      "id": "engine4:tarot-minor:35",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Seven of Pentacles",
+      "title": "Seven of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":35,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Seven\",\"name\":\"Seven of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Seven เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 35,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Seven",
+          "name": "Seven of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Seven เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 235
+    },
+    {
+      "id": "engine4:tarot-minor:36",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Eight of Pentacles",
+      "title": "Eight of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":36,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Eight\",\"name\":\"Eight of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Eight เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 36,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Eight",
+          "name": "Eight of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Eight เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 236
+    },
+    {
+      "id": "engine4:tarot-minor:37",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Nine of Pentacles",
+      "title": "Nine of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":37,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Nine\",\"name\":\"Nine of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Nine เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 37,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Nine",
+          "name": "Nine of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Nine เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 237
+    },
+    {
+      "id": "engine4:tarot-minor:38",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ten of Pentacles",
+      "title": "Ten of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":38,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Ten\",\"name\":\"Ten of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ten เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 38,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Ten",
+          "name": "Ten of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ten เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 238
+    },
+    {
+      "id": "engine4:tarot-minor:39",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Page of Pentacles",
+      "title": "Page of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":39,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Page\",\"name\":\"Page of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Page เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 39,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Page",
+          "name": "Page of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Page เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 239
+    },
+    {
+      "id": "engine4:tarot-minor:40",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Knight of Pentacles",
+      "title": "Knight of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":40,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Knight\",\"name\":\"Knight of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Knight เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 40,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Knight",
+          "name": "Knight of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Knight เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 240
+    },
+    {
+      "id": "engine4:tarot-minor:41",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Queen of Pentacles",
+      "title": "Queen of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":41,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"Queen\",\"name\":\"Queen of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Queen เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 41,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "Queen",
+          "name": "Queen of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Queen เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 241
+    },
+    {
+      "id": "engine4:tarot-minor:42",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "King of Pentacles",
+      "title": "King of Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":42,\"group\":\"Minor Arcana\",\"suit\":\"Pentacles\",\"thaiSuit\":\"เหรียญ\",\"rank\":\"King\",\"name\":\"King of Pentacles\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"King เหรียญ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 42,
+          "group": "Minor Arcana",
+          "suit": "Pentacles",
+          "thaiSuit": "เหรียญ",
+          "rank": "King",
+          "name": "King of Pentacles",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "King เหรียญ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 242
+    },
+    {
+      "id": "engine4:tarot-minor:43",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ace of Swords",
+      "title": "Ace of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":43,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Ace\",\"name\":\"Ace of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ace ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 43,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Ace",
+          "name": "Ace of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ace ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 243
+    },
+    {
+      "id": "engine4:tarot-minor:44",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Two of Swords",
+      "title": "Two of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":44,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Two\",\"name\":\"Two of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Two ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 44,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Two",
+          "name": "Two of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Two ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 244
+    },
+    {
+      "id": "engine4:tarot-minor:45",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Three of Swords",
+      "title": "Three of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":45,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Three\",\"name\":\"Three of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Three ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 45,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Three",
+          "name": "Three of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Three ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 245
+    },
+    {
+      "id": "engine4:tarot-minor:46",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Four of Swords",
+      "title": "Four of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":46,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Four\",\"name\":\"Four of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Four ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 46,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Four",
+          "name": "Four of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Four ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 246
+    },
+    {
+      "id": "engine4:tarot-minor:47",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Five of Swords",
+      "title": "Five of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":47,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Five\",\"name\":\"Five of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Five ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 47,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Five",
+          "name": "Five of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Five ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 247
+    },
+    {
+      "id": "engine4:tarot-minor:48",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Six of Swords",
+      "title": "Six of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":48,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Six\",\"name\":\"Six of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Six ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 48,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Six",
+          "name": "Six of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Six ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 248
+    },
+    {
+      "id": "engine4:tarot-minor:49",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Seven of Swords",
+      "title": "Seven of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":49,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Seven\",\"name\":\"Seven of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Seven ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 49,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Seven",
+          "name": "Seven of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Seven ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 249
+    },
+    {
+      "id": "engine4:tarot-minor:50",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Eight of Swords",
+      "title": "Eight of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":50,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Eight\",\"name\":\"Eight of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Eight ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 50,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Eight",
+          "name": "Eight of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Eight ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 250
+    },
+    {
+      "id": "engine4:tarot-minor:51",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Nine of Swords",
+      "title": "Nine of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":51,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Nine\",\"name\":\"Nine of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Nine ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 51,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Nine",
+          "name": "Nine of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Nine ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 251
+    },
+    {
+      "id": "engine4:tarot-minor:52",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Ten of Swords",
+      "title": "Ten of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":52,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Ten\",\"name\":\"Ten of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Ten ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 52,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Ten",
+          "name": "Ten of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Ten ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 252
+    },
+    {
+      "id": "engine4:tarot-minor:53",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Page of Swords",
+      "title": "Page of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":53,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Page\",\"name\":\"Page of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Page ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 53,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Page",
+          "name": "Page of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Page ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 253
+    },
+    {
+      "id": "engine4:tarot-minor:54",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Knight of Swords",
+      "title": "Knight of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":54,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Knight\",\"name\":\"Knight of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Knight ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 54,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Knight",
+          "name": "Knight of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Knight ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 254
+    },
+    {
+      "id": "engine4:tarot-minor:55",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "Queen of Swords",
+      "title": "Queen of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":55,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"Queen\",\"name\":\"Queen of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"Queen ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 55,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "Queen",
+          "name": "Queen of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "Queen ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 255
+    },
+    {
+      "id": "engine4:tarot-minor:56",
+      "engineId": "engine4",
+      "parentId": "TAROT_MINOR",
+      "name": "King of Swords",
+      "title": "King of Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":56,\"group\":\"Minor Arcana\",\"suit\":\"Swords\",\"thaiSuit\":\"ดาบ\",\"rank\":\"King\",\"name\":\"King of Swords\",\"meaning\":\"แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น\",\"thai\":\"King ดาบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 56,
+          "group": "Minor Arcana",
+          "suit": "Swords",
+          "thaiSuit": "ดาบ",
+          "rank": "King",
+          "name": "King of Swords",
+          "meaning": "แนวโน้มและรูปแบบของเหตุการณ์ที่กำลังเกิดขึ้น",
+          "thai": "King ดาบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 256
+    },
+    {
+      "id": "engine4:rune:1",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Fehu",
+      "title": "Fehu",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"name\":\"Fehu\",\"symbol\":\"ᚠ\",\"meaning\":\"ทรัพย์สินและการเริ่มสร้างคุณค่า\",\"advice\":\"ใช้ทรัพยากรให้เกิดผล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "name": "Fehu",
+          "symbol": "ᚠ",
+          "meaning": "ทรัพย์สินและการเริ่มสร้างคุณค่า",
+          "advice": "ใช้ทรัพยากรให้เกิดผล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 301
+    },
+    {
+      "id": "engine4:rune-reflection:1",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Fehu",
+      "title": "Fehu",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"name\":\"Fehu\",\"reflection\":\"คุณค่าในตัวเองไม่จำเป็นต้องวัดจากสิ่งที่ครอบครอง ลองถามว่าทรัพยากรและความสามารถที่มีจะช่วยชีวิตคุณอย่างไร\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "name": "Fehu",
+          "reflection": "คุณค่าในตัวเองไม่จำเป็นต้องวัดจากสิ่งที่ครอบครอง ลองถามว่าทรัพยากรและความสามารถที่มีจะช่วยชีวิตคุณอย่างไร"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 401
+    },
+    {
+      "id": "engine4:rune:2",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Uruz",
+      "title": "Uruz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"name\":\"Uruz\",\"symbol\":\"ᚢ\",\"meaning\":\"พลังชีวิตและความแข็งแรง\",\"advice\":\"ลงมือจริงและพัฒนาศักยภาพ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "name": "Uruz",
+          "symbol": "ᚢ",
+          "meaning": "พลังชีวิตและความแข็งแรง",
+          "advice": "ลงมือจริงและพัฒนาศักยภาพ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 302
+    },
+    {
+      "id": "engine4:rune-reflection:2",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Uruz",
+      "title": "Uruz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"name\":\"Uruz\",\"reflection\":\"คุณอาจเข้มแข็งกว่าที่คิด แต่ไม่จำเป็นต้องฝืนตลอดเวลา ลองฟังร่างกายและใจว่าต้องการพลังหรือการพัก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "name": "Uruz",
+          "reflection": "คุณอาจเข้มแข็งกว่าที่คิด แต่ไม่จำเป็นต้องฝืนตลอดเวลา ลองฟังร่างกายและใจว่าต้องการพลังหรือการพัก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 402
+    },
+    {
+      "id": "engine4:rune:3",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Thurisaz",
+      "title": "Thurisaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"name\":\"Thurisaz\",\"symbol\":\"ᚦ\",\"meaning\":\"การป้องกัน\",\"advice\":\"ใช้สติและขอบเขต\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "name": "Thurisaz",
+          "symbol": "ᚦ",
+          "meaning": "การป้องกัน",
+          "advice": "ใช้สติและขอบเขต"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 303
+    },
+    {
+      "id": "engine4:rune-reflection:3",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Thurisaz",
+      "title": "Thurisaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"name\":\"Thurisaz\",\"reflection\":\"การปกป้องตัวเองไม่ใช่ความเห็นแก่ตัว คุณมีสิทธิ์ตั้งขอบเขตและคิดก่อนตอบสนอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "name": "Thurisaz",
+          "reflection": "การปกป้องตัวเองไม่ใช่ความเห็นแก่ตัว คุณมีสิทธิ์ตั้งขอบเขตและคิดก่อนตอบสนอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 403
+    },
+    {
+      "id": "engine4:rune:4",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Ansuz",
+      "title": "Ansuz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"name\":\"Ansuz\",\"symbol\":\"ᚨ\",\"meaning\":\"การสื่อสารและปัญญา\",\"advice\":\"พูดให้ตรงประเด็น\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "name": "Ansuz",
+          "symbol": "ᚨ",
+          "meaning": "การสื่อสารและปัญญา",
+          "advice": "พูดให้ตรงประเด็น"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 304
+    },
+    {
+      "id": "engine4:rune-reflection:4",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Ansuz",
+      "title": "Ansuz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"name\":\"Ansuz\",\"reflection\":\"มีบางอย่างที่ใจคุณอยากพูดให้ชัด ลองสื่อสารอย่างตรงไปตรงมาโดยไม่ต้องทำให้ความรู้สึกของตัวเองเล็กลง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "name": "Ansuz",
+          "reflection": "มีบางอย่างที่ใจคุณอยากพูดให้ชัด ลองสื่อสารอย่างตรงไปตรงมาโดยไม่ต้องทำให้ความรู้สึกของตัวเองเล็กลง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 404
+    },
+    {
+      "id": "engine4:rune:5",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Raidho",
+      "title": "Raidho",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"name\":\"Raidho\",\"symbol\":\"ᚱ\",\"meaning\":\"การเดินทางและทิศทางชีวิต\",\"advice\":\"จัดเส้นทางให้ชัด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "name": "Raidho",
+          "symbol": "ᚱ",
+          "meaning": "การเดินทางและทิศทางชีวิต",
+          "advice": "จัดเส้นทางให้ชัด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 305
+    },
+    {
+      "id": "engine4:rune-reflection:5",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Raidho",
+      "title": "Raidho",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"name\":\"Raidho\",\"reflection\":\"คุณไม่จำเป็นต้องเดินตามจังหวะของคนอื่น ลองเลือกทิศทางที่ตรงกับเป้าหมายและชีวิตจริงของคุณ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "name": "Raidho",
+          "reflection": "คุณไม่จำเป็นต้องเดินตามจังหวะของคนอื่น ลองเลือกทิศทางที่ตรงกับเป้าหมายและชีวิตจริงของคุณ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 405
+    },
+    {
+      "id": "engine4:rune:6",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Kenaz",
+      "title": "Kenaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"name\":\"Kenaz\",\"symbol\":\"ᚲ\",\"meaning\":\"แสงสว่างและความเข้าใจ\",\"advice\":\"เรียนรู้สิ่งที่ทำให้ชัด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "name": "Kenaz",
+          "symbol": "ᚲ",
+          "meaning": "แสงสว่างและความเข้าใจ",
+          "advice": "เรียนรู้สิ่งที่ทำให้ชัด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 306
+    },
+    {
+      "id": "engine4:rune-reflection:6",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Kenaz",
+      "title": "Kenaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"name\":\"Kenaz\",\"reflection\":\"ความเข้าใจอาจเริ่มจากการยอมรับสิ่งที่เคยไม่อยากมอง เมื่อเห็นชัดขึ้น คุณจะมีทางเลือกมากขึ้น\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "name": "Kenaz",
+          "reflection": "ความเข้าใจอาจเริ่มจากการยอมรับสิ่งที่เคยไม่อยากมอง เมื่อเห็นชัดขึ้น คุณจะมีทางเลือกมากขึ้น"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 406
+    },
+    {
+      "id": "engine4:rune:7",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Gebo",
+      "title": "Gebo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"name\":\"Gebo\",\"symbol\":\"ᚷ\",\"meaning\":\"การให้และความสัมพันธ์\",\"advice\":\"สร้างสมดุล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "name": "Gebo",
+          "symbol": "ᚷ",
+          "meaning": "การให้และความสัมพันธ์",
+          "advice": "สร้างสมดุล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 307
+    },
+    {
+      "id": "engine4:rune-reflection:7",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Gebo",
+      "title": "Gebo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"name\":\"Gebo\",\"reflection\":\"ความสัมพันธ์ที่ดีไม่ควรมีเพียงฝ่ายเดียวที่ให้ ลองสำรวจว่าคุณให้และรับได้อย่างสมดุลหรือไม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "name": "Gebo",
+          "reflection": "ความสัมพันธ์ที่ดีไม่ควรมีเพียงฝ่ายเดียวที่ให้ ลองสำรวจว่าคุณให้และรับได้อย่างสมดุลหรือไม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 407
+    },
+    {
+      "id": "engine4:rune:8",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Wunjo",
+      "title": "Wunjo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"name\":\"Wunjo\",\"symbol\":\"ᚹ\",\"meaning\":\"ความสุขและความลงตัว\",\"advice\":\"รักษาสิ่งที่ทำให้ใจมีพลัง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "name": "Wunjo",
+          "symbol": "ᚹ",
+          "meaning": "ความสุขและความลงตัว",
+          "advice": "รักษาสิ่งที่ทำให้ใจมีพลัง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 308
+    },
+    {
+      "id": "engine4:rune-reflection:8",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Wunjo",
+      "title": "Wunjo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"name\":\"Wunjo\",\"reflection\":\"อย่ามองข้ามสิ่งเล็ก ๆ ที่ทำให้ใจเบาขึ้น ความสุขไม่จำเป็นต้องรอให้ทุกปัญหาหายไปก่อน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "name": "Wunjo",
+          "reflection": "อย่ามองข้ามสิ่งเล็ก ๆ ที่ทำให้ใจเบาขึ้น ความสุขไม่จำเป็นต้องรอให้ทุกปัญหาหายไปก่อน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 408
+    },
+    {
+      "id": "engine4:rune:9",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Hagalaz",
+      "title": "Hagalaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"name\":\"Hagalaz\",\"symbol\":\"ᚺ\",\"meaning\":\"การเปลี่ยนแปลงฉับพลัน\",\"advice\":\"ยอมรับสิ่งที่ควบคุมไม่ได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "name": "Hagalaz",
+          "symbol": "ᚺ",
+          "meaning": "การเปลี่ยนแปลงฉับพลัน",
+          "advice": "ยอมรับสิ่งที่ควบคุมไม่ได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 309
+    },
+    {
+      "id": "engine4:rune-reflection:9",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Hagalaz",
+      "title": "Hagalaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"name\":\"Hagalaz\",\"reflection\":\"เมื่อแผนเปลี่ยน คุณอาจรู้สึกเสียการควบคุม ให้เวลาตัวเองตั้งหลัก แล้วค่อยแยกสิ่งที่เปลี่ยนไม่ได้จากสิ่งที่ยังเลือกได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "name": "Hagalaz",
+          "reflection": "เมื่อแผนเปลี่ยน คุณอาจรู้สึกเสียการควบคุม ให้เวลาตัวเองตั้งหลัก แล้วค่อยแยกสิ่งที่เปลี่ยนไม่ได้จากสิ่งที่ยังเลือกได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 409
+    },
+    {
+      "id": "engine4:rune:10",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Nauthiz",
+      "title": "Nauthiz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":10,\"name\":\"Nauthiz\",\"symbol\":\"ᚾ\",\"meaning\":\"ข้อจำกัด\",\"advice\":\"จัดลำดับสิ่งจำเป็น\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 10,
+          "name": "Nauthiz",
+          "symbol": "ᚾ",
+          "meaning": "ข้อจำกัด",
+          "advice": "จัดลำดับสิ่งจำเป็น"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 310
+    },
+    {
+      "id": "engine4:rune-reflection:10",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Nauthiz",
+      "title": "Nauthiz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":10,\"name\":\"Nauthiz\",\"reflection\":\"ข้อจำกัดไม่ได้แปลว่าคุณไม่เก่ง ลองเลือกสิ่งจำเป็นก่อน และไม่คาดหวังให้ตัวเองทำได้ทุกอย่างพร้อมกัน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 10,
+          "name": "Nauthiz",
+          "reflection": "ข้อจำกัดไม่ได้แปลว่าคุณไม่เก่ง ลองเลือกสิ่งจำเป็นก่อน และไม่คาดหวังให้ตัวเองทำได้ทุกอย่างพร้อมกัน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 410
+    },
+    {
+      "id": "engine4:rune:11",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Isa",
+      "title": "Isa",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":11,\"name\":\"Isa\",\"symbol\":\"ᛁ\",\"meaning\":\"การหยุดนิ่ง\",\"advice\":\"ชะลอเพื่อมองให้ชัด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 11,
+          "name": "Isa",
+          "symbol": "ᛁ",
+          "meaning": "การหยุดนิ่ง",
+          "advice": "ชะลอเพื่อมองให้ชัด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 311
+    },
+    {
+      "id": "engine4:rune-reflection:11",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Isa",
+      "title": "Isa",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":11,\"name\":\"Isa\",\"reflection\":\"การหยุดนิ่งไม่จำเป็นต้องหมายถึงการถอยหลัง บางครั้งใจต้องการเวลาเพื่อเข้าใจว่าควรไปต่อแบบไหน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 11,
+          "name": "Isa",
+          "reflection": "การหยุดนิ่งไม่จำเป็นต้องหมายถึงการถอยหลัง บางครั้งใจต้องการเวลาเพื่อเข้าใจว่าควรไปต่อแบบไหน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 411
+    },
+    {
+      "id": "engine4:rune:12",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Jera",
+      "title": "Jera",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":12,\"name\":\"Jera\",\"symbol\":\"ᛃ\",\"meaning\":\"ผลจากความพยายาม\",\"advice\":\"ทำต่อเนื่องแล้วเก็บเกี่ยว\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 12,
+          "name": "Jera",
+          "symbol": "ᛃ",
+          "meaning": "ผลจากความพยายาม",
+          "advice": "ทำต่อเนื่องแล้วเก็บเกี่ยว"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 312
+    },
+    {
+      "id": "engine4:rune-reflection:12",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Jera",
+      "title": "Jera",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":12,\"name\":\"Jera\",\"reflection\":\"ผลลัพธ์บางอย่างต้องใช้เวลา ลองเห็นคุณค่าของความสม่ำเสมอแทนการเร่งตัวเองให้เห็นผลทันที\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 12,
+          "name": "Jera",
+          "reflection": "ผลลัพธ์บางอย่างต้องใช้เวลา ลองเห็นคุณค่าของความสม่ำเสมอแทนการเร่งตัวเองให้เห็นผลทันที"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 412
+    },
+    {
+      "id": "engine4:rune:13",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Eihwaz",
+      "title": "Eihwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":13,\"name\":\"Eihwaz\",\"symbol\":\"ᛇ\",\"meaning\":\"ความอดทนและการเปลี่ยนผ่าน\",\"advice\":\"ยืนหยัด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 13,
+          "name": "Eihwaz",
+          "symbol": "ᛇ",
+          "meaning": "ความอดทนและการเปลี่ยนผ่าน",
+          "advice": "ยืนหยัด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 313
+    },
+    {
+      "id": "engine4:rune-reflection:13",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Eihwaz",
+      "title": "Eihwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":13,\"name\":\"Eihwaz\",\"reflection\":\"การเปลี่ยนผ่านอาจไม่สบายใจ แต่คุณค่อย ๆ ปรับตัวได้โดยไม่ต้องรีบรู้คำตอบทั้งหมด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 13,
+          "name": "Eihwaz",
+          "reflection": "การเปลี่ยนผ่านอาจไม่สบายใจ แต่คุณค่อย ๆ ปรับตัวได้โดยไม่ต้องรีบรู้คำตอบทั้งหมด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 413
+    },
+    {
+      "id": "engine4:rune:14",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Perthro",
+      "title": "Perthro",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":14,\"name\":\"Perthro\",\"symbol\":\"ᛈ\",\"meaning\":\"สิ่งที่ยังไม่เปิดเผย\",\"advice\":\"รอข้อมูลที่ขาด\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 14,
+          "name": "Perthro",
+          "symbol": "ᛈ",
+          "meaning": "สิ่งที่ยังไม่เปิดเผย",
+          "advice": "รอข้อมูลที่ขาด"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 314
+    },
+    {
+      "id": "engine4:rune-reflection:14",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Perthro",
+      "title": "Perthro",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":14,\"name\":\"Perthro\",\"reflection\":\"สิ่งที่ยังไม่ชัดไม่จำเป็นต้องรีบเติมด้วยความกลัว รอข้อมูลเพิ่มและเปิดพื้นที่ให้ความเป็นไปได้หลายแบบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 14,
+          "name": "Perthro",
+          "reflection": "สิ่งที่ยังไม่ชัดไม่จำเป็นต้องรีบเติมด้วยความกลัว รอข้อมูลเพิ่มและเปิดพื้นที่ให้ความเป็นไปได้หลายแบบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 414
+    },
+    {
+      "id": "engine4:rune:15",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Algiz",
+      "title": "Algiz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":15,\"name\":\"Algiz\",\"symbol\":\"ᛉ\",\"meaning\":\"การปกป้อง\",\"advice\":\"ตั้งขอบเขต\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 15,
+          "name": "Algiz",
+          "symbol": "ᛉ",
+          "meaning": "การปกป้อง",
+          "advice": "ตั้งขอบเขต"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 315
+    },
+    {
+      "id": "engine4:rune-reflection:15",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Algiz",
+      "title": "Algiz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":15,\"name\":\"Algiz\",\"reflection\":\"คุณดูแลคนอื่นได้โดยไม่ต้องเปิดรับทุกเรื่อง ขอบเขตที่ชัดช่วยให้คุณรักษาพลังของตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 15,
+          "name": "Algiz",
+          "reflection": "คุณดูแลคนอื่นได้โดยไม่ต้องเปิดรับทุกเรื่อง ขอบเขตที่ชัดช่วยให้คุณรักษาพลังของตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 415
+    },
+    {
+      "id": "engine4:rune:16",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Sowilo",
+      "title": "Sowilo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":16,\"name\":\"Sowilo\",\"symbol\":\"ᛋ\",\"meaning\":\"ชัยชนะและความชัดเจน\",\"advice\":\"แสดงจุดแข็ง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 16,
+          "name": "Sowilo",
+          "symbol": "ᛋ",
+          "meaning": "ชัยชนะและความชัดเจน",
+          "advice": "แสดงจุดแข็ง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 316
+    },
+    {
+      "id": "engine4:rune-reflection:16",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Sowilo",
+      "title": "Sowilo",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":16,\"name\":\"Sowilo\",\"reflection\":\"คุณมีสิทธิ์มองเห็นความสำเร็จของตัวเองอย่างเต็มใจ โดยไม่ต้องลดคุณค่าตัวเองเพื่อให้คนอื่นสบายใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 16,
+          "name": "Sowilo",
+          "reflection": "คุณมีสิทธิ์มองเห็นความสำเร็จของตัวเองอย่างเต็มใจ โดยไม่ต้องลดคุณค่าตัวเองเพื่อให้คนอื่นสบายใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 416
+    },
+    {
+      "id": "engine4:rune:17",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Tiwaz",
+      "title": "Tiwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":17,\"name\":\"Tiwaz\",\"symbol\":\"ᛏ\",\"meaning\":\"ความยุติธรรมและเป้าหมาย\",\"advice\":\"ยึดหลัก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 17,
+          "name": "Tiwaz",
+          "symbol": "ᛏ",
+          "meaning": "ความยุติธรรมและเป้าหมาย",
+          "advice": "ยึดหลัก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 317
+    },
+    {
+      "id": "engine4:rune-reflection:17",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Tiwaz",
+      "title": "Tiwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":17,\"name\":\"Tiwaz\",\"reflection\":\"ลองตัดสินใจจากสิ่งที่คุณเชื่อว่าถูกต้อง ไม่ใช่เพียงเพื่อเอาใจหรือหลีกเลี่ยงความขัดแย้ง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 17,
+          "name": "Tiwaz",
+          "reflection": "ลองตัดสินใจจากสิ่งที่คุณเชื่อว่าถูกต้อง ไม่ใช่เพียงเพื่อเอาใจหรือหลีกเลี่ยงความขัดแย้ง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 417
+    },
+    {
+      "id": "engine4:rune:18",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Berkano",
+      "title": "Berkano",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":18,\"name\":\"Berkano\",\"symbol\":\"ᛒ\",\"meaning\":\"การเติบโต\",\"advice\":\"ดูแลสิ่งที่เริ่ม\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 18,
+          "name": "Berkano",
+          "symbol": "ᛒ",
+          "meaning": "การเติบโต",
+          "advice": "ดูแลสิ่งที่เริ่ม"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 318
+    },
+    {
+      "id": "engine4:rune-reflection:18",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Berkano",
+      "title": "Berkano",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":18,\"name\":\"Berkano\",\"reflection\":\"สิ่งใหม่ต้องการเวลาและการดูแล คุณเองก็เช่นกัน ไม่ต้องเร่งให้ตัวเองเติบโตตามกำหนดของใคร\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 18,
+          "name": "Berkano",
+          "reflection": "สิ่งใหม่ต้องการเวลาและการดูแล คุณเองก็เช่นกัน ไม่ต้องเร่งให้ตัวเองเติบโตตามกำหนดของใคร"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 418
+    },
+    {
+      "id": "engine4:rune:19",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Ehwaz",
+      "title": "Ehwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":19,\"name\":\"Ehwaz\",\"symbol\":\"ᛖ\",\"meaning\":\"การเคลื่อนที่และความร่วมมือ\",\"advice\":\"ปรับจังหวะ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 19,
+          "name": "Ehwaz",
+          "symbol": "ᛖ",
+          "meaning": "การเคลื่อนที่และความร่วมมือ",
+          "advice": "ปรับจังหวะ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 319
+    },
+    {
+      "id": "engine4:rune-reflection:19",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Ehwaz",
+      "title": "Ehwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":19,\"name\":\"Ehwaz\",\"reflection\":\"การขอความช่วยเหลือและปรับจังหวะร่วมกับคนอื่นไม่ทำให้คุณอ่อนแอ ลองสังเกตว่าความร่วมมือแบบไหนปลอดภัยกับใจคุณ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 19,
+          "name": "Ehwaz",
+          "reflection": "การขอความช่วยเหลือและปรับจังหวะร่วมกับคนอื่นไม่ทำให้คุณอ่อนแอ ลองสังเกตว่าความร่วมมือแบบไหนปลอดภัยกับใจคุณ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 419
+    },
+    {
+      "id": "engine4:rune:20",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Mannaz",
+      "title": "Mannaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":20,\"name\":\"Mannaz\",\"symbol\":\"ᛗ\",\"meaning\":\"ตัวตนและสังคม\",\"advice\":\"เข้าใจตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 20,
+          "name": "Mannaz",
+          "symbol": "ᛗ",
+          "meaning": "ตัวตนและสังคม",
+          "advice": "เข้าใจตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 320
+    },
+    {
+      "id": "engine4:rune-reflection:20",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Mannaz",
+      "title": "Mannaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":20,\"name\":\"Mannaz\",\"reflection\":\"คุณไม่จำเป็นต้องเป็นตัวเองในแบบที่ทุกคนชอบ ลองแยกเสียงของคนอื่นออกจากสิ่งที่คุณเชื่อเกี่ยวกับตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 20,
+          "name": "Mannaz",
+          "reflection": "คุณไม่จำเป็นต้องเป็นตัวเองในแบบที่ทุกคนชอบ ลองแยกเสียงของคนอื่นออกจากสิ่งที่คุณเชื่อเกี่ยวกับตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 420
+    },
+    {
+      "id": "engine4:rune:21",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Laguz",
+      "title": "Laguz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":21,\"name\":\"Laguz\",\"symbol\":\"ᛚ\",\"meaning\":\"สัญชาตญาณ\",\"advice\":\"ฟังความรู้สึกควบคู่เหตุผล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 21,
+          "name": "Laguz",
+          "symbol": "ᛚ",
+          "meaning": "สัญชาตญาณ",
+          "advice": "ฟังความรู้สึกควบคู่เหตุผล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 321
+    },
+    {
+      "id": "engine4:rune-reflection:21",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Laguz",
+      "title": "Laguz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":21,\"name\":\"Laguz\",\"reflection\":\"ความรู้สึกเป็นข้อมูลอย่างหนึ่ง ลองรับฟังมันอย่างอ่อนโยน แล้วใช้ข้อเท็จจริงช่วยตัดสินใจด้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 21,
+          "name": "Laguz",
+          "reflection": "ความรู้สึกเป็นข้อมูลอย่างหนึ่ง ลองรับฟังมันอย่างอ่อนโยน แล้วใช้ข้อเท็จจริงช่วยตัดสินใจด้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 421
+    },
+    {
+      "id": "engine4:rune:22",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Ingwaz",
+      "title": "Ingwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":22,\"name\":\"Ingwaz\",\"symbol\":\"ᛜ\",\"meaning\":\"ความพร้อม\",\"advice\":\"สะสมพลัง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 22,
+          "name": "Ingwaz",
+          "symbol": "ᛜ",
+          "meaning": "ความพร้อม",
+          "advice": "สะสมพลัง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 322
+    },
+    {
+      "id": "engine4:rune-reflection:22",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Ingwaz",
+      "title": "Ingwaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":22,\"name\":\"Ingwaz\",\"reflection\":\"การเตรียมตัวเงียบ ๆ ก็เป็นความก้าวหน้า คุณไม่จำเป็นต้องประกาศทุกแผนก่อนพร้อม\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 22,
+          "name": "Ingwaz",
+          "reflection": "การเตรียมตัวเงียบ ๆ ก็เป็นความก้าวหน้า คุณไม่จำเป็นต้องประกาศทุกแผนก่อนพร้อม"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 422
+    },
+    {
+      "id": "engine4:rune:23",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Dagaz",
+      "title": "Dagaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":23,\"name\":\"Dagaz\",\"symbol\":\"ᛞ\",\"meaning\":\"รุ่งอรุณและมุมมองใหม่\",\"advice\":\"เปิดรับทางเลือก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 23,
+          "name": "Dagaz",
+          "symbol": "ᛞ",
+          "meaning": "รุ่งอรุณและมุมมองใหม่",
+          "advice": "เปิดรับทางเลือก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 323
+    },
+    {
+      "id": "engine4:rune-reflection:23",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Dagaz",
+      "title": "Dagaz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":23,\"name\":\"Dagaz\",\"reflection\":\"มุมมองใหม่อาจช่วยให้คุณเห็นทางเลือกที่เคยมองข้าม อนุญาตให้ตัวเองเปลี่ยนใจเมื่อเรียนรู้มากขึ้น\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 23,
+          "name": "Dagaz",
+          "reflection": "มุมมองใหม่อาจช่วยให้คุณเห็นทางเลือกที่เคยมองข้าม อนุญาตให้ตัวเองเปลี่ยนใจเมื่อเรียนรู้มากขึ้น"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 423
+    },
+    {
+      "id": "engine4:rune:24",
+      "engineId": "engine4",
+      "parentId": "RUNE_DATA",
+      "name": "Othala",
+      "title": "Othala",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":24,\"name\":\"Othala\",\"symbol\":\"ᛟ\",\"meaning\":\"บ้านและรากฐาน\",\"advice\":\"รักษาสิ่งที่มีคุณค่า\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 24,
+          "name": "Othala",
+          "symbol": "ᛟ",
+          "meaning": "บ้านและรากฐาน",
+          "advice": "รักษาสิ่งที่มีคุณค่า"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 324
+    },
+    {
+      "id": "engine4:rune-reflection:24",
+      "engineId": "engine4",
+      "parentId": "RUNE_SELF_REFLECTION",
+      "name": "Othala",
+      "title": "Othala",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":24,\"name\":\"Othala\",\"reflection\":\"รากฐานและประสบการณ์เดิมมีคุณค่า แต่คุณก็เลือกได้ว่าส่วนไหนควรสานต่อและส่วนไหนไม่จำเป็นต้องแบก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 24,
+          "name": "Othala",
+          "reflection": "รากฐานและประสบการณ์เดิมมีคุณค่า แต่คุณก็เลือกได้ว่าส่วนไหนควรสานต่อและส่วนไหนไม่จำเป็นต้องแบก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 424
+    },
+    {
+      "id": "engine4:crystal:1",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Rose Quartz",
+      "title": "Rose Quartz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":1,\"name\":\"Rose Quartz\",\"healing\":\"เตือนให้ใจดีกับตัวเอง เปิดรับความรัก และให้ความสำคัญกับความรู้สึกของตัวเอง\",\"support\":\"ความรัก ความเมตตาต่อตัวเอง ความสัมพันธ์ และการเยียวยาใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 1,
+          "name": "Rose Quartz",
+          "healing": "เตือนให้ใจดีกับตัวเอง เปิดรับความรัก และให้ความสำคัญกับความรู้สึกของตัวเอง",
+          "support": "ความรัก ความเมตตาต่อตัวเอง ความสัมพันธ์ และการเยียวยาใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 501
+    },
+    {
+      "id": "engine4:crystal:2",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Citrine",
+      "title": "Citrine",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":2,\"name\":\"Citrine\",\"healing\":\"ชวนให้มองเห็นโอกาส เชื่อมั่นในความสามารถ และค่อย ๆ ลงมือทำสิ่งที่ตั้งใจ\",\"support\":\"ความมั่นใจ การมองโลกในแง่ดี ความสุข และแรงบันดาลใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 2,
+          "name": "Citrine",
+          "healing": "ชวนให้มองเห็นโอกาส เชื่อมั่นในความสามารถ และค่อย ๆ ลงมือทำสิ่งที่ตั้งใจ",
+          "support": "ความมั่นใจ การมองโลกในแง่ดี ความสุข และแรงบันดาลใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 502
+    },
+    {
+      "id": "engine4:crystal:3",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Amethyst",
+      "title": "Amethyst",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":3,\"name\":\"Amethyst\",\"healing\":\"ชวนให้หยุดพักจากความคิดที่วุ่นวาย แล้วกลับมามองสถานการณ์อย่างสงบ\",\"support\":\"ความสงบ สมาธิ การทบทวนตัวเอง และสัญชาตญาณ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 3,
+          "name": "Amethyst",
+          "healing": "ชวนให้หยุดพักจากความคิดที่วุ่นวาย แล้วกลับมามองสถานการณ์อย่างสงบ",
+          "support": "ความสงบ สมาธิ การทบทวนตัวเอง และสัญชาตญาณ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 503
+    },
+    {
+      "id": "engine4:crystal:4",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Green Jade",
+      "title": "Green Jade",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":4,\"name\":\"Green Jade\",\"healing\":\"เตือนให้รักษาสมดุล ใส่ใจความสัมพันธ์ และค่อย ๆ สร้างความมั่นคง\",\"support\":\"ความสมดุล ความกลมเกลียว ความเจริญงอกงาม และความมั่นคง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 4,
+          "name": "Green Jade",
+          "healing": "เตือนให้รักษาสมดุล ใส่ใจความสัมพันธ์ และค่อย ๆ สร้างความมั่นคง",
+          "support": "ความสมดุล ความกลมเกลียว ความเจริญงอกงาม และความมั่นคง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 504
+    },
+    {
+      "id": "engine4:crystal:5",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Black Tourmaline",
+      "title": "Black Tourmaline",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":5,\"name\":\"Black Tourmaline\",\"healing\":\"เตือนให้ตั้งขอบเขตกับสิ่งที่ทำให้เหนื่อยใจ และกลับมาอยู่กับปัจจุบัน\",\"support\":\"การปกป้องเชิงสัญลักษณ์ การตั้งขอบเขต ความมั่นคง และการปล่อยความกังวล\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 5,
+          "name": "Black Tourmaline",
+          "healing": "เตือนให้ตั้งขอบเขตกับสิ่งที่ทำให้เหนื่อยใจ และกลับมาอยู่กับปัจจุบัน",
+          "support": "การปกป้องเชิงสัญลักษณ์ การตั้งขอบเขต ความมั่นคง และการปล่อยความกังวล"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 505
+    },
+    {
+      "id": "engine4:crystal:6",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Tiger's Eye",
+      "title": "Tiger's Eye",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":6,\"name\":\"Tiger's Eye\",\"healing\":\"ชวนให้กล้าตัดสินใจ เชื่อมั่นในตัวเอง และลงมือทำอย่างมีสติ\",\"support\":\"ความกล้า ความมั่นใจ สมาธิ และการตัดสินใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 6,
+          "name": "Tiger's Eye",
+          "healing": "ชวนให้กล้าตัดสินใจ เชื่อมั่นในตัวเอง และลงมือทำอย่างมีสติ",
+          "support": "ความกล้า ความมั่นใจ สมาธิ และการตัดสินใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 506
+    },
+    {
+      "id": "engine4:crystal:7",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Smoky Quartz",
+      "title": "Smoky Quartz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":7,\"name\":\"Smoky Quartz\",\"healing\":\"ชวนให้ค่อย ๆ ปล่อยความกังวลและจัดการเรื่องตรงหน้าไปทีละขั้น\",\"support\":\"ความมั่นคง การคลายความเครียด การอยู่กับปัจจุบัน และการตั้งหลัก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 7,
+          "name": "Smoky Quartz",
+          "healing": "ชวนให้ค่อย ๆ ปล่อยความกังวลและจัดการเรื่องตรงหน้าไปทีละขั้น",
+          "support": "ความมั่นคง การคลายความเครียด การอยู่กับปัจจุบัน และการตั้งหลัก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 507
+    },
+    {
+      "id": "engine4:crystal:8",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Lapis Lazuli",
+      "title": "Lapis Lazuli",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":8,\"name\":\"Lapis Lazuli\",\"healing\":\"เตือนให้ซื่อสัตย์กับความรู้สึก กล้าสื่อสาร และรับฟังเสียงข้างใน\",\"support\":\"สติปัญญา การสื่อสาร ความจริงใจ และการเข้าใจตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 8,
+          "name": "Lapis Lazuli",
+          "healing": "เตือนให้ซื่อสัตย์กับความรู้สึก กล้าสื่อสาร และรับฟังเสียงข้างใน",
+          "support": "สติปัญญา การสื่อสาร ความจริงใจ และการเข้าใจตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 508
+    },
+    {
+      "id": "engine4:crystal:9",
+      "engineId": "engine4",
+      "parentId": "CRYSTAL_DATA",
+      "name": "Clear Quartz",
+      "title": "Clear Quartz",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"number\":9,\"name\":\"Clear Quartz\",\"healing\":\"ชวนให้กลับมามองเป้าหมายให้ชัด และจัดลำดับความคิดก่อนลงมือ\",\"support\":\"ความชัดเจน การตั้งเจตนา สมาธิ และการทบทวนเป้าหมาย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "number": 9,
+          "name": "Clear Quartz",
+          "healing": "ชวนให้กลับมามองเป้าหมายให้ชัด และจัดลำดับความคิดก่อนลงมือ",
+          "support": "ความชัดเจน การตั้งเจตนา สมาธิ และการทบทวนเป้าหมาย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 509
+    },
+    {
+      "id": "engine4:tarot-suit-reflection:Wands",
+      "engineId": "engine4",
+      "parentId": "TAROT_SUIT_SELF",
+      "name": "Wands",
+      "title": "Wands",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"suit\":\"Wands\",\"reflection\":\"เรื่องนี้ชวนให้ดูว่าความอยากลงมือทำของคุณมาจากความตื่นเต้นและความหมายจริง ๆ หรือมาจากความกดดันที่ต้องพิสูจน์ตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "suit": "Wands",
+          "reflection": "เรื่องนี้ชวนให้ดูว่าความอยากลงมือทำของคุณมาจากความตื่นเต้นและความหมายจริง ๆ หรือมาจากความกดดันที่ต้องพิสูจน์ตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 600
+    },
+    {
+      "id": "engine4:tarot-suit-reflection:Cups",
+      "engineId": "engine4",
+      "parentId": "TAROT_SUIT_SELF",
+      "name": "Cups",
+      "title": "Cups",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"suit\":\"Cups\",\"reflection\":\"ลองให้พื้นที่กับความรู้สึกของตัวเองและคนอื่น โดยไม่ต้องเดาใจใครทั้งหมดหรือรับผิดชอบความรู้สึกของทุกคน\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "suit": "Cups",
+          "reflection": "ลองให้พื้นที่กับความรู้สึกของตัวเองและคนอื่น โดยไม่ต้องเดาใจใครทั้งหมดหรือรับผิดชอบความรู้สึกของทุกคน"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 600
+    },
+    {
+      "id": "engine4:tarot-suit-reflection:Pentacles",
+      "engineId": "engine4",
+      "parentId": "TAROT_SUIT_SELF",
+      "name": "Pentacles",
+      "title": "Pentacles",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"suit\":\"Pentacles\",\"reflection\":\"ลองมองความมั่นคงและคุณค่าของตัวเองให้กว้างกว่าเงินหรืองาน แล้วเลือกก้าวที่ทำได้จริงและดูแลชีวิตระยะยาว\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "suit": "Pentacles",
+          "reflection": "ลองมองความมั่นคงและคุณค่าของตัวเองให้กว้างกว่าเงินหรืองาน แล้วเลือกก้าวที่ทำได้จริงและดูแลชีวิตระยะยาว"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 600
+    },
+    {
+      "id": "engine4:tarot-suit-reflection:Swords",
+      "engineId": "engine4",
+      "parentId": "TAROT_SUIT_SELF",
+      "name": "Swords",
+      "title": "Swords",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"suit\":\"Swords\",\"reflection\":\"ความคิดอาจช่วยให้คุณเห็นทาง แต่ถ้าคิดวนจนเหนื่อย ลองแยกข้อเท็จจริงออกจากความกังวลและพูดกับตัวเองอย่างเป็นธรรม\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "suit": "Swords",
+          "reflection": "ความคิดอาจช่วยให้คุณเห็นทาง แต่ถ้าคิดวนจนเหนื่อย ลองแยกข้อเท็จจริงออกจากความกังวลและพูดกับตัวเองอย่างเป็นธรรม"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 600
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Ace",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Ace",
+      "title": "Ace",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Ace\",\"reflection\":\"นี่อาจเป็นจุดเริ่มต้นเล็ก ๆ ให้คุณทดลองสิ่งใหม่โดยไม่ต้องคาดหวังว่าต้องสำเร็จทันที\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Ace",
+          "reflection": "นี่อาจเป็นจุดเริ่มต้นเล็ก ๆ ให้คุณทดลองสิ่งใหม่โดยไม่ต้องคาดหวังว่าต้องสำเร็จทันที"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Two",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Two",
+      "title": "Two",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Two\",\"reflection\":\"คุณอาจกำลังชั่งใจระหว่างสองทาง ลองดูว่าทางไหนสอดคล้องกับความต้องการและข้อจำกัดจริงของคุณ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Two",
+          "reflection": "คุณอาจกำลังชั่งใจระหว่างสองทาง ลองดูว่าทางไหนสอดคล้องกับความต้องการและข้อจำกัดจริงของคุณ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Three",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Three",
+      "title": "Three",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Three\",\"reflection\":\"การเติบโตอาจเกิดจากการแบ่งปันหรือร่วมมือ คุณไม่จำเป็นต้องทำทุกอย่างด้วยตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Three",
+          "reflection": "การเติบโตอาจเกิดจากการแบ่งปันหรือร่วมมือ คุณไม่จำเป็นต้องทำทุกอย่างด้วยตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Four",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Four",
+      "title": "Four",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Four\",\"reflection\":\"การหยุดพักและทบทวนอาจจำเป็นพอ ๆ กับการเดินหน้า ลองดูว่าคุณต้องการพักหรือกำลังหลีกเลี่ยงบางเรื่อง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Four",
+          "reflection": "การหยุดพักและทบทวนอาจจำเป็นพอ ๆ กับการเดินหน้า ลองดูว่าคุณต้องการพักหรือกำลังหลีกเลี่ยงบางเรื่อง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Five",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Five",
+      "title": "Five",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Five\",\"reflection\":\"ความขัดแย้งหรือความผิดหวังไม่ได้แปลว่าคุณล้มเหลว ลองมองว่ามีอะไรที่ควรเรียนรู้และอะไรที่ควรวางลง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Five",
+          "reflection": "ความขัดแย้งหรือความผิดหวังไม่ได้แปลว่าคุณล้มเหลว ลองมองว่ามีอะไรที่ควรเรียนรู้และอะไรที่ควรวางลง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Six",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Six",
+      "title": "Six",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Six\",\"reflection\":\"ลองรับรู้ความคืบหน้าที่เกิดขึ้นแล้ว แม้ยังไม่ถึงจุดหมาย คุณก็มีสิทธิ์ให้เครดิตกับความพยายามของตัวเอง\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Six",
+          "reflection": "ลองรับรู้ความคืบหน้าที่เกิดขึ้นแล้ว แม้ยังไม่ถึงจุดหมาย คุณก็มีสิทธิ์ให้เครดิตกับความพยายามของตัวเอง"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Seven",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Seven",
+      "title": "Seven",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Seven\",\"reflection\":\"อย่าเพิ่งตัดสินตัวเองจากผลลัพธ์ครั้งเดียว ลองตรวจดูว่ากำลังใช้พลังไปกับสิ่งที่สำคัญจริงหรือไม่\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Seven",
+          "reflection": "อย่าเพิ่งตัดสินตัวเองจากผลลัพธ์ครั้งเดียว ลองตรวจดูว่ากำลังใช้พลังไปกับสิ่งที่สำคัญจริงหรือไม่"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Eight",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Eight",
+      "title": "Eight",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Eight\",\"reflection\":\"การฝึกฝนทีละนิดมีความหมายกว่าการกดดันให้เก่งทันที เลือกสิ่งหนึ่งที่ทำต่อเนื่องได้\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Eight",
+          "reflection": "การฝึกฝนทีละนิดมีความหมายกว่าการกดดันให้เก่งทันที เลือกสิ่งหนึ่งที่ทำต่อเนื่องได้"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Nine",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Nine",
+      "title": "Nine",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Nine\",\"reflection\":\"คุณอาจใกล้ถึงจุดที่เห็นผล แต่ก็อย่าลืมถามตัวเองว่าความสำเร็จแบบไหนที่ทำให้ใจคุณอิ่มจริง ๆ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Nine",
+          "reflection": "คุณอาจใกล้ถึงจุดที่เห็นผล แต่ก็อย่าลืมถามตัวเองว่าความสำเร็จแบบไหนที่ทำให้ใจคุณอิ่มจริง ๆ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Ten",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Ten",
+      "title": "Ten",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Ten\",\"reflection\":\"หากรู้สึกว่ามีเรื่องมากเกินไป ลองแบ่งภาระและจัดลำดับ ไม่จำเป็นต้องแบกทุกอย่างไว้คนเดียว\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Ten",
+          "reflection": "หากรู้สึกว่ามีเรื่องมากเกินไป ลองแบ่งภาระและจัดลำดับ ไม่จำเป็นต้องแบกทุกอย่างไว้คนเดียว"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Page",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Page",
+      "title": "Page",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Page\",\"reflection\":\"ความอยากรู้อยากลองของคุณมีคุณค่า อนุญาตให้ตัวเองเป็นผู้เรียนรู้ได้โดยไม่ต้องรู้ทุกอย่างตั้งแต่แรก\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Page",
+          "reflection": "ความอยากรู้อยากลองของคุณมีคุณค่า อนุญาตให้ตัวเองเป็นผู้เรียนรู้ได้โดยไม่ต้องรู้ทุกอย่างตั้งแต่แรก"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Knight",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Knight",
+      "title": "Knight",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Knight\",\"reflection\":\"แรงผลักดันช่วยให้คุณไปข้างหน้า แต่ลองเช็กจังหวะและผลกระทบก่อนตอบตกลงหรือรีบตัดสินใจ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Knight",
+          "reflection": "แรงผลักดันช่วยให้คุณไปข้างหน้า แต่ลองเช็กจังหวะและผลกระทบก่อนตอบตกลงหรือรีบตัดสินใจ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:Queen",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "Queen",
+      "title": "Queen",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"Queen\",\"reflection\":\"ความเข้าใจและความอ่อนโยนเป็นจุดแข็ง แต่อย่าลืมใช้ความเมตตาแบบเดียวกันกับตัวเองด้วย\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "Queen",
+          "reflection": "ความเข้าใจและความอ่อนโยนเป็นจุดแข็ง แต่อย่าลืมใช้ความเมตตาแบบเดียวกันกับตัวเองด้วย"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    },
+    {
+      "id": "engine4:tarot-rank-reflection:King",
+      "engineId": "engine4",
+      "parentId": "TAROT_RANK_SELF",
+      "name": "King",
+      "title": "King",
+      "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+      "content": "{\"rank\":\"King\",\"reflection\":\"คุณอาจต้องตัดสินใจหรือรับผิดชอบเรื่องสำคัญ ลองนำประสบการณ์มาใช้โดยไม่ต้องควบคุมทุกอย่างให้สมบูรณ์แบบ\"}",
+      "data": {
+        "source": "assets/js/02-horakratai-engine.js",
+        "payload": {
+          "rank": "King",
+          "reflection": "คุณอาจต้องตัดสินใจหรือรับผิดชอบเรื่องสำคัญ ลองนำประสบการณ์มาใช้โดยไม่ต้องควบคุมทุกอย่างให้สมบูรณ์แบบ"
+        }
+      },
+      "priority": 100,
+      "status": "draft",
+      "version": 1,
+      "sortOrder": 610
+    }
+  ]
+}
