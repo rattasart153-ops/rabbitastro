@@ -8,7 +8,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'api', 'public-predictions.js'), 'utf8');
 
-test('public prediction endpoint exposes only published allowlisted Engine 1, Engine 2 and Engine 3 records', async () => {
+test('public prediction endpoint exposes only published allowlisted records across all four Engines', async () => {
   const store = { async runtime() { return { Predictions: [
     { id: 'e1-matrix', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Arcana', content: '', data: { payload: { arcana: 1 }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e1-draft', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
@@ -19,7 +19,9 @@ test('public prediction endpoint exposes only published allowlisted Engine 1, En
     { id: 'e3-admin', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', title: 'Admin only', content: '', data: { payload: {} } },
     { id: 'e3-deep', engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', title: 'Admin deep', content: '', data: { payload: { focus: 'secret' } } },
     { id: 'e3-arch-deep', engineId: 'engine3', parentId: 'OREGU_ARCH_DEEP', status: 'published', title: 'Admin arc deep', content: '', data: { payload: { deepen: 'secret' } } },
-    { id: 'e3-wrong-parent', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } }
+    { id: 'e3-wrong-parent', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } },
+    { id: 'e4-tarot', engineId: 'engine4', parentId: 'TAROT_MAJOR', status: 'published', title: 'Tarot', content: '', data: { payload: { card: 'The Fool' }, secret: 'hidden' }, history: [{ version: 1 }] },
+    { id: 'e4-draft', engineId: 'engine4', parentId: 'TAROT_MAJOR', status: 'draft', title: 'Draft tarot', content: '', data: { payload: {} } }
   ] }; } };
   const module = { exports: {} };
   const handler = vm.runInNewContext('(function(require, module) { ' + source + '\n; return module.exports; })', {})(
@@ -29,14 +31,18 @@ test('public prediction endpoint exposes only published allowlisted Engine 1, En
   const res = { statusCode: 200, headers, payload: null, setHeader(k,v){headers[k]=v;}, status(c){this.statusCode=c;return this;}, json(v){this.payload=v;return this;} };
   await handler({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question', 'e3-category']);
+  assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question', 'e3-category', 'e4-tarot']);
   assert.equal(res.payload.runtime.Predictions[1].data.payload.godInfo.name, 'Deity');
   assert.equal(res.payload.runtime.Predictions[1].data.secret, undefined);
   assert.equal(res.payload.runtime.Predictions[1].history, undefined);
   assert.equal(res.payload.runtime.Predictions[2].data.payload.text, 'Question');
   assert.equal(res.payload.runtime.Predictions[2].data.secret, undefined);
   assert.equal(res.payload.runtime.Predictions[3].data.payload.name, 'love');
-  assert.match(headers['Cache-Control'], /s-maxage=60/);
+  assert.equal(res.payload.runtime.Predictions[4].data.payload.card, 'The Fool');
+  assert.equal(res.payload.runtime.Predictions[4].data.secret, undefined);
+  assert.equal(res.payload.runtime.Predictions[4].history, undefined);
+  assert.equal(headers['Cache-Control'], 'no-store, max-age=0, must-revalidate');
+  
 });
 
 test('public prediction endpoint remains GET-only', async () => {
