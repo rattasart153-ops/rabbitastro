@@ -286,20 +286,12 @@
               <option value="engine4">Engine 4 · ไพ่ทาโรต์ + รูน</option>
             </select>
           </label>
-          <label>ประเภทข้อมูล
+          <label>คลังข้อมูล
             <select id="predictionCollection">
-              <option value="Predictions">คำทำนาย</option>
+              <option value="Predictions">คลังทำนายเดิม</option>
               <option value="Engine4Predictions">คลังไพ่ รูน และคริสตัล</option>
-              <option value="Categories">หมวดหมู่</option>
-              <option value="Topics">หัวข้อ</option>
-              <option value="Variables">ตัวแปร</option>
-              <option value="Rules">กฎการทำนาย</option>
-              <option value="Mappings">การเชื่อมโยง</option>
-              <option value="Engines">Engines</option>
             </select>
           </label>
-          <button type="button" id="predictionLoad" class="secondary">โหลดข้อมูล</button>
-          <button type="button" id="predictionNew" class="primary">+ เพิ่มรายการ</button>
         </div>
         <div id="predictionSetup" class="prediction-notice">
           <strong>คลังคำทำนาย JSON บน GitHub</strong>
@@ -347,28 +339,12 @@
               </label>
             </div>
             <div class="prediction-editor-actions">
-              <button type="button" id="predictionSave" class="primary">บันทึกฉบับร่าง</button>
-              <button type="button" id="predictionPublish" class="secondary">เผยแพร่</button>
-              <button type="button" id="predictionArchive" class="danger">เก็บเข้าคลัง</button>
-              <button type="button" id="predictionHistoryButton" class="secondary">ประวัติ / ย้อนกลับ</button>
+              <button type="button" id="predictionBackToLibrary" class="secondary">คลังทำนายเดิม</button>
+              <button type="button" id="predictionEdit" class="primary">การแก้ไข</button>
+              <button type="button" id="predictionConfirm" class="primary" disabled>ยืนยัน</button>
+              <button type="button" id="predictionCancel" class="secondary" disabled>ยกเลิก</button>
             </div>
-            <section id="predictionHistoryPanel" class="prediction-history" hidden>
-              <div class="prediction-records-heading"><strong>ประวัติเวอร์ชัน</strong><span class="muted">เลือกเวอร์ชันเพื่อกู้คืน</span></div>
-              <div class="prediction-history-controls">
-                <select id="predictionHistorySelect"><option value="">เลือกเวอร์ชัน</option></select>
-                <button type="button" id="predictionHistoryLoad" class="secondary">โหลดประวัติ</button>
-                <button type="button" id="predictionRollback" class="danger">กู้คืนเวอร์ชันนี้</button>
-              </div>
-              <p id="predictionHistoryMessage" class="muted"></p>
-            </section>
-            <section class="prediction-preview">
-              <strong>ทดลองเงื่อนไขก่อนเผยแพร่</strong>
-              <p class="muted">ใช้กับรายการ Rules โดยกรอกค่าตัวแปรจำลองในรูปแบบ JSON</p>
-              <textarea id="predictionPreviewContext" rows="6" spellcheck="false">{"engine":"engine1","feature":"base","category":"love","birth":{"day":1,"month":1,"year":2000,"hour":12,"minute":0,"noBirthTime":false},"person":{"firstName":"ตัวอย่าง","lastName":"ทดสอบ"}}</textarea>
-              <button type="button" id="predictionPreviewButton" class="secondary">ทดสอบเงื่อนไข</button>
-              <p id="predictionPreviewResult" class="muted" role="status"></p>
-            </section>
-            <p class="muted prediction-help">เงื่อนไขใน Rules ใช้ logic เป็น AND หรือ OR, predictionId เป็น ID ของคำทำนาย และ conditions เป็นรายการ variable / operator / value โดยกำหนด data.slot เช่น engine1.base, engine1.asc, engine1.short, engine1.month, engine2.default, engine3.default หรือ engine4.default</p>
+            <p class="muted prediction-help">เลือกคำทำนายจากคลังเดิมเพื่อดูรายละเอียด จากนั้นกด “การแก้ไข” เมื่อพร้อมแก้ไข และกด “ยืนยัน” เพื่อบันทึก หรือ “ยกเลิก” เพื่อคืนค่าเดิม</p>
           </div>
         </div>
       </section>
