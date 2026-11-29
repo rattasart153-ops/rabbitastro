@@ -51,7 +51,7 @@ The store now preserves two additional layers before each collection mutation:
 
 - The first write to a collection creates an immutable copy at `data/predictions/original/<collection-file>`. This is a point-in-time copy of the complete collection immediately before its first managed change. It is never overwritten by later edits.
 - Before an existing record is updated, archived, published, or rolled back, its prior version is written once to `data/predictions/history/<collection>/<record-hash>/vNNNN.json`. The record hash keeps arbitrary record IDs from becoming unsafe file paths. These snapshots are immutable.
-- The current collection remains at its existing path under `data/predictions/`. The existing per-record history (last 50 versions) remains available to the Admin history/rollback actions. Git commits also provide repository-level history.
+- The current collection remains at its existing path under `data/predictions/`. The embedded per-record history retains the latest 50 versions; Admin history and rollback also read immutable snapshots from GitHub and expose the latest 100 versions. Older immutable snapshots remain stored in the repository, and Git commits provide an additional repository-level audit trail.
 
 The original and history snapshots are created through the server-side GitHub Contents API using the same branch-pinned token. A snapshot path is created only if it does not already exist. A stale current-file SHA still fails with a conflict instead of overwriting another administrator's change. If snapshot creation fails, the current collection is not updated.
 
