@@ -127,7 +127,36 @@ test('unpublished Engine 3 records return null so legacy Oraculum data remains t
   const publishedBaseOnly = adapterModule.create({ Predictions: [
     { id: 'engine3:question:8', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', data: { payload: { id: 8, text: 'Main question' } } }
   ] });
-  assert.equal(publishedBaseOnly.getOreguramQuestion(8, true), null, 'Admin legacy replacement remains the fallback until its override is published');
+  assert.equal(publishedBaseOnly.getOreguramQuestion(8, true).text, 'Main question', 'Admin uses the Main question when no replacement exists');
+});
+
+
+test('Engine 3 Admin preview can read Draft records while Main and Engine 2 remain protected', () => {
+  const runtime = makePublishedFixture();
+  runtime.Predictions.forEach(record => {
+    if (record.engineId === 'engine3') record.status = 'draft';
+  });
+  const adminAdapter = adapterModule.create(runtime, true);
+  const publicAdapter = adapterModule.create(runtime, false);
+
+  assert.equal(adminAdapter.getOreguramQuestion(1, false).text, 'Question 1');
+  assert.equal(adminAdapter.getOreguramQuestion(8, true).text, 'Admin question 8');
+  assert.equal(adminAdapter.getOreguramQuestion(7, true).text, 'Question 7', 'Admin falls back to the central Main question when no replacement exists');
+  assert.equal(adminAdapter.getOreguramCategory('love').name, 'love');
+  assert.equal(adminAdapter.getOreguramEasy(32).easy, 'easy-32');
+  assert.equal(adminAdapter.getOreguramDeep(32).focus, 'focus-32');
+  assert.equal(adminAdapter.getOreguramArchDeep(9).deepen, 'deepen-9');
+  assert.equal(adminAdapter.getOreguramSpecificPrediction('love', 9).overview, 'love-9');
+  assert.equal(adminAdapter.getOreguramResultData(1).bucket, 'good');
+
+  assert.equal(publicAdapter.getOreguramQuestion(1, false), null, 'Main must not consume Draft content');
+  assert.equal(publicAdapter.getOreguramCategory('love'), null, 'Main must not consume Draft categories');
+  assert.equal(publicAdapter.getOreguramResultData(1), null, 'Main must not consume Draft result data');
+
+  const engine2Draft = adapterModule.create({ Predictions: [
+    { id: 'engine2:deity:1', engineId: 'engine2', parentId: 'GOD_DATA', status: 'draft', data: { payload: { rabbitNumber: 1, godInfo: {}, godRitual: {} } } }
+  ] }, true);
+  assert.equal(engine2Draft.getDeity(1), null, 'Engine 2 remains published-only even in Admin mode');
 });
 
 test('returns null when central records are unavailable so legacy fallback can run', () => {
