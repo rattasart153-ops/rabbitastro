@@ -100,8 +100,81 @@
     if(["id","number","rabbitNumber","cat","group","suit","rank"].indexOf(leaf)>=0)return;
     if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
   }
+  function parseLegacyObject(source) {
+    if(typeof source!=="string")return null;
+    var i=0;
+    function skip(){
+      while(i<source.length){
+        if(/\s/.test(source[i])){i++;continue;}
+        if(source.slice(i,i+2)==="//"){while(i<source.length&&source[i]!=="\n")i++;continue;}
+        if(source.slice(i,i+2)==="/*"){i+=2;while(i<source.length&&source.slice(i,i+2)!=="*/")i++;i+=2;continue;}
+        break;
+      }
+    }
+    function stringValue(){
+      var quote=source[i++],out="";
+      while(i<source.length){
+        var ch=source[i++];
+        if(ch===quote)return out;
+        if(ch==="\\"){
+          var next=source[i++];
+          if(next==="n")out+="\n";else if(next==="r")out+="\r";else if(next==="t")out+="\t";else if(next==="b")out+="\b";else if(next==="f")out+="\f";else if(next==="u"){var hex=source.slice(i,i+4);if(/^[0-9a-f]{4}$/i.test(hex)){out+=String.fromCharCode(parseInt(hex,16));i+=4;}else return null;}else out+=next;
+        }else out+=ch;
+      }
+      return null;
+    }
+    function identifier(){
+      var start=i;
+      while(i<source.length&&/[A-Za-z0-9_$-]/.test(source[i]))i++;
+      return source.slice(start,i);
+    }
+    function value(){
+      skip();var ch=source[i];
+      if(ch==="{")return objectValue();
+      if(ch==="[")return arrayValue();
+      if(ch==="'"||ch==='"')return stringValue();
+      var start=i;
+      while(i<source.length&&/[+\-0-9.eE]/.test(source[i]))i++;
+      if(i>start){var num=Number(source.slice(start,i));return Number.isFinite(num)?num:null;}
+      var word=identifier();
+      if(word==="true")return true;if(word==="false")return false;if(word==="null"||word==="undefined")return null;
+      return word||null;
+    }
+    function objectValue(){
+      var out={};i++;skip();
+      while(i<source.length&&source[i]!=="}"){
+        skip();var key;
+        if(source[i]==="'"||source[i]==='"')key=stringValue();else key=identifier();
+        if(!key)return null;skip();if(source[i++]!==":")return null;
+        var v=value();out[key]=v;skip();
+        if(source[i]===","){i++;skip();continue;}
+        if(source[i]!=="}")return null;
+      }
+      if(source[i]!=="}")return null;i++;return out;
+    }
+    function arrayValue(){
+      var out=[];i++;skip();
+      while(i<source.length&&source[i]!=="]"){
+        out.push(value());skip();
+        if(source[i]===","){i++;skip();continue;}
+        if(source[i]!=="]")return null;
+      }
+      if(source[i]!=="]")return null;i++;return out;
+    }
+    skip();var parsed=value();
+    return parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed:null;
+  }
+  function editorDataForRecord(record) {
+    var data=Object.assign({},record&&record.data||{});
+    var parseable=["BASE_DEEP","ASC_DEEP","ASC_INNER","ASC_FACE","NAME_PREDICTIONS","RABBIT_EXTRA_DEEP"];
+    if(!data.payload&&record&&record.engineId==="engine1"&&parseable.indexOf(record.parentId)>=0){
+      var parsed=parseLegacyObject(record.content);
+      if(parsed)data.payload=parsed;
+    }
+    return data;
+  }
   function blocksForRecord(record) {
-    var data=record&&record.data||{};
+    var data=editorDataForRecord(record);
     if(Array.isArray(data.renderBlocks)){
       if(!data.renderBlocks.length)return [];
       if(data.renderBlocks.some(function(block){return !!block.sourcePath;}))return JSON.parse(JSON.stringify(data.renderBlocks));
@@ -188,7 +261,7 @@
     $("predictionPriorityField").value = Number.isFinite(Number(record.priority)) ? record.priority : 100;
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
     $("predictionParentField").value = record.parentId || "";
-    var editableData = Object.assign({}, record.data || {}); delete editableData.renderBlocks;
+    var editableData = editorDataForRecord(record); delete editableData.renderBlocks;
     $("predictionDataField").value = JSON.stringify(editableData, null, 2);
     renderBlockEditor(blocksForRecord(record));
   }
