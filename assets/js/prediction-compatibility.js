@@ -12,10 +12,14 @@
     function activateRenderBlocks(record) {
       if (!record || !isAvailable(record)) return;
       var blocks = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : [];
-      root.RABBITASTRO_ACTIVE_RENDER_BLOCKS = blocks.map(function (block) {
+      var active = Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS : [];
+      blocks.forEach(function (block, index) {
         function safeColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback; }
-        return { id:String(block.id || ''), title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') };
+        var id = String(block.id || record.id + '-' + index);
+        if (active.some(function (item) { return item.id === id; })) return;
+        active.push({ id:id, title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') });
       });
+      root.RABBITASTRO_ACTIVE_RENDER_BLOCKS = active;
     }
 
     var predictions = runtime && Array.isArray(runtime.Predictions) ? runtime.Predictions : [];
