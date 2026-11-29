@@ -91,7 +91,7 @@
     if(value==null)return;
     if(Array.isArray(value)){
       if(value.every(function(item){return item==null || ["string","number","boolean"].indexOf(typeof item)>=0;})){
-        output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:value.map(function(item){return item==null?"":String(item);}).join("\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
+        output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:value.map(function(item){return item==null?"":String(item);}).join("\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
       } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output);});
       return;
     }
@@ -145,7 +145,7 @@
       [["สีพื้นหลัง","background"],["สีตัวอักษร","textColor"],["สีเส้นขอบ","borderColor"]].forEach(function(item){
         var wrap=document.createElement("label");wrap.textContent=item[0];
         var input=document.createElement("input");input.type="color";input.value=/^#[0-9a-f]{6}$/i.test(block[item[1]]||"")?block[item[1]]:"#ffffff";input.disabled=!editing;
-        input.addEventListener("input",function(){block[item[1]]=input.value;preview.style[item[1]==="background"?"backgroundColor":item[1]==="textColor"?"color":"borderColor"]=input.value;});
+        input.addEventListener("input",function(){block[item[1]]=input.value;block.styleCustomized=true;preview.style[item[1]==="background"?"backgroundColor":item[1]==="textColor"?"color":"borderColor"]=input.value;});
         wrap.appendChild(input);colors.appendChild(wrap);
       });
       card.append(colors,preview);host.appendChild(card);
@@ -166,7 +166,7 @@
     return renderBlocks.map(function(block,index){
       if(!String(block.title||"").trim()&&!String(block.content||"").trim())throw new Error("กล่อง Render ที่ "+(index+1)+" ต้องมีหัวข้อหรือเนื้อหา");
       function color(value,fallback){return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;}
-      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd")};
+      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized};
       if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
       else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
       return clean;
@@ -301,7 +301,7 @@
     setMessage("เข้าสู่โหมดแก้ไขแล้ว");
   });
   $("predictionConfirm").addEventListener("click", confirmEdit);
-  $("predictionAddRenderBlock").addEventListener("click", function () { if (!editing) return; renderBlocks.push({id:"render-" + Date.now(),sourcePath:"",sourceType:"string",title:"กล่องคำทำนายใหม่",content:"",background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"}); renderBlockEditor(renderBlocks); });
+  $("predictionAddRenderBlock").addEventListener("click", function () { if (!editing) return; renderBlocks.push({id:"render-" + Date.now(),sourcePath:"",sourceType:"string",title:"กล่องคำทำนายใหม่",content:"",background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false}); renderBlockEditor(renderBlocks); });
   $("predictionPublish").addEventListener("click", async function () {
     if (!canEdit() || !editing || !selectedRecord || selectedRecord.status === "archived") return;
     $("predictionPublish").disabled = true;
