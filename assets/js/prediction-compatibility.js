@@ -26,7 +26,7 @@
       var n = Number(number);
       if (!Number.isInteger(n) || n < 1 || n > 9) return null;
       var record = byId['engine2:deity:' + n];
-      if (!record || record.engineId !== 'engine2' || record.parentId !== 'GOD_DATA' || !isAvailable(record)) return null;
+      if (!record || record.engineId !== 'engine2' || record.parentId !== 'GOD_DATA' || record.status !== 'published') return null;
       var payload = record.data && record.data.payload;
       if (!payload || payload.rabbitNumber !== n || !payload.godInfo || !payload.godRitual) return null;
       return { godInfo: payload.godInfo, godRitual: payload.godRitual };
