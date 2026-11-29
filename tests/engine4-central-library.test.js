@@ -1,6 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const engine4 = require('../data/predictions/engine4-predictions.json');
 const adapterModule = require('../assets/js/prediction-compatibility.js');
 const Engine = require('../assets/js/02-horakratai-engine.js');
@@ -97,4 +99,12 @@ test('Engine 4 without birth time keeps the personal rune absent and daily rune 
     if (previousWindow === undefined) delete global.window;
     else global.window = previousWindow;
   }
+});
+
+test('Engine 4 hides the personal rune prediction when birth time is unknown', () => {
+  const renderer = fs.readFileSync(path.join(__dirname, '../assets/js/04-ui-renderers.js'), 'utf8');
+  assert.match(renderer, /if\s*\(res\.rune\)\s*h\+='[^']*รูนประจำตัว/);
+  assert.doesNotMatch(renderer, /ไม่มีข้อมูลเวลาเกิดสำหรับส่วนนี้/);
+  assert.match(renderer, /res\.rune\s*\?\s*'<p><b>รูนประจำตัว:/);
+  assert.match(renderer, /res\.rune\s*\?\s*'รูน \+ '/);
 });
