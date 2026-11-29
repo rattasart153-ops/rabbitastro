@@ -100,9 +100,20 @@
   }
   function blocksForRecord(record) {
     var data=record&&record.data||{};
-    if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length)return JSON.parse(JSON.stringify(data.renderBlocks));
     var blocks=[];
-    if(data.payload&&typeof data.payload==="object")flattenPayload(data.payload,"",blocks);
+    if(data.payload&&typeof data.payload==="object"){
+      flattenPayload(data.payload,"",blocks);
+      if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length){
+        data.renderBlocks.forEach(function(previous,index){
+          var current=blocks[index]; if(!current)return;
+          ["background","textColor","borderColor"].forEach(function(key){
+            if(/^#[0-9a-f]{6}$/i.test(previous[key]||""))current[key]=previous[key];
+          });
+        });
+      }
+    } else if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length) {
+      return JSON.parse(JSON.stringify(data.renderBlocks));
+    }
     if(!blocks.length&&record&&record.content)blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"คำทำนาย",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd"});
     return blocks;
   }
