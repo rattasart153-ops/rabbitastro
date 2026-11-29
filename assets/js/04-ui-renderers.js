@@ -2549,6 +2549,21 @@ document.addEventListener("DOMContentLoaded", function () {
       subTopicKey: currentSubKey
     });
 
+    // ใช้คำทำนาย Engine 1 ที่เผยแพร่จากคลังกลางแทนเฉพาะเนื้อหา ไม่เปลี่ยนสูตรคำนวณหรือรหัสผลลัพธ์
+    var predictionAdapter = window.RABBITASTRO_PREDICTION_ADAPTER;
+    if (predictionAdapter && typeof predictionAdapter.getEngine1Prediction === "function") {
+      var managedBase = predictionAdapter.getEngine1Prediction("BASE_DEEP", res.baseCode);
+      if (managedBase) res.baseDeep = managedBase;
+      if (featureKey === "asc") {
+        var managedAsc = predictionAdapter.getEngine1Prediction("ASC_DEEP", res.ascNum);
+        var managedInner = predictionAdapter.getEngine1Prediction("ASC_INNER", res.ascInner);
+        var managedFace = predictionAdapter.getEngine1Prediction("ASC_FACE", res.ascFace);
+        if (managedAsc) res.ascDeep = managedAsc;
+        if (managedInner) res.ascInnerDeep = managedInner;
+        if (managedFace) res.ascFaceDeep = managedFace;
+      }
+    }
+
     var titleText;
     if (featureKey === 'base') {
       titleText = 'ผลการวิเคราะห์พื้นดวงตามโหรกระต่าย · พื้นดวงกำเนิด';
