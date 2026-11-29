@@ -2,6 +2,34 @@
 document.addEventListener("DOMContentLoaded", function () {
   var Engine = window.Horakratai;
   var resultsBox = document.getElementById("results");
+  function applyManagedRenderBlocks() {
+    var adapter = window.RABBITASTRO_PREDICTION_ADAPTER;
+    if (!resultsBox || !adapter || typeof adapter.getActiveRenderBlocks !== "function") return;
+    var blocks = adapter.getActiveRenderBlocks();
+    if (!blocks.length) return;
+    var wrap = document.createElement("div");
+    wrap.className = "managed-render-blocks";
+    blocks.forEach(function (block) {
+      var card = document.createElement("section");
+      card.className = "pred-block";
+      card.style.backgroundColor = block.background;
+      card.style.color = block.textColor;
+      card.style.borderColor = block.borderColor;
+      card.style.borderLeftWidth = "5px";
+      if (block.title) {
+        var heading = document.createElement("h4");
+        heading.textContent = block.title;
+        card.appendChild(heading);
+      }
+      var body = document.createElement("div");
+      body.className = "pred-section-item";
+      body.style.whiteSpace = "pre-wrap";
+      body.textContent = block.content;
+      card.appendChild(body);
+      wrap.appendChild(card);
+    });
+    resultsBox.appendChild(wrap);
+  }
 
   // ปรับภาษาคำทำนายของทุก Engine ให้เป็นภาษาคนที่อ่านง่าย อบอุ่น และเข้าใจได้ทันที
   // ทำกับ text node เท่านั้น จึงไม่กระทบโครงสร้าง HTML สูตรคำนวณ หรือรหัสคำทำนาย
@@ -2552,6 +2580,7 @@ document.addEventListener("DOMContentLoaded", function () {
       : '<span class="card-title result-heading">' + titleText + '</span>';
     setSafeHTML(resultsBox, resultTitleHtml + body + rhdBody + featureCtaHtml(featureKey));
     improvePredictionReadability(resultsBox, (featureKey === 'topicShort' || featureKey === 'topicMonth') ? res.R4 : (res.baseCode || res.R4), featureKey, data);
+    applyManagedRenderBlocks();
     if (fromButton) resultsBox.scrollIntoView({ behavior: 'smooth' });
     return true;
   }
@@ -2604,7 +2633,7 @@ document.addEventListener("DOMContentLoaded", function () {
         '<div class="pred-block"><h4>☀️ ผลประจำวัน</h4><p><b>ไพ่ประจำวัน:</b> '+esc(ec.name || 'Not specified')+'</p><p><b>รูนประจำวัน:</b> '+esc(res.dailyRune ? (res.dailyRune[0]+' '+(res.dailyRune[1]||'')) : 'ยังไม่ระบุ')+'</p><p><b>คริสตัลประจำวัน</b><br/><b>'+esc(dc.name || 'ยังไม่ระบุ')+'</b></p><p>แสดงข้อมูลที่มีอยู่ก่อน</p></div>';
     }
     setSafeHTML(resultsBox, '<span class="card-title result-heading">ผลการวิเคราะห์ไพ่ทาโรต์ + อักษรรูน · ร่วมกับโหรกระต่าย</span>' + body + featureCtaHtml('tarotRune'));
-    try { improvePredictionReadability(resultsBox, res.R4 || res.baseCode, 'tarotRune', data); }
+    try { improvePredictionReadability(resultsBox, res.R4 || res.baseCode, 'tarotRune', data); applyManagedRenderBlocks(); }
     catch (readabilityError) { console.warn('Tarot/Rune readability enhancement skipped:', readabilityError); }
     // การเลื่อนหน้าจอเป็นเพียงส่วนเสริม ต้องไม่ทำให้ผลคำนวณที่แสดงแล้วถูกแทนด้วย Error
     if (fromButton && resultsBox.scrollIntoView) { try { resultsBox.scrollIntoView({behavior:'smooth'}); } catch (scrollError) { console.warn('Tarot/Rune auto-scroll skipped:', scrollError); } }
@@ -2764,6 +2793,7 @@ document.addEventListener("DOMContentLoaded", function () {
     resultsBox.style.display = 'block';
     setSafeHTML(resultsBox, h);
     improvePredictionReadability(resultsBox, rabbitNum, 'god', data);
+    applyManagedRenderBlocks();
     if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({behavior:'smooth'});
     return true;
   }
@@ -2858,6 +2888,8 @@ document.addEventListener("DOMContentLoaded", function () {
       resultsBox.style.display = 'block';
       setSafeHTML(resultsBox, h);
       improvePredictionReadability(resultsBox, res.R4, 'oreguram', data);
+    applyManagedRenderBlocks();
+      applyManagedRenderBlocks();
       if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({ behavior: 'smooth' });
       return true;
     }
