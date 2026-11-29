@@ -57,6 +57,14 @@ test('Engine 3 keeps all legacy lookup groups and 45 category/result payloads in
   assert.ok(specific.every(record => record.data.payload.overview && record.data.payload.detail && record.data.payload.advice));
 });
 
+test('Admin loads the adapter after Admin mode is enabled and before the result renderer', () => {
+  const adminHtml = fs.readFileSync(path.join(root, 'admin/index.html'), 'utf8');
+  const adminMode = adminHtml.indexOf('window.RABBITASTRO_ADMIN_MODE = true');
+  const adapter = adminHtml.indexOf('/assets/js/prediction-compatibility.js');
+  const renderer = adminHtml.indexOf('/assets/js/04-ui-renderers.js');
+  assert.ok(adminMode >= 0 && adapter > adminMode && renderer > adapter);
+});
+
 test('Engine 3 mappings preserve all 125 question IDs and 45 category/result lookups', () => {
   const records = mappings.records.filter(record => record.engineId === 'engine3');
   const questions = records.filter(record => record.parentId === 'OREGURAM_QUESTIONS');
