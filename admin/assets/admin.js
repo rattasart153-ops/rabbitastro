@@ -25,6 +25,10 @@
     var full = role === "full";
     if ($("showPredictions")) $("showPredictions").hidden = false;
     if ($("predictionInitialize")) $("predictionInitialize").hidden = !full;
+    ["predictionEdit","predictionConfirm","predictionPublish","predictionCancel"].forEach(function (id) {
+      var control = $(id);
+      if (control) control.hidden = !full;
+    });
     if ($("showSystem")) $("showSystem").hidden = !full;
     if ($("predictionManagerPanel")) $("predictionManagerPanel").hidden = true;
     if ($("systemControlsPanel")) $("systemControlsPanel").hidden = true;
