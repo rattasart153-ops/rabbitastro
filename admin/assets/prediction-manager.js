@@ -7,7 +7,7 @@
   var selectedRecord = null;
   var records = [];
   var editing = false;
-  var fields = ["predictionTitleField","predictionDescriptionField","predictionContentField"];
+  var fields = ["predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField"];
 
   function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
   function setMessage(message, isError) {
@@ -106,7 +106,7 @@
       flattenPayload(value[key],path?path+"."+key:key,output);
     });return;}
     var leaf=String(path||"").split(".").pop();
-    if(["id","number","rabbitNumber","cat","suit","rank"].indexOf(leaf)>=0)return;
+    if(["id","_id","recordId","createdAt","updatedAt","createdBy","updatedBy","version","history","renderBlocks"].indexOf(leaf)>=0)return;
     if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
   }
   function parseLegacyObject(source) {
@@ -184,33 +184,27 @@
   }
   function blocksForRecord(record) {
     var data=editorDataForRecord(record);
-    if(Array.isArray(data.renderBlocks)){
-      if(!data.renderBlocks.length)return [];
-      if(data.renderBlocks.some(function(block){return !!block.sourcePath;}))return JSON.parse(JSON.stringify(data.renderBlocks));
-      var legacyAutoBlock=data.renderBlocks.length===1&&data.renderBlocks[0].id==="legacy-1";
-      if(!legacyAutoBlock)return JSON.parse(JSON.stringify(data.renderBlocks));
-    }
     var blocks=[];
+    // Always expose all data leaves as plain text fields. Saved render settings only decorate them.
     if(data.payload&&typeof data.payload==="object") flattenPayload(data.payload,"",blocks);
     else flattenPayload(data,"data",blocks);
     if(!blocks.length&&record&&record.content){
       var legacy=parseLegacyObject(record.content);
-      if(legacy&&typeof legacy==="object"){
-        ["text","emoji","meaning","label"].forEach(function(key){
-          if(legacy[key]!=null)blocks.push({id:"render-legacy-"+key,sourcePath:"__recordContentObject."+key,sourceType:typeof legacy[key],title:labelForPath(key),content:String(legacy[key]),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",visible:true});
-        });
-      } else if(!/^\s*[\[{]/.test(String(record.content))) {
+      if(legacy&&typeof legacy==="object") flattenPayload(legacy,"__recordContentObject",blocks);
+      else if(!/^\\s*[\\[{]/.test(String(record.content))) {
         blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"ข้อความ",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",visible:true});
       }
     }
-    if(Array.isArray(data.renderBlocks)&&data.renderBlocks.length){
-      var savedByPath={};
-      data.renderBlocks.forEach(function(block){if(block.sourcePath)savedByPath[block.sourcePath]=block;});
-      blocks.forEach(function(block){
-        var previous=savedByPath[block.sourcePath]; if(!previous)return;
-        ["title","background","textColor","borderColor","visible"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
-      });
-    }
+    var saved=Array.isArray(data.renderBlocks)?data.renderBlocks:[];
+    var savedByPath={};
+    saved.forEach(function(block){if(block&&block.sourcePath)savedByPath[block.sourcePath]=block;});
+    blocks.forEach(function(block){
+      var previous=savedByPath[block.sourcePath]; if(!previous)return;
+      ["title","background","textColor","borderColor","visible"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
+    });
+    saved.forEach(function(block){
+      if(block&&!block.sourcePath)blocks.push(JSON.parse(JSON.stringify(block)));
+    });
     return blocks;
   }
   function renderBlockEditor(blocks) {
@@ -264,6 +258,7 @@
   }
   function fillEditor(record) {
     $("predictionRecordId").value = record.id || "";
+    $("predictionNameField").value = record.name || "";
     $("predictionEngineField").value = record.engineId || "engine1";
     $("predictionNameField").value = record.name || "";
     $("predictionTitleField").value = record.title || "";
@@ -295,11 +290,11 @@
     var data = editorDataForRecord(selectedRecord);
     var legacyContent = selectedRecord.content ? parseLegacyObject(selectedRecord.content) : null;
     if(legacyContent && typeof legacyContent === "object") data.__recordContentObject = legacyContent;
-    var record = {
+    var record = Object.assign({}, selectedRecord, {
       id: selectedId,
       engineId: selectedRecord.engineId,
       parentId: selectedRecord.parentId || "",
-      name: selectedRecord.name || "",
+      name: $("predictionNameField").value.trim(),
       title: $("predictionTitleField").value.trim(),
       description: $("predictionDescriptionField").value.trim(),
       content: $("predictionContentField").value,
@@ -307,7 +302,7 @@
       priority: Number(selectedRecord.priority || 100),
       status: selectedRecord.status,
       sortOrder: Number(selectedRecord.sortOrder || 100)
-    };
+    });
     record.data.renderBlocks = readRenderBlocks(record.data);
     if (record.data.__recordContent != null) { record.content = record.data.__recordContent; delete record.data.__recordContent; }
     if (record.data.__recordContentObject && typeof record.data.__recordContentObject === "object") { record.content = JSON.stringify(record.data.__recordContentObject); delete record.data.__recordContentObject; }
@@ -333,7 +328,7 @@
   async function initialize() {
     var button = $("predictionInitialize");
     button.disabled = true;
-    setMessage("กำลังเชื่อมต่อคลังคำทำนาย JSON บน GitHub…");
+    setMessage("กำลังเชื่อมต่อคลังข้อมูลส่วนกลาง…");
     try {
       await request("predictionInitialize");
       $("predictionSetup").hidden = true;
