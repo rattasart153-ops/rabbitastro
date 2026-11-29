@@ -17,6 +17,8 @@ test('public prediction endpoint exposes only published allowlisted Engine 1, En
     { id: 'e3-question', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', title: 'Question', content: '', data: { payload: { id: 1, text: 'Question' }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e3-category', engineId: 'engine3', parentId: 'SHORT_CATEGORIES', status: 'published', title: 'Category', content: '', data: { payload: { name: 'love' } } },
     { id: 'e3-admin', engineId: 'engine3', parentId: 'OREGURAM_ADMIN_REPLACEMENTS', status: 'published', title: 'Admin only', content: '', data: { payload: {} } },
+    { id: 'e3-deep', engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', title: 'Admin deep', content: '', data: { payload: { focus: 'secret' } } },
+    { id: 'e3-arch-deep', engineId: 'engine3', parentId: 'OREGU_ARCH_DEEP', status: 'published', title: 'Admin arc deep', content: '', data: { payload: { deepen: 'secret' } } },
     { id: 'e3-wrong-parent', engineId: 'engine3', parentId: 'OREGURAM', status: 'published', title: 'Other engine', content: '', data: { payload: {} } }
   ] }; } };
   const module = { exports: {} };
