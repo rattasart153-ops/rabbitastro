@@ -167,7 +167,7 @@
       fillEditor(selectedRecord);
       setEditing(false);
       renderList();
-      setMessage("ยืนยันและบันทึกการแก้ไขเรียบร้อย");
+      setMessage("บันทึก GitHub เรียบร้อย พร้อมเก็บข้อมูลต้นฉบับและประวัติเวอร์ชัน");
     } catch (error) {
       $("predictionConfirm").disabled = false;
       setMessage(error.message, true);
