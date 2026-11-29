@@ -86,6 +86,81 @@ async function writeCollection(collection, current, records, message) {
   return result.commit && result.commit.sha;
 }
 
+function contentApiPath(path) {
+  return "/contents/" + path.split("/").map(encodeURIComponent).join("/");
+}
+
+async function createImmutableJson(path, value, message) {
+  const cfg = config();
+  const endpoint = contentApiPath(path);
+  const refQuery = "?ref=" + encodeURIComponent(cfg.branch);
+
+  // Immutable snapshots are created once. Never replace an existing snapshot.
+  try {
+    await github(endpoint + refQuery);
+    return false;
+  } catch (error) {
+    if (error.status !== 404) throw error;
+  }
+
+  const content = Buffer.from(JSON.stringify(value, null, 2) + "\n", "utf8").toString("base64");
+  try {
+    await github(endpoint, {
+      method: "PUT",
+      body: { message, content, branch: cfg.branch }
+    });
+    return true;
+  } catch (error) {
+    // A concurrent writer may have created the same immutable path first.
+    if (error.status === 409 || error.status === 422) {
+      try {
+        await github(endpoint + refQuery);
+        return false;
+      } catch (checkError) {
+        throw error;
+      }
+    }
+    throw error;
+  }
+}
+
+async function preserveOriginalCollection(collection, current) {
+  const filename = COLLECTIONS[collection];
+  if (!filename || !current) throw new Error("INVALID_COLLECTION");
+  const path = ROOT + "original/" + filename;
+  return createImmutableJson(path, {
+    schemaVersion: 1,
+    collection,
+    preservedAt: new Date().toISOString(),
+    source: "first-write-before-migration",
+    records: current.records
+  }, "Preserve original prediction collection " + collection);
+}
+
+async function preserveRecordVersion(collection, record, reason) {
+  if (!record || !record.id) return false;
+  const idHash = crypto.createHash("sha256").update(String(record.id)).digest("hex").slice(0, 24);
+  const version = Math.max(1, Number(record.version) || 1);
+  const versionLabel = String(version).padStart(4, "0");
+  const path = ROOT + "history/" + collection.toLowerCase() + "/" + idHash + "/v" + versionLabel + ".json";
+  const snapshot = Object.assign({}, record);
+  delete snapshot.history;
+  return createImmutableJson(path, {
+    schemaVersion: 1,
+    collection,
+    recordId: String(record.id),
+    version,
+    reason: String(reason || "update"),
+    preservedAt: new Date().toISOString(),
+    record: snapshot
+  }, "Preserve " + collection + " record " + record.id + " version " + version);
+}
+
+async function preserveBeforeMutation(collection, current, record, reason) {
+  await preserveOriginalCollection(collection, current);
+  if (record) await preserveRecordVersion(collection, record, reason);
+}
+
 function cleanRecord(record, old, actor) {
   const now = new Date().toISOString();
   const id = String(record.id || (crypto.randomUUID ? crypto.randomUUID() : "rec-" + Date.now() + "-" + Math.random().toString(16).slice(2)));
@@ -231,6 +306,7 @@ async function save(collection, record, actor) {
   const next = current.records.slice();
   if (index >= 0) next[index] = normalized;
   else next.push(normalized);
+  await preserveBeforeMutation(storageCollection, current, old, old ? "update" : "first-create");
   await writeCollection(storageCollection, current, next, (old ? "Update " : "Create ") + collection + " record " + normalized.id);
   const output = Object.assign({}, normalized);
   delete output.history;
@@ -245,6 +321,7 @@ async function archive(collection, id, actor) {
   if (index < 0) throw new Error("RECORD_NOT_FOUND");
   const next = current.records.slice();
   next[index] = cleanRecord(Object.assign({}, next[index], { status: "archived" }), next[index], actor);
+  await preserveBeforeMutation(storageCollection, current, current.records[index], "archive");
   await writeCollection(storageCollection, current, next, "Archive " + collection + " record " + id);
   return { ok: true, id };
 }
@@ -272,6 +349,7 @@ async function publish(collection, id, actor) {
   const next = current.records.slice();
   next[index] = cleanRecord(Object.assign({}, target, { status: "published" }), target, actor);
   next[index].status = "published";
+  await preserveBeforeMutation(storageCollection, current, target, "publish");
   await writeCollection(storageCollection, current, next, "Publish " + collection + " record " + id);
   const output = Object.assign({}, next[index]);
   delete output.history;
@@ -345,6 +423,7 @@ async function rollback(collection, id, version, actor) {
 
   const next = current.records.slice();
   next[index] = normalized;
+  await preserveBeforeMutation(storageCollection, current, target, "rollback");
   await writeCollection(storageCollection, current, next, "Rollback " + collection + " record " + id + " to version " + version);
   const output = Object.assign({}, normalized);
   delete output.history;
