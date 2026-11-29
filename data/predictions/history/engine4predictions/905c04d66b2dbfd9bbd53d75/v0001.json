@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "collection": "Engine4Predictions",
+  "recordId": "engine4:tarot-major:1",
+  "version": 1,
+  "reason": "update",
+  "preservedAt": "2026-11-29T10:06:07.574Z",
+  "record": {
+    "id": "engine4:tarot-major:1",
+    "engineId": "engine4",
+    "parentId": "TAROT_MAJOR",
+    "name": "The Magician",
+    "title": "The Magician",
+    "description": "คัดลอกจากข้อมูล Engine 4 เดิม โดยคงความหมายต้นฉบับ",
+    "content": "{\"number\":1,\"group\":\"Major Arcana\",\"name\":\"The Magician\",\"thai\":\"นักมายากล\",\"meaning\":\"พลังเริ่มต้นและการใช้ความสามารถ\"}",
+    "data": {
+      "source": "assets/js/02-horakratai-engine.js",
+      "payload": {
+        "number": 1,
+        "group": "Major Arcana",
+        "name": "The Magician",
+        "thai": "นักมายากล",
+        "meaning": "พลังเริ่มต้นและการใช้ความสามารถ"
+      }
+    },
+    "priority": 100,
+    "status": "draft",
+    "version": 1,
+    "sortOrder": 1
+  }
+}
