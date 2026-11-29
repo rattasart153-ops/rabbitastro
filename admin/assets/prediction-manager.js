@@ -105,7 +105,8 @@
     if(Array.isArray(data.renderBlocks)){
       if(!data.renderBlocks.length)return [];
       if(data.renderBlocks.some(function(block){return !!block.sourcePath;}))return JSON.parse(JSON.stringify(data.renderBlocks));
-      if(!data.payload||typeof data.payload!=="object")return JSON.parse(JSON.stringify(data.renderBlocks));
+      var legacyAutoBlock=data.renderBlocks.length===1&&data.renderBlocks[0].id==="legacy-1";
+      if(!legacyAutoBlock||!data.payload||typeof data.payload!=="object")return JSON.parse(JSON.stringify(data.renderBlocks));
     }
     var blocks=[];
     if(data.payload&&typeof data.payload==="object")flattenPayload(data.payload,"",blocks);
