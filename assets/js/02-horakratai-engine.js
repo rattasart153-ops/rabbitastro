@@ -4016,6 +4016,10 @@
     // ผลคำทำนายใช้รหัสและเกณฑ์ของโหรกระต่ายเท่านั้น
     var centralResult = centralAdapter && typeof centralAdapter.getOreguramResultData === 'function'
       ? centralAdapter.getOreguramResultData(R4) : null;
+    var centralDeep = params.adminMode && centralAdapter && typeof centralAdapter.getOreguramDeep === 'function'
+      ? centralAdapter.getOreguramDeep(questionId) : null;
+    var centralArchDeep = params.adminMode && centralAdapter && typeof centralAdapter.getOreguramArchDeep === 'function'
+      ? centralAdapter.getOreguramArchDeep(R4) : null;
     var bucket = centralResult ? centralResult.bucket : (OREGU_BUCKET[R4] || 'mid');
     var bucketInfo = centralResult ? centralResult.bucketInfo : OREGU_BUCKET_LABEL[bucket];
     var archetype = centralResult ? centralResult.archetype : (OREGU_ARCHETYPE[R4] || OREGU_ARCHETYPE[8]);
@@ -4054,7 +4058,8 @@
       ascendant: ascInfo, ascBase: ascBase, ascRabbit: ascRabbit, ascElement: ascElement, noBirthTime: b.noBirthTime,
       qLevels: { good: modernOreguText(qObj.good), mid: modernOreguText(qObj.mid), warn: modernOreguText(qObj.warn) },
       catPrediction: catPred, nameRes: namePart.nameRes,
-      deep: qObj.selfDepth || OREGU_DEEP[questionId] || OREGU_EXTRA_DEEP[questionId] || null,
+      deep: qObj.selfDepth || centralDeep || OREGU_DEEP[questionId] || OREGU_EXTRA_DEEP[questionId] || null,
+      archDeep: centralArchDeep || (params.adminMode ? OREGU_ARCH_DEEP[R4] || null : null),
       easy: (centralAdapter && typeof centralAdapter.getOreguramEasy === 'function' ? centralAdapter.getOreguramEasy(questionId) : null) || OREGU_EASY[questionId] || null
     };
   }
