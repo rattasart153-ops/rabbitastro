@@ -159,7 +159,7 @@
   function setPayloadPath(target,path,value,sourceType) {
     if(!path||path==="__recordContent")return;
     var parts=path.split("."),node=target;
-    for(var i=0;i<parts.length-1;i++){var key=parts[i],nextIsIndex=/^\\d+$/.test(parts[i+1]);if(node[key]==null||typeof node[key]!=="object")node[key]=nextIsIndex?[]:{};node=node[key];}
+    for(var i=0;i<parts.length-1;i++){var key=parts[i],nextIsIndex=/^\d+$/.test(parts[i+1]);if(node[key]==null||typeof node[key]!=="object")node[key]=nextIsIndex?[]:{};node=node[key];}
     var last=parts[parts.length-1];
     if(sourceType==="array")node[last]=String(value||"").split("\n");
     else if(sourceType==="number"){var number=Number(value);node[last]=Number.isFinite(number)?number:0;}
