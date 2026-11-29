@@ -9,17 +9,45 @@
     function isAvailable(record) {
       return !!record && (record.status === 'published' || (allowDrafts && record.status === 'draft'));
     }
+    function collectRenderFields(value, path, output) {
+      if (value == null) return;
+      if (Array.isArray(value)) {
+        if (value.every(function (item) { return item == null || ["string","number","boolean"].indexOf(typeof item) >= 0; })) {
+          output.push({ sourcePath:path, content:value.map(function (item) { return item == null ? "" : String(item); }).join("\n") });
+        } else value.forEach(function (item,index) { collectRenderFields(item,path+"."+index,output); });
+        return;
+      }
+      if (typeof value === "object") {
+        Object.keys(value).forEach(function (key) { collectRenderFields(value[key],path?path+"."+key:key,output); });
+        return;
+      }
+      var leaf=String(path||"").split(".").pop();
+      if (["id","number","rabbitNumber","cat","group","suit","rank"].indexOf(leaf)>=0) return;
+      if (["string","number","boolean"].indexOf(typeof value)>=0) output.push({sourcePath:path,content:String(value)});
+    }
     function activateRenderBlocks(record) {
-      if (!record || !isAvailable(record)) return;
-      var blocks = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : [];
+      if (!record || !isAvailable(record) || !record.data || !Array.isArray(record.data.renderBlocks)) return;
+      var blocks = record.data.renderBlocks;
       var active = Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS : [];
-      blocks.forEach(function (block, index) {
-        function safeColor(value, fallback) { return /^#[0-9a-f]{6}$/i.test(value || '') ? value : fallback; }
-        var id = String(block.id || record.id + '-' + index);
-        if (active.some(function (item) { return item.id === id; })) return;
-        active.push({ id:id, sourcePath:String(block.sourcePath || ''), title:String(block.title || ''), content:String(block.content || ''), background:safeColor(block.background,'#fffaf0'), textColor:safeColor(block.textColor,'#3b3028'), borderColor:safeColor(block.borderColor,'#ead7bd') });
+      var hidden = Array.isArray(root.RABBITASTRO_HIDDEN_RENDER_BLOCKS) ? root.RABBITASTRO_HIDDEN_RENDER_BLOCKS : [];
+      var visiblePaths = {};
+      blocks.forEach(function (block,index) {
+        function safeColor(value,fallback) { return /^#[0-9a-f]{6}$/i.test(value||"") ? value : fallback; }
+        var id=String(block.id||record.id+"-"+index);
+        var sourcePath=String(block.sourcePath||"");
+        if(sourcePath)visiblePaths[sourcePath]=true;
+        if(active.some(function(item){return item.id===id;}))return;
+        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,engineId:record.engineId});
       });
-      root.RABBITASTRO_ACTIVE_RENDER_BLOCKS = active;
+      var allFields=[];
+      collectRenderFields(record.data.payload,"",allFields);
+      allFields.forEach(function(field){
+        if(visiblePaths[field.sourcePath])return;
+        var id=record.id+"-hidden-"+field.sourcePath;
+        if(!hidden.some(function(item){return item.id===id;}))hidden.push({id:id,sourcePath:field.sourcePath,content:field.content});
+      });
+      root.RABBITASTRO_ACTIVE_RENDER_BLOCKS=active;
+      root.RABBITASTRO_HIDDEN_RENDER_BLOCKS=hidden;
     }
 
     var predictions = runtime && Array.isArray(runtime.Predictions) ? runtime.Predictions : [];
@@ -187,6 +215,7 @@
     return {
       getMatrixArcana: getMatrixArcana,
       getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
+      getHiddenRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_HIDDEN_RENDER_BLOCKS) ? root.RABBITASTRO_HIDDEN_RENDER_BLOCKS.slice() : []; },
       getSpecificPrediction: getSpecificPrediction,
       getDeity: getDeity,
       getOreguramQuestion: getOreguramQuestion,
