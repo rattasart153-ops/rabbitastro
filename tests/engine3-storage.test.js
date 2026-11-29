@@ -60,7 +60,7 @@ test('Engine 3 content uses separate public and Admin-only JSON collections', ()
 test('Admin listing merges all Engine 3 prediction files into one Predictions collection', async t => {
   withGithubMock(t, []);
   const records = await store.list('Predictions', 'engine3');
-  assert.equal(records.length, 292);
+  assert.equal(records.length, 298);
   assert.equal(records.filter(record => record.parentId === 'OREGURAM_QUESTIONS').length, 125);
   assert.equal(records.filter(record => record.parentId === 'OREGURAM_ADMIN_REPLACEMENTS').length, 10);
   assert.ok(records.every(record => record.engineId === 'engine3'));
