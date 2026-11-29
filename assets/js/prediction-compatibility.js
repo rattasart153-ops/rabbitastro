@@ -118,6 +118,47 @@
       return { bucket: bucket, symbol: symbol, bucketInfo: bucketInfo, archetype: archetype, advice: advice };
     }
 
+    function getEngine4Record(id, parentId) {
+      var record = byId[id];
+      if (!record || record.engineId !== 'engine4' || record.parentId !== parentId || !isAvailable(record)) return null;
+      return record.data && record.data.payload ? record.data.payload : null;
+    }
+    function getTarotMajor(number) {
+      var n = Number(number);
+      if (!Number.isInteger(n) || n < 1 || n > 21) return null;
+      return getEngine4Record('engine4:tarot-major:' + n, 'TAROT_MAJOR');
+    }
+    function getTarotMinor(number) {
+      var n = Number(number);
+      if (!Number.isInteger(n) || n < 1 || n > 56) return null;
+      return getEngine4Record('engine4:tarot-minor:' + n, 'TAROT_MINOR');
+    }
+    function getRune(number) {
+      var n = Number(number);
+      if (!Number.isInteger(n) || n < 1 || n > 24) return null;
+      return getEngine4Record('engine4:rune:' + n, 'RUNE_DATA');
+    }
+    function getCrystal(number) {
+      var n = Number(number);
+      if (!Number.isInteger(n) || n < 1 || n > 9) return null;
+      return getEngine4Record('engine4:crystal:' + n, 'CRYSTAL_DATA');
+    }
+    function getTarotReflection(number) {
+      var n = Number(number);
+      if (!Number.isInteger(n) || n < 1 || n > 21) return null;
+      return getEngine4Record('engine4:tarot-reflection:' + n, 'TAROT_SELF_REFLECTION');
+    }
+    function getRuneReflection(name) {
+      var record = predictions.filter(function (item) { return item && item.engineId === 'engine4' && item.parentId === 'RUNE_SELF_REFLECTION' && item.name === name && isAvailable(item); })[0];
+      return record && record.data && record.data.payload ? record.data.payload : null;
+    }
+    function getTarotRankReflection(rank) {
+      return getEngine4Record('engine4:tarot-rank-reflection:' + String(rank), 'TAROT_RANK_SELF');
+    }
+    function getTarotSuitReflection(suit) {
+      return getEngine4Record('engine4:tarot-suit-reflection:' + String(suit), 'TAROT_SUIT_SELF');
+    }
+
     return {
       getMatrixArcana: getMatrixArcana,
       getSpecificPrediction: getSpecificPrediction,
@@ -128,7 +169,15 @@
       getOreguramDeep: getOreguramDeep,
       getOreguramArchDeep: getOreguramArchDeep,
       getOreguramSpecificPrediction: getOreguramSpecificPrediction,
-      getOreguramResultData: getOreguramResultData
+      getOreguramResultData: getOreguramResultData,
+      getTarotMajor: getTarotMajor,
+      getTarotMinor: getTarotMinor,
+      getRune: getRune,
+      getCrystal: getCrystal,
+      getTarotReflection: getTarotReflection,
+      getRuneReflection: getRuneReflection,
+      getTarotRankReflection: getTarotRankReflection,
+      getTarotSuitReflection: getTarotSuitReflection
     };
   }
 
@@ -163,7 +212,15 @@
     },
     getOreguramResultData: function (resultNumber) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getOreguramResultData(resultNumber);
-    }
+    },
+    getTarotMajor: function (number) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getTarotMajor(number); },
+    getTarotMinor: function (number) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getTarotMinor(number); },
+    getRune: function (number) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getRune(number); },
+    getCrystal: function (number) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getCrystal(number); },
+    getTarotReflection: function (number) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getTarotReflection(number); },
+    getRuneReflection: function (name) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getRuneReflection(name); },
+    getTarotRankReflection: function (rank) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getTarotRankReflection(rank); },
+    getTarotSuitReflection: function (suit) { return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getTarotSuitReflection(suit); },
   };
 
   if (typeof window !== 'undefined' && window.RABBITASTRO_ADMIN_MODE !== true && typeof window.fetch === 'function') {
