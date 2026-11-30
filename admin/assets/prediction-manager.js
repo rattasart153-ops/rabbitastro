@@ -347,36 +347,48 @@
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
     var host=$("predictionRenderBlocks"); if(!host)return; host.textContent="";
+    if(!renderBlocks.length){
+      var empty=document.createElement("p");empty.className="muted prediction-empty-blocks";
+      empty.textContent="ยังไม่มีส่วนคำทำนาย กด “เพิ่มส่วนคำทำนาย” เพื่อเริ่มเขียน";
+      host.appendChild(empty);
+    }
     renderBlocks.forEach(function(block,index){
       var card=document.createElement("section"); card.className="render-block-editor";
       var headingRow=document.createElement("div"); headingRow.className="render-block-heading";
+      var titleLabel=document.createElement("label");titleLabel.className="prediction-block-title";
+      var titleCaption=document.createElement("span");titleCaption.textContent="หัวข้อ";
       var title=document.createElement("input"); title.type="text"; title.maxLength=200;
       title.value=block.title||labelForPath(block.sourcePath); title.disabled=!editing;
-      title.placeholder="ชื่อส่วนคำทำนาย";
+      title.placeholder="เช่น ภาพรวมคำทำนาย";
       title.addEventListener("input",function(){block.title=title.value;});
-      var remove=document.createElement("button"); remove.type="button"; remove.className="danger";
-      remove.textContent="ลบกล่องนี้"; remove.hidden=!editing; remove.disabled=!editing;
-      remove.addEventListener("click",function(){var removed=renderBlocks[index];if(removed&&removed.sourcePath&&removedRenderPaths.indexOf(removed.sourcePath)<0)removedRenderPaths.push(removed.sourcePath);renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
-      headingRow.append(title,remove);
+      titleLabel.append(titleCaption,title);headingRow.appendChild(titleLabel);
       var input=document.createElement("textarea");
       input.value=block.content==null?"":String(block.content);
-      input.disabled=!editing; input.placeholder="แก้ไขข้อความคำทำนายในช่องนี้ได้โดยตรง";
+      input.disabled=!editing; input.placeholder="พิมพ์หรือแก้ไขคำทำนายตรงนี้…";
+      input.setAttribute("aria-label","เนื้อหา "+(block.title||labelForPath(block.sourcePath)));
       input.addEventListener("input",function(){block.content=input.value;});
-      var visibility=document.createElement("label"); visibility.className="render-block-visibility";
-      var visible=document.createElement("input"); visible.type="checkbox"; visible.checked=block.visible!==false; visible.disabled=!editing;
-      visible.addEventListener("change",function(){block.visible=visible.checked;});
-      var visibilityText=document.createElement("span"); visibilityText.textContent="แสดงส่วนนี้ในหน้า Main";
-      visibility.append(visible,visibilityText);
+      var options=document.createElement("details");options.className="render-block-options";
+      var summary=document.createElement("summary");summary.textContent="ตั้งค่าการแสดงผลและจัดการส่วนนี้";
+      var optionBody=document.createElement("div");optionBody.className="render-block-options-body";
       var target=document.createElement("label"); target.className="render-block-target";
-      var targetTitle=document.createElement("strong"); targetTitle.textContent="กำหนดหน้าที่แสดง";
+      var targetTitle=document.createElement("strong"); targetTitle.textContent="แสดงที่ไหน";
       var targetSelect=document.createElement("select"); targetSelect.disabled=!editing;
-      [["both","แสดงทั้ง Main และ Admin"],["main","แสดงเฉพาะ Main"],["admin","แสดงเฉพาะ Admin"]].forEach(function(option){
+      [["both","แสดงทั้งหน้า Main และ Admin"],["main","แสดงเฉพาะหน้า Main"],["admin","แสดงเฉพาะหน้า Admin"]].forEach(function(option){
         var node=document.createElement("option");node.value=option[0];node.textContent=option[1];targetSelect.appendChild(node);
       });
       targetSelect.value=["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both";
       targetSelect.addEventListener("change",function(){block.displayOn=targetSelect.value;});
       target.append(targetTitle,targetSelect);
-      card.append(headingRow,input,visibility,target); host.appendChild(card);
+      var visibility=document.createElement("label"); visibility.className="render-block-visibility";
+      var visible=document.createElement("input"); visible.type="checkbox"; visible.checked=block.visible!==false; visible.disabled=!editing;
+      visible.addEventListener("change",function(){block.visible=visible.checked;});
+      var visibilityText=document.createElement("span"); visibilityText.textContent="แสดงส่วนนี้ในหน้า Main";
+      visibility.append(visible,visibilityText);
+      var remove=document.createElement("button"); remove.type="button"; remove.className="danger render-block-delete";
+      remove.textContent="ลบส่วนคำทำนายนี้"; remove.hidden=!editing; remove.disabled=!editing;
+      remove.addEventListener("click",function(){var removed=renderBlocks[index];if(removed&&removed.sourcePath&&removedRenderPaths.indexOf(removed.sourcePath)<0)removedRenderPaths.push(removed.sourcePath);renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
+      optionBody.append(target,visibility,remove);options.append(summary,optionBody);
+      card.append(headingRow,input,options); host.appendChild(card);
     });
   }
   function renderEmotionalWeatherEditor(value) {
