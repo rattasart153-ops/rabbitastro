@@ -352,7 +352,14 @@
       }
       var titleInput=addField("หัวข้อที่ผู้อ่านจะเห็น","title",false,"เช่น ภาพรวมตัวตน หรือคำแนะนำ");
       var contentInput=addField("ข้อความคำทำนายในส่วนนี้","content",true,"พิมพ์หรือแก้ไขเนื้อหาที่ต้องการให้แสดง");
-      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงส่วนนี้ในผลคำทำนาย";
+      var targetWrap=document.createElement("div");targetWrap.className="render-block-target";
+      var targetTitle=document.createElement("strong");targetTitle.textContent="กำหนดหน้าที่จะแสดง";
+      var targetButtons=document.createElement("div");targetButtons.className="render-block-target-buttons";
+      var targetOptions=[{value:"main",label:"หน้า Main"},{value:"admin",label:"หน้า Admin"},{value:"both",label:"ทั้ง 2 หน้า"}];
+      function updateTargetButtons(){targetButtons.querySelectorAll("button").forEach(function(button){var active=button.dataset.target===(["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both");button.classList.toggle("active",active);button.setAttribute("aria-pressed",active?"true":"false");});}
+      targetOptions.forEach(function(option){var targetButton=document.createElement("button");targetButton.type="button";targetButton.dataset.target=option.value;targetButton.textContent=option.label;targetButton.disabled=!editing;targetButton.addEventListener("click",function(){block.displayOn=option.value;updateTargetButtons();});targetButtons.appendChild(targetButton);});
+      targetWrap.append(targetTitle,targetButtons);card.appendChild(targetWrap);updateTargetButtons();
+      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="ปิดการแสดงส่วนนี้ชั่วคราว";
       var visibilityInput=document.createElement("input");visibilityInput.type="checkbox";visibilityInput.checked=block.visible!==false;visibilityInput.disabled=!editing;
       visibilityInput.addEventListener("change",function(){block.visible=visibilityInput.checked;});
       visibilityWrap.appendChild(visibilityInput);card.appendChild(visibilityWrap);
@@ -401,7 +408,8 @@
     return renderBlocks.map(function(block,index){
       if(!String(block.title||"").trim()&&!String(block.content||"").trim())throw new Error("กล่อง Render ที่ "+(index+1)+" ต้องมีหัวข้อหรือเนื้อหา");
       function color(value,fallback){return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;}
-      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized,visible:block.visible!==false};
+      var displayOn=["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both";
+      var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized,visible:block.visible!==false,displayOn:displayOn};
       if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
       else if(clean.sourcePath.indexOf("__recordContentObject.")===0)setPayloadPath(data.__recordContentObject,clean.sourcePath.slice("__recordContentObject.".length),clean.content,clean.sourceType);
       else if(clean.sourcePath.indexOf("__recordFields.")===0){
