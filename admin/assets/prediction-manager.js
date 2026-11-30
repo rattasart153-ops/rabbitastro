@@ -565,6 +565,23 @@
     $("showPredictions").classList.remove("active");
   });
   $("predictionInitialize").addEventListener("click", initialize);
+  $("predictionAddRenderBlock").addEventListener("click", function () {
+    if (!editing || !canEdit()) return;
+    renderBlocks.push({
+      id:"custom-render-"+Date.now(),
+      sourcePath:"",
+      sourceType:"string",
+      title:"ส่วนคำทำนายใหม่",
+      content:"",
+      visible:true,
+      displayOn:"both",
+      background:"#fffaf0",
+      textColor:"#3b3028",
+      borderColor:"#ead7bd",
+      styleCustomized:false
+    });
+    renderBlockEditor(renderBlocks);
+  });
   $("predictionEdit").addEventListener("click", function () {
     if (!selectedRecord) { setMessage("กรุณาเลือกรายการคำทำนายก่อน", true); return; }
     setEditing(true);
