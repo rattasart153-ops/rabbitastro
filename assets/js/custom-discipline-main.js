@@ -114,6 +114,7 @@
       if(mobileButton){mobileButton.classList.add("active");mobileButton.setAttribute("aria-current","page");}
     });
     if(mobile){
+      mobile.classList.add("has-custom-disciplines");
       var nav=node("button","mobile-nav-item custom-mobile-nav");
       nav.type="button";nav.id="customMobile-"+def.id;
       nav.appendChild(node("span","mobile-nav-icon",icon));
