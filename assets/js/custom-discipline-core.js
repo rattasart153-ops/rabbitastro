@@ -94,17 +94,18 @@
   function validateDefinition(definition) {
     if (!definition || typeof definition !== "object") throw new Error("ข้อมูลศาสตร์ไม่ถูกต้อง");
     var inputs = Array.isArray(definition.inputs) ? definition.inputs : [];
-    var names = Object.create(null);
+    var names = Object.create(null), numericNames = Object.create(null);
     inputs.forEach(function (input) {
       if (!input || !/^[A-Za-z_][A-Za-z0-9_]{0,39}$/.test(input.key || "")) throw new Error("ชื่อตัวแปรต้องใช้ภาษาอังกฤษ ตัวเลข หรือ _ และขึ้นต้นด้วยตัวอักษร");
       if (names[input.key]) throw new Error("ชื่อตัวแปรซ้ำ: " + input.key);
       names[input.key] = true;
       if (["number","select","text","date","boolean"].indexOf(input.type) < 0) throw new Error("ชนิดข้อมูลไม่รองรับ");
+      if (["number","select","boolean"].indexOf(input.type) >= 0) numericNames[input.key] = 1;
       if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("ตัวเลือกต้องมีอย่างน้อย 1 รายการและไม่เกิน 50 รายการ");
     });
     var allowed = Object.keys(names);
     if (!allowed.length) throw new Error("กรุณากำหนดข้อมูลนำเข้าอย่างน้อย 1 รายการ");
-    evaluate(definition.formula || "", allowed.reduce(function (out, key) { out[key] = 1; return out; }, {}));
+    evaluate(definition.formula || "", numericNames);
     var rules = Array.isArray(definition.rules) ? definition.rules : [];
     if (!rules.length) throw new Error("กรุณากำหนดเงื่อนไขแปลผลอย่างน้อย 1 รายการ");
     rules.forEach(function (rule) {
