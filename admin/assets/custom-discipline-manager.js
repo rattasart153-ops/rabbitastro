@@ -171,6 +171,7 @@
             control=document.createElement("select");[["1","ใช่"],["0","ไม่ใช่"]].forEach(function(v){var option=document.createElement("option");option.value=v[0];option.textContent=v[1];control.appendChild(option);});
           }else{control=document.createElement("input");control.type=input.type==="number"?"number":input.type==="date"?"date":"text";}
           control.setAttribute("data-preview-key",input.key);control.required=!!input.required;
+          control.addEventListener("input",function(){previewPassed=false;});control.addEventListener("change",function(){previewPassed=false;});
           label.appendChild(control);host.appendChild(label);
         });
         $("customPreviewResult").textContent="กรอกข้อมูลตัวอย่างด้านบน แล้วกด “ทดลอง Preview” อีกครั้ง";
