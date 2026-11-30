@@ -284,10 +284,10 @@
       <section id="predictionManagerPanel" class="prediction-manager" hidden>
         <div class="page-heading">
           <div><p class="eyebrow">RABBITASTRO · CENTRAL REPOSITORY</p><h2>คลังคำทำนายส่วนกลาง</h2>
-          <p class="muted">จัดการหมวดหมู่ หัวข้อ ตัวแปร คำทำนาย กฎ และการเชื่อมโยงทุก Engine</p></div>
+          <p class="muted">เลือกชุดคำทำนายทางด้านบน แล้วเลือกรายการที่ต้องการแก้ไข ระบบจะแสดงเฉพาะส่วนข้อความที่เกี่ยวข้องให้แก้ได้โดยตรง</p></div>
         </div>
         <div class="prediction-toolbar">
-          <label>Engine
+          <label>เลือกระบบคำทำนาย
             <select id="predictionEngineFilter">
               <option value="">ทุก Engine</option>
               <option value="engine1">Engine 1 · ดวงบุคคล</option>
@@ -296,36 +296,36 @@
               <option value="engine4">Engine 4 · ไพ่ทาโรต์ + รูน</option>
             </select>
           </label>
-          <label>คลังข้อมูล
+          <label>เลือกประเภทข้อมูล
             <select id="predictionCollection">
-              <option value="Predictions">คลังทำนายหลัก (รวม Engine 1–3)</option>
-              <option value="Engine3Predictions">คลัง Engine 3 · คำทำนายหลัก</option>
-              <option value="Engine3AdminPredictions">คลัง Engine 3 · คำทำนาย Admin</option>
-              <option value="Engine4Predictions">คลัง Engine 4 · ไพ่ รูน และคริสตัล</option>
-              <option value="Engines">ข้อมูล Engine</option>
-              <option value="Features">ข้อมูล Features</option>
-              <option value="Categories">ข้อมูล Categories</option>
-              <option value="Topics">ข้อมูล Topics</option>
-              <option value="Variables">ข้อมูล Variables</option>
-              <option value="Rules">ข้อมูล Rules / เงื่อนไข</option>
-              <option value="Mappings">ข้อมูล Mappings / การเชื่อมโยง</option>
+              <option value="Predictions">คำทำนายพื้นดวง · Matrix Destiny · เทพประจำตัว</option>
+              <option value="Engine3Predictions">โอเรกุรัม · คำถามและคำตอบหลัก</option>
+              <option value="Engine3AdminPredictions">โอเรกุรัม · คำทำนายเชิงลึก</option>
+              <option value="Engine4Predictions">ไพ่ทาโรต์ · รูน · คริสตัล</option>
+              <option value="Engines">รายชื่อระบบคำทำนาย</option>
+              <option value="Features">ส่วนย่อยที่เปิดให้ใช้งาน</option>
+              <option value="Categories">หมวดหมู่คำทำนาย</option>
+              <option value="Topics">หัวข้อคำทำนาย</option>
+              <option value="Variables">ข้อความและข้อมูลประกอบ</option>
+              <option value="Rules">เงื่อนไขการเลือกคำทำนาย (ผู้ดูแลขั้นสูง)</option>
+              <option value="Mappings">การเชื่อมผลคำนวณกับคำทำนาย (ผู้ดูแลขั้นสูง)</option>
             </select>
           </label>
         </div>
         <div id="predictionSetup" class="prediction-notice">
-          <strong>คลังข้อมูลส่วนกลางบน GitHub</strong>
-          <p>ข้อมูลจะถูกบันทึกในคลังส่วนกลางของ Rabbitastro พร้อมประวัติการแก้ไขและสามารถย้อนกลับเวอร์ชันได้</p>
+          <strong>คลังคำทำนายของ Rabbitastro</strong>
+          <p>เลือกคำทำนายที่ต้องการทางด้านบน จากนั้นเลือกชื่อรายการทางซ้ายเพื่อเริ่มแก้ไข ข้อมูลจะถูกเก็บเป็นฉบับร่างก่อนเผยแพร่</p>
           <button type="button" id="predictionInitialize" class="primary">โหลดคลังคำทำนาย</button>
         </div>
         <p id="predictionMessage" class="message" role="status" aria-live="polite"></p>
         <div class="prediction-workspace">
           <div class="prediction-records">
-            <div class="prediction-records-heading"><strong>รายการข้อมูล</strong><span id="predictionCount" class="muted">0 รายการ</span></div>
+            <div class="prediction-records-heading"><strong>เลือกรายการคำทำนาย</strong><span id="predictionCount" class="muted">0 รายการ</span></div>
             <div id="predictionRecordList" class="prediction-record-list"></div>
           </div>
           <div class="prediction-editor">
-            <div class="prediction-records-heading"><strong id="predictionEditorTitle">ตัวแก้ไขข้อความ</strong><span class="muted">แก้ไขด้วยข้อความ</span></div>
-            <p class="muted">วิธีใช้: 1) เลือกคลังและ Engine 2) เลือกรายการทางซ้าย 3) กด “การแก้ไข” แล้วแก้ข้อความในช่องที่ต้องการ 4) กด “บันทึกแบบร่าง” เพื่อเก็บไว้ก่อน หรือ “เผยแพร่” เพื่อให้หน้า Main ใช้ข้อมูลชุดนี้</p>
+            <div class="prediction-records-heading"><strong id="predictionEditorTitle">รายละเอียดคำทำนาย</strong><span class="muted">แก้ไขเฉพาะข้อความ</span></div>
+            <p class="muted">เลือกชื่อส่วนที่ต้องการแก้ไข แล้วเปลี่ยนข้อความในช่องนั้นได้เลย หัวข้อด้านบนของแต่ละกล่องจะบอกว่าส่วนนั้นใช้ทำอะไร</p>
             <input id="predictionRecordId" type="hidden">
             <div class="prediction-fields">
               <p class="muted prediction-help">แก้ไขได้ด้วยข้อความธรรมดาเท่านั้น ระบบจะเก็บรหัส เงื่อนไข สูตรคำนวณ และข้อมูลเชื่อมโยงไว้เบื้องหลังโดยอัตโนมัติ</p>
@@ -337,17 +337,17 @@
               <select id="predictionStatusField" hidden>
                 <option value="draft">Draft</option><option value="inactive">Inactive</option><option value="active">Active</option><option value="archived">Archived</option><option value="published">Published</option>
               </select>
-              <label>ชื่อหัวข้อ <input id="predictionTitleField" maxlength="200" placeholder="พิมพ์ชื่อหัวข้อที่ต้องการแสดง"></label>
-              <label>คำอธิบาย <input id="predictionDescriptionField" maxlength="1000" placeholder="พิมพ์คำอธิบาย"></label>
-              <label>ข้อความหลัก <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์ข้อความที่ต้องการให้แสดง"></textarea></label>
+              <label>ชื่อคำทำนาย <input id="predictionTitleField" maxlength="200" placeholder="เช่น ท้าวเวสสุวรรณ หรือภาพรวมตัวตน"></label>
+              <label>คำอธิบายสั้น ๆ <input id="predictionDescriptionField" maxlength="1000" placeholder="คำอธิบายสั้น ๆ ที่ต้องการให้แสดง"></label>
+              <label>ข้อความคำทำนาย <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์เนื้อหาคำทำนายที่ต้องการให้แสดง"></textarea></label>
               <section class="render-block-manager">
-                <div class="render-block-manager-heading"><strong>เนื้อหาคำทำนาย · แก้ไขทีละกล่อง</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนข้อความ</button></div>
-                <p class="muted">แต่ละกล่องคือหนึ่งส่วนของคำทำนาย แก้ข้อความได้โดยตรง เพิ่มกล่องใหม่ ลบกล่อง หรือปิดการแสดงผลเฉพาะกล่องบนหน้า Main ได้</p>
+                <div class="render-block-manager-heading"><strong>ส่วนต่าง ๆ ของคำทำนาย</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนคำทำนาย</button></div>
+                <p class="muted">แต่ละกล่องมีชื่อบอกชัดเจนว่าเป็นส่วนไหน เช่น ภาพรวม คำแนะนำ หรือข้อควรระวัง คุณแก้เฉพาะข้อความที่ต้องการได้ และเลือกซ่อนบางส่วนจากหน้าผู้ใช้ได้</p>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
               </section>
               <section class="prediction-weather-manager">
-                <div class="render-block-manager-heading"><strong>Emotional Weather · ปรับคำทำนายตามสภาวะใจ</strong></div>
-                <p class="muted">กำหนดข้อความเสริมเฉพาะคำทำนายรายการนี้ สำหรับอารมณ์แต่ละแบบ หากเว้นว่าง ระบบจะใช้แนวทาง Emotional Weather กลางตามปกติ</p>
+                <div class="render-block-manager-heading"><strong>ข้อความเสริมตามสภาวะใจ</strong></div>
+                <p class="muted">เขียนข้อความเพิ่มเติมให้เหมาะกับความรู้สึกแต่ละแบบ ข้อความนี้จะแสดงประกอบคำทำนายรายการนี้เมื่อผู้ใช้เลือกสภาวะใจที่ตรงกัน หากไม่ต้องการข้อความเฉพาะ ให้เว้นช่องนั้นว่างไว้</p>
                 <div id="predictionEmotionalWeather" class="prediction-weather-list"></div>
               </section>
             </div>
@@ -356,9 +356,9 @@
               <button type="button" id="predictionEdit" class="primary">การแก้ไข</button>
               <button type="button" id="predictionConfirm" class="primary" disabled hidden>บันทึกแบบร่าง</button>
               <button type="button" id="predictionPublish" class="primary" disabled hidden>เผยแพร่</button>
-              <button type="button" id="predictionCancel" class="secondary" disabled hidden>ย้อนกลับ</button>
+              <button type="button" id="predictionCancel" class="secondary" disabled hidden>ยกเลิกการแก้ไข</button>
             </div>
-            <p class="muted prediction-help">เมื่อเข้าสู่โหมดแก้ไข จะมีเฉพาะปุ่ม “บันทึกแบบร่าง” “เผยแพร่” และ “ย้อนกลับ” เท่านั้น</p>
+            <p class="muted prediction-help">บันทึกแบบร่างเพื่อเก็บการแก้ไขไว้ก่อน หรือเผยแพร่เมื่อตรวจข้อความเรียบร้อยแล้ว หากไม่ต้องการเก็บการเปลี่ยนแปลง ให้กดยกเลิกการแก้ไข</p>
           </div>
         </div>
       </section>
