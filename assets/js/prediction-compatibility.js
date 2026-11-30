@@ -41,7 +41,7 @@
           return;
         }
         if(active.some(function(item){return item.id===id;}))return;
-        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,visible:block.visible!==false,engineId:record.engineId});
+        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,visible:block.visible!==false,engineId:record.engineId,emotionalWeather:index===0&&record.data.emotionalWeather&&typeof record.data.emotionalWeather==="object"?record.data.emotionalWeather:null});
       });
       var allFields=[];
       collectRenderFields(record.data.payload,"",allFields);
