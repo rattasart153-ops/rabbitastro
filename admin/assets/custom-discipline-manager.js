@@ -53,7 +53,7 @@
       else if(key==="options")el.value=(item&&item.options||[]).join(",");
       else if(item&&item[key]!=null)el.value=item[key];
     });
-    row.querySelector('[data-field="type"]').addEventListener("change",function(){row.querySelector(".custom-options").hidden=this.value!=="select";});
+    row.querySelector('[data-field="type"]').addEventListener("change",function(){row.querySelector(".custom-options").hidden=this.value!=="select";refreshVariablePicker();});
     row.querySelector('[data-field="type"]').dispatchEvent(new Event("change"));
     row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();refreshVariablePicker();invalidatePreview();});
     row.querySelector('[data-field="key"]').addEventListener("input",refreshVariablePicker);
