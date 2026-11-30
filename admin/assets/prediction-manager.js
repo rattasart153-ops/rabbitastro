@@ -208,22 +208,22 @@
     if(/^(?:[A-Za-z_$][\\w$]*\\s*:\\s*(?:[\\[{]|["']))/.test(text))return true;
     return false;
   }
-  function flattenPayload(value,path,output) {
+  function flattenPayload(value,path,output,allowMachineCode) {
     if(value==null)return;
     if(Array.isArray(value)){
       if(value.every(function(item){return item==null || ["string","number","boolean"].indexOf(typeof item)>=0;})){
-        var readable=value.filter(function(item){return item==null || !isMachineCodeText(item);});
+        var readable=value.filter(function(item){return item==null || allowMachineCode || !isMachineCodeText(item);});
         if(readable.length)output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:readable.map(function(item){return item==null?"":String(item);}).join("\\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
-      } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output);});
+      } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output,allowMachineCode);});
       return;
     }
     if(typeof value==="object"){Object.keys(value).forEach(function(key){
       if(["legacySourceFile","legacySourceObject","legacySourcePath","importBatch","sourceFiles","sourceObjectCount","sourceLiteral","renderBlocks"].indexOf(key)>=0)return;
-      flattenPayload(value[key],path?path+"."+key:key,output);
+      flattenPayload(value[key],path?path+"."+key:key,output,allowMachineCode);
     });return;}
     var leaf=String(path||"").split(".").pop();
     if(["id","_id","recordId","createdAt","updatedAt","createdBy","updatedBy","version","history","renderBlocks"].indexOf(leaf)>=0)return;
-    if(["string","number","boolean"].indexOf(typeof value)>=0&&!isMachineCodeText(value))output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
+    if(["string","number","boolean"].indexOf(typeof value)>=0&&(allowMachineCode||!isMachineCodeText(value)))output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
   }
   function parseLegacyObject(source) {
     if(typeof source!=="string")return null;
@@ -301,26 +301,29 @@
   function blocksForRecord(record) {
     var data=editorDataForRecord(record);
     var blocks=[];
+    // RHD_HABITS is the one approved exception: its structured behavior definitions
+    // are consumed by the Rabbit Habit Design prediction renderer.
+    var allowMachineCode=!!(record&&record.engineId==="engine1"&&record.parentId==="RHD_HABITS");
     // Always expose all data leaves as plain text fields. Saved render settings only decorate them.
     if(data.payload&&typeof data.payload==="object") {
-      flattenPayload(data.payload,"",blocks);
+      flattenPayload(data.payload,"",blocks,allowMachineCode);
       Object.keys(data).forEach(function(key){
         if(key==="payload"||key==="renderBlocks")return;
-        flattenPayload(data[key],"data."+key,blocks);
+        flattenPayload(data[key],"data."+key,blocks,allowMachineCode);
       });
-    } else flattenPayload(data,"data",blocks);
+    } else flattenPayload(data,"data",blocks,allowMachineCode);
     // Expose additional human-editable record fields without exposing identity or audit metadata.
     if(record&&typeof record==="object"){
       var extras={};
       Object.keys(record).forEach(function(key){
         if(["id","engineId","parentId","name","title","description","content","data","priority","status","sortOrder","version","history","createdAt","updatedAt","createdBy","updatedBy"].indexOf(key)<0)extras[key]=record[key];
       });
-      if(Object.keys(extras).length)flattenPayload(extras,"__recordFields",blocks);
+      if(Object.keys(extras).length)flattenPayload(extras,"__recordFields",blocks,allowMachineCode);
     }
     if(!blocks.length&&record&&record.content){
       var legacy=parseLegacyObject(record.content);
-      if(legacy&&typeof legacy==="object") flattenPayload(legacy,"__recordContentObject",blocks);
-      else if(!/^\\s*[\\[{]/.test(String(record.content))&&!isMachineCodeText(record.content)) {
+      if(legacy&&typeof legacy==="object") flattenPayload(legacy,"__recordContentObject",blocks,allowMachineCode);
+      else if(allowMachineCode||(!/^\\s*[\\[{]/.test(String(record.content))&&!isMachineCodeText(record.content))) {
         blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"ข้อความ",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",visible:true});
       }
     }
