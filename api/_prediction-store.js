@@ -535,6 +535,11 @@ async function runtime(includeDrafts) {
       delete copy.data.draftDefinition;
       return copy;
     });
+  // Custom disciplines are exposed separately for the Main-page dynamic tab renderer.
+  output.CustomDisciplines = output.Engines.filter((item) =>
+    String(item.id || "").indexOf("custom-") === 0 && item.status === "published" &&
+    item.data && item.data.kind === "custom-discipline"
+  );
   output.Features = output.Features.filter((item) => item.status === "active");
   output.Variables = output.Variables.filter((item) => item.status === "active");
   const activeEngines = new Set(output.Engines.map((item) => item.id));
