@@ -23,6 +23,7 @@ module.exports = async function handler(req, res) {
     const runtime = await store.runtime(true);
     if (auth.role !== "full") {
       runtime.Engines = (runtime.Engines || []).filter((engine) => String(engine.id || "").indexOf("custom-") !== 0);
+      runtime.CustomDisciplines = [];
     }
     res.setHeader("Cache-Control", "no-store, max-age=0");
     return res.status(200).json({ ok: true, runtime, publishedAt: new Date().toISOString() });
