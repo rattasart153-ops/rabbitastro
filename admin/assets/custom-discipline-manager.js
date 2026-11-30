@@ -237,7 +237,7 @@
   });
   $("customFormula").addEventListener("input",invalidatePreview);
   $("customCancel").addEventListener("click",function(){if(selected)selectRecord(selected);else{$("customEditorForm").hidden=true;$("customEmptyState").hidden=false;}});
-  $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";});
-  panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;});});
+  $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";invalidatePreview();});
+  panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;invalidatePreview();});});
   $("customEditorForm").hidden=true;
 })();
