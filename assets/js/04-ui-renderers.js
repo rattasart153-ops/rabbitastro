@@ -42,25 +42,34 @@ document.addEventListener("DOMContentLoaded", function () {
       var heading=target.querySelector("b,strong,h4");
       if(heading&&block.title)heading.textContent=block.title;
       target.setAttribute("data-render-block",block.id||block.sourcePath||"custom");
-      var oldWeather=target.querySelector("[data-prediction-emotional-weather]");
-      if(oldWeather)oldWeather.remove();
-      var mood=window.rabbitastroEmotionalWeather&&window.rabbitastroEmotionalWeather.id;
-      var moodText=block.emotionalWeather&&mood?block.emotionalWeather[mood]:"";
-      if(moodText){
-        var moodGuide=document.createElement("div");
-        moodGuide.setAttribute("data-prediction-emotional-weather",mood);
-        moodGuide.className="prediction-emotional-weather-note";
-        var moodHeading=document.createElement("strong");
-        moodHeading.textContent="💗 มุมมองคำทำนายตามสภาวะใจ";
-        var moodBody=document.createElement("p");
-        moodBody.textContent=String(moodText);
-        moodGuide.append(moodHeading,moodBody);
-        target.appendChild(moodGuide);
-      }
+      target.__rabbitastroEmotionalWeather=block.emotionalWeather||null;
     });
     window.RABBITASTRO_ACTIVE_RENDER_BLOCKS=[];
     window.RABBITASTRO_HIDDEN_RENDER_BLOCKS=[];
+    applyPredictionEmotionalWeather();
   }
+
+  function applyPredictionEmotionalWeather() {
+    if(!resultsBox)return;
+    var mood=window.rabbitastroEmotionalWeather&&window.rabbitastroEmotionalWeather.id;
+    Array.prototype.forEach.call(resultsBox.querySelectorAll("[data-render-block]"),function(target){
+      var old=target.querySelector("[data-prediction-emotional-weather]");
+      if(old)old.remove();
+      var config=target.__rabbitastroEmotionalWeather;
+      var message=config&&mood?config[mood]:"";
+      if(!message)return;
+      var note=document.createElement("div");
+      note.setAttribute("data-prediction-emotional-weather",mood);
+      note.className="prediction-emotional-weather-note";
+      var heading=document.createElement("strong");
+      heading.textContent="💗 มุมมองคำทำนายตามสภาวะใจ";
+      var body=document.createElement("p");
+      body.textContent=String(message);
+      note.append(heading,body);
+      target.appendChild(note);
+    });
+  }
+  window.RABBITASTRO_APPLY_EMOTIONAL_WEATHER_TO_PREDICTIONS=applyPredictionEmotionalWeather;
 
   // ปรับภาษาคำทำนายของทุก Engine ให้เป็นภาษาคนที่อ่านง่าย อบอุ่น และเข้าใจได้ทันที
   // ทำกับ text node เท่านั้น จึงไม่กระทบโครงสร้าง HTML สูตรคำนวณ หรือรหัสคำทำนาย
