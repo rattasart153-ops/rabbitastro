@@ -272,32 +272,37 @@ function cleanRecord(record, old, actor) {
   return normalized;
 }
 
-function validateRecord(collection, record) {
+function validateCustomDefinition(data) {
+  if (!data || data.kind !== "custom-discipline" ||
+      !Array.isArray(data.inputs) || data.inputs.length < 1 || data.inputs.length > 30 ||
+      typeof data.formula !== "string" || !data.formula.trim() || data.formula.length > 1000 ||
+      !/^[A-Za-z0-9_+*/%().,\\s^-]+$/.test(data.formula) ||
+      !Array.isArray(data.rules) || data.rules.length < 1 || data.rules.length > 100) {
+    throw new Error("INVALID_CUSTOM_DISCIPLINE");
+  }
+  const keys = new Set();
+  data.inputs.forEach((input) => {
+    if (!input || !/^[A-Za-z_][A-Za-z0-9_]{0,39}$/.test(input.key || "") ||
+        keys.has(input.key) || !["number","select","text","date","boolean"].includes(input.type) ||
+        typeof input.label !== "string" || !input.label.trim()) throw new Error("INVALID_CUSTOM_INPUT");
+    keys.add(input.key);
+    if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("INVALID_CUSTOM_INPUT");
+  });
+  data.rules.forEach((rule) => {
+    if (!rule || !["eq","gt","gte","lt","lte","between"].includes(rule.operator) ||
+        !Number.isFinite(Number(rule.value)) ||
+        (rule.operator === "between" && !Number.isFinite(Number(rule.max))) ||
+        typeof rule.content !== "string" || !rule.content.trim()) throw new Error("INVALID_CUSTOM_RULE");
+  });
+}
+\nfunction validateRecord(collection, record) {
   if (collection !== "Engines" && !isAllowedEngineId(record.engineId)) throw new Error("INVALID_ENGINE");
   if (collection === "Engines" && !isAllowedEngineId(record.engineId || record.id)) throw new Error("INVALID_ENGINE");
   if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
-    const data = record.data || {};
-    if (record.id !== record.engineId || data.kind !== "custom-discipline" ||
-        !Array.isArray(data.inputs) || data.inputs.length < 1 || data.inputs.length > 30 ||
-        typeof data.formula !== "string" || !data.formula.trim() || data.formula.length > 1000 ||
-        !Array.isArray(data.rules) || data.rules.length < 1 || data.rules.length > 100) {
-      throw new Error("INVALID_CUSTOM_DISCIPLINE");
-    }
-    const keys = new Set();
-    data.inputs.forEach((input) => {
-      if (!input || !/^[A-Za-z_][A-Za-z0-9_]{0,39}$/.test(input.key || "") ||
-          keys.has(input.key) || !["number","select","text","date","boolean"].includes(input.type) ||
-          typeof input.label !== "string" || !input.label.trim()) throw new Error("INVALID_CUSTOM_INPUT");
-      keys.add(input.key);
-      if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("INVALID_CUSTOM_INPUT");
-    });
-    data.rules.forEach((rule) => {
-      if (!rule || !["eq","gt","gte","lt","lte","between"].includes(rule.operator) ||
-          !Number.isFinite(Number(rule.value)) ||
-          (rule.operator === "between" && !Number.isFinite(Number(rule.max))) ||
-          typeof rule.content !== "string" || !rule.content.trim()) throw new Error("INVALID_CUSTOM_RULE");
-    });
-    if (!/^[A-Za-z0-9_+*/%().,\s^-]+$/.test(data.formula)) throw new Error("INVALID_CUSTOM_FORMULA");
+    if (record.id !== record.engineId) throw new Error("INVALID_CUSTOM_DISCIPLINE");
+    const definitions = [record.data || {}];
+    if (record.data && record.data.draftDefinition) definitions.push(record.data.draftDefinition);
+    definitions.forEach((data) => validateCustomDefinition(data));
   }
   if (collection === "Rules" || collection === "Mappings") {
     const data = record.data || {};
