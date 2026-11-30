@@ -20,7 +20,7 @@ Create independent divination disciplines without changing the four legacy engin
 ```
 
 ## Formula language
-- Numeric variables only; variable names use ASCII letters, digits, and underscore.
+- Numeric variables only; variable names use ASCII letters, digits, and underscore. Number, numeric select, and yes/no inputs can feed formulas; text/date fields are collected as context only and cannot be used in arithmetic.
 - Operators: `+`, `-`, `*`, `/`, `%`, `^`, parentheses.
 - Safe functions: `min`, `max`, `abs`, `floor`, `ceil`, `round`.
 - No JavaScript, property access, assignment, loops, eval, or arbitrary function calls.
