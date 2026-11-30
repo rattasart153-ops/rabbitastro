@@ -336,7 +336,7 @@
     saved.forEach(function(block){if(block&&block.sourcePath)savedByPath[block.sourcePath]=block;});
     blocks.forEach(function(block){
       var previous=savedByPath[block.sourcePath]; if(!previous)return;
-      ["background","textColor","borderColor","visible"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
+      ["background","textColor","borderColor","visible","displayOn","styleCustomized"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
       if(previous.title&&/[ก-๙]/.test(previous.title)&&!/^ชื่อ$|^ประเภท$|^พร$|^คำแนะนำ$|^หัวข้อ$|^ความหมาย$/.test(previous.title))block.title=previous.title;
     });
     saved.forEach(function(block){
