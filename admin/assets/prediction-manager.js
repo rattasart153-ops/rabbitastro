@@ -213,7 +213,7 @@
     if(Array.isArray(value)){
       if(value.every(function(item){return item==null || ["string","number","boolean"].indexOf(typeof item)>=0;})){
         var readable=value.filter(function(item){return item==null || allowMachineCode || !isMachineCodeText(item);});
-        if(readable.length)output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:readable.map(function(item){return item==null?"":String(item);}).join("\\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
+        if(readable.length)output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:readable.map(function(item){return item==null?"":String(item);}).join("\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
       } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output,allowMachineCode);});
       return;
     }
