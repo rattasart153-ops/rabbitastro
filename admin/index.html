@@ -337,7 +337,26 @@
                 <div id="customRulesList" class="custom-rules-list"></div>
               </section>
               <section class="custom-section">
-                <div class="custom-section-heading"><h3>4. ทดลองคำนวณ</h3><button type="button" id="customPreview" class="secondary">ทดลอง Preview</button></div>
+                <div class="custom-section-heading"><h3>4. กำหนดรูปแบบการแสดงผล</h3></div>
+                <p class="muted">เลือกได้ว่าต้องการให้หน้า Main แสดงข้อมูลส่วนใดบ้าง Preview จะแสดงตามตัวเลือกนี้ทันที</p>
+                <div class="custom-display-grid">
+                  <label><input type="checkbox" id="customShowScore" checked> แสดงคะแนนคำนวณ</label>
+                  <label><input type="checkbox" id="customShowResultTitle" checked> แสดงหัวข้อผลคำทำนาย</label>
+                  <label><input type="checkbox" id="customShowContent" checked> แสดงเนื้อหาคำทำนาย</label>
+                  <label><input type="checkbox" id="customShowIcon" checked> แสดงสัญลักษณ์ศาสตร์</label>
+                  <label><input type="checkbox" id="customShowDescription" checked> แสดงคำอธิบายศาสตร์</label>
+                  <label><input type="checkbox" id="customShowCategory"> แสดงหมวดหมู่ศาสตร์</label>
+                </div>
+                <label class="custom-display-layout">รูปแบบกล่องผลลัพธ์
+                  <select id="customResultLayout">
+                    <option value="card">การ์ดแยกส่วน</option>
+                    <option value="compact">แบบกระชับ</option>
+                    <option value="minimal">ข้อความเรียบง่าย</option>
+                  </select>
+                </label>
+              </section>
+              <section class="custom-section">
+                <div class="custom-section-heading"><h3>5. ทดลองคำนวณ</h3><button type="button" id="customPreview" class="secondary">ทดลอง Preview</button></div>
                 <div id="customPreviewInputs" class="custom-preview-inputs"></div>
                 <div id="customPreviewResult" class="custom-preview-result" aria-live="polite"></div>
               </section>
