@@ -99,8 +99,40 @@
   }
 
   var renderBlocks = [];
-  var renderLabels = {overview:"ภาพรวมคำทำนาย",detail:"รายละเอียดคำทำนาย",advice:"คำแนะนำ",text:"คำถาม",good:"ผลลัพธ์เชิงบวก",mid:"ผลลัพธ์ระดับกลาง",warn:"ผลลัพธ์ที่ควรระวัง",easy:"คำอธิบายภาษาง่าย",next3:"แนวทางลงมือ 3 ขั้น",focus:"ประเด็นสำคัญ",timing:"ช่วงเวลา",action:"แนวทางปฏิบัติ",caution:"สิ่งที่ควรใส่ใจ",deepen:"คำอ่านเชิงลึก",timeline:"จังหวะเวลา",boost:"สิ่งที่ช่วยส่งเสริม",meaning:"ความหมาย",reflection:"คำถามสะท้อนตัวเอง",healing:"ความหมายด้านการเยียวยา",support:"สิ่งที่ช่วยสนับสนุน",name:"ชื่อ",type:"ประเภท",bless:"พร",mantra:"บทสวด",offerings:"เครื่องสักการะ",ritual:"ขั้นตอนการบูชา",bestDay:"วันที่เหมาะสม",bestTime:"เวลาที่เหมาะสม",chantCount:"จำนวนครั้งในการสวด",chantMeaning:"ความหมายของบทสวด",title:"หัวข้อ",core:"แก่นตัวตน",self:"ตัวตนภายใน",gift:"จุดแข็งและพรสวรรค์",blind:"จุดที่อาจมองข้าม",social:"บทบาทต่อคนรอบข้าง",work:"การงาน",money:"การเงิน",love:"ความรัก",health:"สุขภาพ",lesson:"บทเรียนสำคัญ",turn:"จุดเปลี่ยน",lucky:"สิ่งส่งเสริม",affirmation:"คำยืนยัน",questions:"คำถามสะท้อนตัวเอง",plan:"แผนลงมือ",do:"สิ่งที่ควรทำ",dont:"สิ่งที่ควรหลีกเลี่ยง",theme:"ธีมหลัก",shadow:"เงาด้านใน",strength:"จุดแข็ง",watch:"สิ่งที่ควรสังเกต",firstLook:"ภาพที่คนอื่นมองเห็น",childhood:"รากฐานวัยเด็ก",careerFit:"งานที่เหมาะ",moneyMethod:"แนวทางจัดการเงิน",loveNeed:"ความต้องการในความรัก",healthCare:"การดูแลสุขภาพ",growth:"การเติบโต",people:"คนรอบตัว",impression:"ภาพลักษณ์",magnet:"เสน่ห์",misread:"สิ่งที่คนอื่นอาจเข้าใจผิด",role:"บทบาท",meeting:"การพบปะ",drive:"แรงขับ",whisper:"เสียงในใจ",fear:"ความกลัว",need:"ความต้องการ",when:"จังหวะที่แสดงออก"};
-  function labelForPath(path) { var key=String(path||"").split(".").pop(); return renderLabels[key] || key.replace(/([A-Z])/g," $1").replace(/_/g," "); }
+  var renderLabels = {
+    overview:"ภาพรวมคำทำนาย",detail:"รายละเอียดคำทำนาย",advice:"คำแนะนำ",text:"คำถาม",good:"คำทำนายด้านบวก",mid:"คำทำนายระดับกลาง",warn:"คำทำนายที่ควรระวัง",
+    easy:"คำอธิบายแบบเข้าใจง่าย",example:"ตัวอย่างเหตุการณ์",watch:"สัญญาณที่ควรสังเกต",todo:"สิ่งที่ควรลงมือทำ",avoid:"สิ่งที่ควรหลีกเลี่ยง",next3:"แนวทางลงมือ 3 ขั้น",
+    focus:"ประเด็นสำคัญ",question:"คำถามที่ใช้ทำนาย",look:"สิ่งที่ควรสังเกต",answer:"คำตอบคำทำนาย",level:"ระดับผลคำทำนาย",timing:"ช่วงเวลาที่เกี่ยวข้อง",action:"แนวทางปฏิบัติ",caution:"ข้อควรระวัง",
+    deepen:"คำอ่านเชิงลึก",timeline:"ลำดับช่วงเวลา",boost:"สิ่งที่ช่วยส่งเสริม",meaning:"ความหมาย",reflection:"คำถามชวนทบทวน",healing:"มุมมองด้านการเยียวยา",support:"สิ่งที่ช่วยสนับสนุน",
+    name:"ชื่อองค์เทพ",type:"ประเภทขององค์เทพ",bless:"พรและสิ่งที่ช่วยส่งเสริม",mantra:"บทสวดบูชา",offerings:"ของที่ใช้บูชา",ritual:"ขั้นตอนการบูชา",bestDay:"วันที่เหมาะแก่การบูชา",bestTime:"เวลาที่เหมาะแก่การบูชา",
+    chantCount:"จำนวนครั้งและระยะเวลาในการสวด",chantMeaning:"ความหมายของบทสวด",why:"เหตุผลที่องค์เทพเชื่อมโยงกับคุณ",after:"สิ่งที่ควรทำหลังการบูชา",luckyColor:"สีที่ช่วยเสริมพลัง",warning:"ข้อควรระวังในการบูชา",
+    title:"ชื่อหัวข้อ",core:"แก่นตัวตน",self:"ตัวตนภายใน",gift:"จุดแข็งและพรสวรรค์",blind:"จุดที่อาจมองข้าม",social:"บทบาทต่อคนรอบข้าง",
+    work:"การงาน",money:"การเงิน",love:"ความรัก",health:"สุขภาพ",lesson:"บทเรียนสำคัญ",turn:"จุดเปลี่ยน",lucky:"สิ่งส่งเสริม",affirmation:"ข้อความย้ำคุณค่าในตัวเอง",
+    questions:"คำถามชวนทบทวน",plan:"แผนลงมือทำ",do:"สิ่งที่ควรทำ",dont:"สิ่งที่ควรหลีกเลี่ยง",theme:"ธีมหลัก",shadow:"เงาด้านใน",strength:"จุดแข็ง",
+    firstLook:"ภาพที่คนอื่นมองเห็น",childhood:"รากฐานจากวัยเด็ก",careerFit:"งานที่เหมาะกับคุณ",moneyMethod:"แนวทางจัดการเงิน",loveNeed:"ความต้องการในความรัก",
+    healthCare:"แนวทางดูแลสุขภาพ",growth:"การเติบโต",people:"ความสัมพันธ์กับคนรอบตัว",impression:"ภาพลักษณ์",magnet:"เสน่ห์",misread:"สิ่งที่คนอื่นอาจเข้าใจผิด",
+    role:"บทบาทของคุณ",meeting:"การพบปะ",drive:"แรงขับภายใน",whisper:"เสียงในใจ",fear:"ความกลัว",need:"ความต้องการลึก ๆ",when:"จังหวะที่แสดงออก",
+    arcana:"หมายเลขไพ่/อาร์คานา",arcanaName:"ชื่อไพ่/อาร์คานา",hiddenBelief:"ความเชื่อที่ซ่อนอยู่",hiddenNeed:"ความต้องการที่ซ่อนอยู่",subconsciousPattern:"รูปแบบความคิดใต้จิตสำนึก",
+    reflectionPrompt:"คำถามเพื่อสำรวจใจ",integrationGuidance:"แนวทางนำไปใช้ในชีวิต",disclaimer:"หมายเหตุประกอบคำทำนาย",gift:"พรสวรรค์",interpretationStyle:"แนวทางการอ่านคำทำนาย",
+    symbol:"สัญลักษณ์",suit:"ชุดไพ่",group:"กลุ่มไพ่",thaiSuit:"ชื่อชุดไพ่ภาษาไทย",thai:"ชื่อไพ่ภาษาไทย",rank:"ลำดับไพ่",number:"หมายเลข",
+    sign:"สัญญาณที่เกี่ยวข้อง",selfDepth:"คำอ่านตัวตนเชิงลึก",goodBoost:"สิ่งที่ช่วยเสริมด้านบวก",midBoost:"แนวทางสำหรับสถานการณ์ทั่วไป",warnFix:"วิธีรับมือเมื่อมีเรื่องท้าทาย",
+    m1:"แนวโน้มช่วงแรก",m2:"แนวโน้มช่วงกลาง",m3:"แนวโน้มช่วงถัดไป",subtitle:"คำอธิบายหัวข้อ",covers:"เรื่องที่ครอบคลุม",
+    questionText:"คำถาม",plus:"จุดเด่น",subs:"รายละเอียดเพิ่มเติม",easy:"คำอธิบายแบบเข้าใจง่าย"
+  };
+  var renderHints = {
+    overview:"ข้อความสรุปภาพรวมที่ผู้อ่านจะเห็นเป็นอันดับแรก",detail:"เนื้อหาอธิบายคำทำนายเพิ่มเติม",advice:"คำแนะนำที่ผู้อ่านนำไปใช้ได้",good:"สิ่งที่มีแนวโน้มเป็นไปในทางที่ดี",mid:"คำทำนายเมื่อสถานการณ์อยู่ในระดับทั่วไป",warn:"สิ่งที่ควรระวังหรือเตรียมรับมือ",
+    easy:"อธิบายความหมายด้วยภาษาง่าย",example:"ยกตัวอย่างเหตุการณ์ที่อาจพบ",watch:"บอกสัญญาณหรือเหตุการณ์ที่ควรสังเกต",todo:"รายการสิ่งที่แนะนำให้ลงมือทำ",avoid:"สิ่งที่ควรหลีกเลี่ยง",
+    name:"ชื่อองค์เทพที่แสดงในคำทำนาย",type:"บอกสายความเชื่อหรือประเภทขององค์เทพ",bless:"พรหรือด้านชีวิตที่องค์เทพช่วยส่งเสริม",mantra:"บทสวดที่แสดงให้ผู้อ่าน",why:"อธิบายความเชื่อมโยงระหว่างองค์เทพกับคำทำนาย",ritual:"ขั้นตอนการบูชาตามคำแนะนำ",
+    offerings:"รายการของที่ใช้ในการบูชา",bestDay:"วันที่แนะนำสำหรับการบูชา",bestTime:"ช่วงเวลาที่แนะนำสำหรับการบูชา",after:"แนวทางปฏิบัติหลังการบูชา",luckyColor:"สีที่เกี่ยวข้องกับคำทำนาย",warning:"ข้อควรระวังที่ผู้อ่านควรรู้",
+    hiddenBelief:"ความเชื่อเดิมที่อาจมีอิทธิพลต่อการตัดสินใจ",hiddenNeed:"ความต้องการภายในที่อาจยังไม่ได้รับการตอบสนอง",subconsciousPattern:"รูปแบบความคิดหรือพฤติกรรมที่เกิดซ้ำ",reflectionPrompt:"คำถามให้ผู้อ่านกลับไปสำรวจตัวเอง",integrationGuidance:"แนวทางนำสิ่งที่ค้นพบไปปรับใช้"
+  };
+  function labelForPath(path) {
+    var parts=String(path||"").split(".");
+    var key=parts[parts.length-1];
+    if(/^\d+$/.test(key)){var parent=parts[parts.length-2];return (renderLabels[parent]||"รายการ")+" ลำดับที่ "+(Number(key)+1);}
+    return renderLabels[key] || "ข้อความคำทำนายเพิ่มเติม";
+  }
+  function hintForPath(path) {var key=String(path||"").split(".").pop();return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";}
   function flattenPayload(value,path,output) {
     if(value==null)return;
     if(Array.isArray(value)){
@@ -234,19 +266,21 @@
     renderBlocks.forEach(function(block,index){
       var card=document.createElement("section"); card.className="render-block-editor";
       var head=document.createElement("div"); head.className="render-block-heading";
-      var label=document.createElement("strong"); label.textContent=block.title||("ข้อความส่วนที่ "+(index+1));
+      var label=document.createElement("strong"); label.textContent="ส่วนที่ "+(index+1)+" · "+(block.title||labelForPath(block.sourcePath));
       var remove=document.createElement("button"); remove.type="button"; remove.className="danger"; remove.textContent="ลบส่วนนี้"; remove.disabled=!editing;
       remove.addEventListener("click",function(){renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
       head.append(label,remove);card.appendChild(head);
-      function addField(caption,key,multiline){
+      var purpose=document.createElement("p");purpose.className="render-block-purpose";purpose.textContent=hintForPath(block.sourcePath);card.appendChild(purpose);
+      function addField(caption,key,multiline,placeholder){
         var wrap=document.createElement("label");wrap.textContent=caption;
         var input=document.createElement(multiline?"textarea":"input");input.value=block[key]==null?"":String(block[key]);input.disabled=!editing;
+        if(placeholder)input.placeholder=placeholder;
         input.addEventListener("input",function(){block[key]=input.value;});
         wrap.appendChild(input);card.appendChild(wrap);return input;
       }
-      var titleInput=addField("หัวข้อ","title",false);
-      var contentInput=addField("ข้อความ","content",true);
-      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงส่วนนี้บนหน้า Main";
+      var titleInput=addField("หัวข้อที่ผู้อ่านจะเห็น","title",false,"เช่น ภาพรวมตัวตน หรือคำแนะนำ");
+      var contentInput=addField("ข้อความคำทำนายในส่วนนี้","content",true,"พิมพ์หรือแก้ไขเนื้อหาที่ต้องการให้แสดง");
+      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงส่วนนี้ในผลคำทำนาย");
       var visibilityInput=document.createElement("input");visibilityInput.type="checkbox";visibilityInput.checked=block.visible!==false;visibilityInput.disabled=!editing;
       visibilityInput.addEventListener("change",function(){block.visible=visibilityInput.checked;});
       visibilityWrap.appendChild(visibilityInput);card.appendChild(visibilityWrap);
@@ -311,10 +345,16 @@
     $("predictionRecordId").value = record.id || "";
     $("predictionNameField").value = record.name || "";
     $("predictionEngineField").value = record.engineId || "engine1";
-    $("predictionNameField").value = record.name || "";
     $("predictionTitleField").value = record.title || "";
     $("predictionDescriptionField").value = record.description || "";
     $("predictionContentField").value = record.content && !/^\s*[\[{]/.test(String(record.content)) ? record.content : "";
+    var structured=!!(editorDataForRecord(record).payload&&typeof editorDataForRecord(record).payload==="object");
+    var contentWrap=$("predictionContentField").closest("label");
+    if(contentWrap)contentWrap.hidden=structured||blocksForRecord(record).length>0;
+    var descriptionWrap=$("predictionDescriptionField").closest("label");
+    if(descriptionWrap)descriptionWrap.hidden=!record.description||/นำเข้า|สำเนาข้อมูลต้นฉบับ|Mapping ระหว่าง|ข้อมูลเทพประจำตัวรหัสกระต่าย/.test(record.description);
+    var nameWrap=$("predictionNameField").closest("label");
+    if(nameWrap)nameWrap.hidden=true;
     $("predictionStatusField").value = ["draft","inactive","active","archived","published"].indexOf(record.status) >= 0 ? record.status : "draft";
     $("predictionPriorityField").value = Number.isFinite(Number(record.priority)) ? record.priority : 100;
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
