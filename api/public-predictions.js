@@ -31,11 +31,27 @@ module.exports = async function handler(req, res) {
       }));
     res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    const customDisciplines = (runtime.Engines || []).filter((engine) =>
-      String(engine.id || "").indexOf("custom-") === 0 &&
-      engine.status === "published" &&
-      engine.data && engine.data.kind === "custom-discipline"
-    );
+    const customDisciplines = (runtime.Engines || [])
+      .filter((engine) =>
+        String(engine.id || "").indexOf("custom-") === 0 &&
+        engine.status === "published" &&
+        engine.data && engine.data.kind === "custom-discipline"
+      )
+      .map((engine) => ({
+        id: engine.id,
+        engineId: engine.engineId,
+        title: engine.title,
+        description: engine.description,
+        status: "published",
+        data: {
+          kind: "custom-discipline",
+          icon: engine.data.icon || "🔮",
+          category: engine.data.category || "",
+          inputs: engine.data.inputs,
+          formula: engine.data.formula,
+          rules: engine.data.rules
+        }
+      }));
     return res.status(200).json({ ok: true, runtime: { Predictions: predictions, CustomDisciplines: customDisciplines } });
   } catch (error) {
     if (error.message === "GITHUB_TOKEN_NOT_CONFIGURED") {
