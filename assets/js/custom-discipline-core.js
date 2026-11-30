@@ -101,7 +101,7 @@
       names[input.key] = true;
       if (["number","select","text","date","boolean"].indexOf(input.type) < 0) throw new Error("ชนิดข้อมูลไม่รองรับ");
       if (["number","select","boolean"].indexOf(input.type) >= 0) numericNames[input.key] = 1;
-      if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("ตัวเลือกต้องมีอย่างน้อย 1 รายการและไม่เกิน 50 รายการ");
+      if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50 || input.options.some(function (value) { return !Number.isFinite(Number(value)); }))) throw new Error("ตัวเลือกต้องมี 1–50 รายการ และทุกตัวเลือกต้องเป็นตัวเลข");
     });
     var allowed = Object.keys(names);
     if (!allowed.length) throw new Error("กรุณากำหนดข้อมูลนำเข้าอย่างน้อย 1 รายการ");
