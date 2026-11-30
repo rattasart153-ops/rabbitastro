@@ -75,6 +75,17 @@
       return null;
     }
 
+    function getRhdHabit(habitNumber) {
+      var n = Number(habitNumber);
+      if (!Number.isInteger(n) || n < 1 || n > 9) return null;
+      var record = byId['engine1:prediction:rhd-habit:' + n];
+      if (!record || record.engineId !== 'engine1' || record.parentId !== 'RHD_HABITS' || !isAvailable(record)) return null;
+      var payload = record.data && record.data.payload;
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
+      activateRenderBlocks(record);
+      return payload;
+    }
+
     function getMatrixArcana(number) {
       var n = Number(number);
       if (!Number.isInteger(n) || n < 1 || n > 22) return null;
@@ -235,6 +246,7 @@
 
     return {
       getMatrixArcana: getMatrixArcana,
+      getRhdHabit: getRhdHabit,
       getEngine1Prediction: getEngine1Prediction,
       getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
       getHiddenRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_HIDDEN_RENDER_BLOCKS) ? root.RABBITASTRO_HIDDEN_RENDER_BLOCKS.slice() : []; },
@@ -261,6 +273,9 @@
   var adapter = {
     create: create,
     getActiveRenderBlocks: function () { return Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS.slice() : []; },
+    getRhdHabit: function (habitNumber) {
+      return create(root.RABBITASTRO_PREDICTION_RUNTIME, root.RABBITASTRO_ADMIN_MODE === true).getRhdHabit(habitNumber);
+    },
     getMatrixArcana: function (number) {
       return create(root.RABBITASTRO_PREDICTION_RUNTIME).getMatrixArcana(number);
     },
