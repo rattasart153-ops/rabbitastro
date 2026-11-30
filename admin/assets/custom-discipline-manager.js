@@ -116,12 +116,12 @@
   function resetEditor() {
     selected=null;inputs=[];rules=[];previewPassed=false;$("customHide").hidden=true;
     $("customSlug").disabled=false;
-    ["customSlug","customTitle","customDescription","customFormula","customCategory"].forEach(function(id){$(id).value="";});$("customIcon").value="🔮";
+    ["customSlug","customTitle","customDescription","customCategory"].forEach(function(id){$(id).value="";});$("customFormula").value="birth_day * 3 + birth_month";$("customIcon").value="🔮";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     createInputRow({key:"birth_day",label:"วันเกิด",type:"number",required:true});
     createInputRow({key:"birth_month",label:"เดือนเกิด",type:"number",required:true});
-    createRuleRow({operator:"between",value:1,max:20,priority:10,title:"ผลลัพธ์ตัวอย่าง",content:"เขียนคำทำนายสำหรับผลลัพธ์ช่วงนี้"});
+    createRuleRow({operator:"between",value:1,max:20,priority:10,title:"",content:""});
     $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
     message("สร้างศาสตร์ใหม่ได้เลย เมื่อพร้อมแล้วให้ทดลอง Preview ก่อนบันทึก");
   }
