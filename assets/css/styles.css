@@ -1640,3 +1640,6 @@ header.hero { position: relative; }
 @media (max-width: 360px) {
   .main-admin-login { top: 4px; right: 0; min-height: 30px; padding: 4px 10px; }
 }
+
+
+#customEngineTabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.custom-discipline-main-panel{margin-top:16px;padding:18px}.custom-discipline-heading{margin:0 0 8px;font-size:20px}.custom-discipline-description,.custom-discipline-category{color:var(--text-muted);font-size:13px}.custom-discipline-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.custom-discipline-field{display:grid;gap:6px;min-width:0}.custom-discipline-form .btn-submit{grid-column:1/-1}.custom-discipline-result{margin-top:16px;padding:16px;border:1px solid var(--border-color);border-radius:14px;background:var(--card-bg);white-space:pre-wrap}.custom-discipline-result-title{margin:0 0 8px}.custom-discipline-result-content{margin:0;line-height:1.8}@media(max-width:600px){.custom-discipline-form{grid-template-columns:1fr}}
