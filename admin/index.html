@@ -315,12 +315,12 @@
           </div>
           <div class="prediction-editor">
             <div class="prediction-records-heading"><strong id="predictionEditorTitle">ตัวแก้ไขข้อความ</strong><span class="muted">แก้ไขด้วยข้อความ</span></div>
-            <p class="muted">Full Admin สามารถแก้ไขข้อความของคำทำนายและข้อมูลส่วนอื่น ๆ ได้จากช่องข้อความโดยตรง ส่วนรหัสภายในและข้อมูลที่ระบบต้องใช้จะถูกเก็บรักษาไว้เบื้องหลัง</p>
+            <p class="muted">วิธีใช้: 1) เลือกคลังและ Engine 2) เลือกรายการทางซ้าย 3) กด “การแก้ไข” แล้วแก้ข้อความในช่องที่ต้องการ 4) กด “บันทึกแบบร่าง” เพื่อเก็บไว้ก่อน หรือ “เผยแพร่” เพื่อให้หน้า Main ใช้ข้อมูลชุดนี้</p>
             <input id="predictionRecordId" type="hidden">
             <div class="prediction-fields">
               <p class="muted prediction-help">แก้ไขได้ด้วยข้อความธรรมดาเท่านั้น ระบบจะเก็บรหัส เงื่อนไข สูตรคำนวณ และข้อมูลเชื่อมโยงไว้เบื้องหลังโดยอัตโนมัติ</p>
               <input id="predictionEngineField" type="hidden" value="engine1">
-              <label>ชื่ออ้างอิง <input id="predictionNameField" maxlength="200" placeholder="พิมพ์ชื่อข้อมูล"></label>
+              <label>ชื่อรายการในคลัง <input id="predictionNameField" maxlength="200" placeholder="พิมพ์ชื่อที่ช่วยให้ค้นหารายการนี้ได้ง่าย"></label>
               <input id="predictionParentField" type="hidden">
               <input id="predictionPriorityField" type="hidden" value="100">
               <input id="predictionSortOrderField" type="hidden" value="100">
@@ -331,8 +331,8 @@
               <label>คำอธิบาย <input id="predictionDescriptionField" maxlength="1000" placeholder="พิมพ์คำอธิบาย"></label>
               <label>ข้อความหลัก <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์ข้อความที่ต้องการให้แสดง"></textarea></label>
               <section class="render-block-manager">
-                <div class="render-block-manager-heading"><strong>ข้อความแต่ละส่วนที่แสดงบนหน้าเว็บ</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนข้อความ</button></div>
-                <p class="muted">ข้อมูลแต่ละหัวข้อจะแสดงเป็นช่องข้อความธรรมดา สามารถแก้ไขข้อความ เพิ่มหรือลบส่วนที่แสดง และเลือกซ่อนส่วนจากหน้า Main ได้</p>
+                <div class="render-block-manager-heading"><strong>เนื้อหาคำทำนาย · แก้ไขทีละกล่อง</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนข้อความ</button></div>
+                <p class="muted">แต่ละกล่องคือหนึ่งส่วนของคำทำนาย แก้ข้อความได้โดยตรง เพิ่มกล่องใหม่ ลบกล่อง หรือปิดการแสดงผลเฉพาะกล่องบนหน้า Main ได้</p>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
               </section>
               <section class="prediction-weather-manager">
