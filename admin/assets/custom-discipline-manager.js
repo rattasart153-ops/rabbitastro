@@ -151,29 +151,38 @@
   }
   function preview() {
     try {
-      var rec=record(), def=rec.data, values={};
-      $("customPreviewInputs").textContent="";
-      def.inputs.forEach(function(input){
-        var label=document.createElement("label");label.textContent=input.label;
-        var control;
-        if(input.type==="select"){
-          control=document.createElement("select");
-          (input.options||[]).forEach(function(v){var option=document.createElement("option");option.value=v;option.textContent=v;control.appendChild(option);});
-        }else if(input.type==="boolean"){
-          control=document.createElement("select");["1","0"].forEach(function(v){var option=document.createElement("option");option.value=v;option.textContent=v==="1"?"ใช่":"ไม่ใช่";control.appendChild(option);});
-        }else{control=document.createElement("input");control.type=input.type==="number"?"number":input.type==="date"?"date":"text";}
-        control.setAttribute("data-preview-key",input.key);control.required=!!input.required;label.appendChild(control);$("customPreviewInputs").appendChild(label);
-      });
-      var controls=$("customPreviewInputs").querySelectorAll("[data-preview-key]");
-      controls.forEach(function(control){
+      var rec=record(), def=rec.data;
+      var host=$("customPreviewInputs");
+      var existing=host.querySelectorAll("[data-preview-key]");
+      if(existing.length!==def.inputs.length){
+        host.textContent="";
+        def.inputs.forEach(function(input){
+          var label=document.createElement("label");label.textContent=input.label;
+          var control;
+          if(input.type==="select"){
+            control=document.createElement("select");
+            (input.options||[]).forEach(function(v){var option=document.createElement("option");option.value=v;option.textContent=v;control.appendChild(option);});
+          }else if(input.type==="boolean"){
+            control=document.createElement("select");[["1","ใช่"],["0","ไม่ใช่"]].forEach(function(v){var option=document.createElement("option");option.value=v[0];option.textContent=v[1];control.appendChild(option);});
+          }else{control=document.createElement("input");control.type=input.type==="number"?"number":input.type==="date"?"date":"text";}
+          control.setAttribute("data-preview-key",input.key);control.required=!!input.required;
+          label.appendChild(control);host.appendChild(label);
+        });
+        $("customPreviewResult").textContent="กรอกข้อมูลตัวอย่างด้านบน แล้วกด “ทดลอง Preview” อีกครั้ง";
+        return;
+      }
+      var values={};
+      existing.forEach(function(control){
         var input=def.inputs.find(function(item){return item.key===control.getAttribute("data-preview-key");});
-        var value=control.value;
+        var value=String(control.value||"").trim();
+        if(input.required&&!value)throw new Error("กรุณากรอก"+input.label);
+        if(!value)return;
         if(input.type==="boolean")values[input.key]=Number(value);
         else if(input.type==="number"||input.type==="select")values[input.key]=Number(value);
-        else if(value.trim()!=="")values[input.key]=Number(value);
+        else {var numeric=Number(value);if(Number.isFinite(numeric))values[input.key]=numeric;}
       });
       var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
-      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย") +"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
+      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\\n"+(match.title||"คำทำนาย")+"\\n"+match.content:"\\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
     }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
   }
   async function save(publish) {
