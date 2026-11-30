@@ -59,7 +59,7 @@
     var target = $(targetId);
     target.textContent = "";
     var data = await request("predictionList", { collection: collection });
-    (data.records || []).sort(function(a,b){return Number(a.sortOrder||0)-Number(b.sortOrder||0);})
+    (data.records || []).filter(function(record){return collection!=="Engines"||String(record.id||"").indexOf("custom-")!==0;}).sort(function(a,b){return Number(a.sortOrder||0)-Number(b.sortOrder||0);})
       .forEach(function(record){ target.appendChild(itemRow(record, collection)); });
     if (!(data.records || []).length) {
       var empty = document.createElement("p");
