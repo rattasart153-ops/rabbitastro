@@ -182,7 +182,7 @@
         $("customPreviewResult").textContent="กรอกข้อมูลตัวอย่างด้านบน แล้วกด “ทดลอง Preview” อีกครั้ง";
         return;
       }
-      var values={};
+      var values=Object.create(null);
       existing.forEach(function(control){
         var input=def.inputs.find(function(item){return item.key===control.getAttribute("data-preview-key");});
         var value=String(control.value||"").trim();
