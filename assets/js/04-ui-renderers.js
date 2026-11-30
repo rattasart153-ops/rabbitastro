@@ -1915,16 +1915,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
   function renderRHDSection(res, featureKey, inputData) {
     if (!Engine || !Engine.RHD || !res || featureKey !== 'rhd') return '';
-    // ใช้วันที่ปัจจุบันเท่านั้น ไม่ใช้ชั่วโมง/นาทีที่กดคำนวณ
-    var rhdQueryTime = new Date();
-    // รหัสวิธีรับมือยึดพื้นดวงจากโหรกระต่ายโดยตรง
-    var habit = parseInt(res.baseCode, 10);
-    if (!isFinite(habit) || habit < 1 || habit > 9) habit = 9;
+    // ใช้วันที่ปัจจุบันตามเขตเวลาไทย เพื่อให้พฤติกรรมรายวันเปลี่ยนตามวันของประเทศไทย
+    var now = new Date();
+    var bangkokParts = {};
+    try {
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now).forEach(function(part) {
+        if (part.type !== 'literal') bangkokParts[part.type] = part.value;
+      });
+    } catch (dateError) {}
+    var rhdQueryTime = bangkokParts.year && bangkokParts.month && bangkokParts.day
+      ? new Date(Number(bangkokParts.year), Number(bangkokParts.month) - 1, Number(bangkokParts.day))
+      : now;
 
-    // สถานการณ์ประจำวันยึดผลธาตุประจำวันจากโหรกระต่าย
+    // (1) พฤติกรรมกระต่ายพื้นฐาน: ใช้รหัสพื้นดวงเดิมจากวันเดือนปีเกิด
+    var birthRabbitNumber = parseInt(res.baseCode, 10);
+    if (!isFinite(birthRabbitNumber) || birthRabbitNumber < 1 || birthRabbitNumber > 9) birthRabbitNumber = 9;
+    var birthRabbit = (Engine.RABBITS && Engine.RABBITS[birthRabbitNumber]) || {};
+
+    // (2) พฤติกรรมกระต่ายประจำวัน: ใช้ผลคำนวณรายวันเดิมจากวันที่ปัจจุบัน
     var dailyRabbit = Engine.calcDailyElement(rhdQueryTime);
     var rabbitNumber = parseInt(dailyRabbit && dailyRabbit.finalNum, 10);
     if (!isFinite(rabbitNumber) || rabbitNumber < 1 || rabbitNumber > 9) rabbitNumber = 9;
+    var rabbit = (Engine.RABBITS && Engine.RABBITS[rabbitNumber]) || {};
     var data = {};
     try {
       data = Engine.RHD.getCombined(rabbitNumber, habit) || {};
@@ -1935,7 +1949,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!data.rabbit && typeof Engine.RHD.synthesize === 'function') {
       try { data = Engine.RHD.synthesize(rabbitNumber, habit) || data; } catch (e) {}
     }
-    var rabbit = data.rabbit || (Engine.RABBITS && Engine.RABBITS[rabbitNumber]) || {};
     var legacyHabit = data.habit || (Engine.RHD.HABITS && Engine.RHD.HABITS[habit]) || {};
     var centralHabit = null;
     try {
@@ -2008,10 +2021,27 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     // ไม่แสดงกล่องอ่านจากข้อมูลเฉพาะตัวใน UI
     // ซ่อนรายละเอียดสูตรและข้อมูลที่ใช้คำนวณจากหน้าคำทำนาย แต่คงการคำนวณเบื้องหลังไว้
-    // ชั้นที่ 1: พฤติกรรมหลักจากคลังกลาง (fallback ไปยังข้อมูลเดิมเมื่อยังไม่มี Published record)
-    h += '<section class="rhd-section rhd-core-reading" style="margin:10px 0;padding:13px;border:1px solid #d8e8df;border-left:4px solid #75a88a;border-radius:12px;background:#fbfffc;">';
-    h += '<b>🐇 พฤติกรรมกระต่ายหลัก</b>';
-    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(hd.name || 'รูปแบบพฤติกรรมของคุณ') + '</h4>';
+    // พฤติกรรมกระต่ายทั้งสองส่วนอ่านจากตาราง RABBITS ใน Engine โดยตรง
+    // จึงไม่เปิดให้แก้ข้อความผ่าน Admin และไม่เขียนทับข้อมูลจากคลังคำทำนาย
+    var currentDateLabel = dailyRabbit && dailyRabbit.dateText
+      ? dailyRabbit.dateText
+      : rhdQueryTime.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
+    h += '<section class="rhd-section rhd-birth-rabbit-behavior" data-rabbit-behavior="birth" style="margin:10px 0;padding:13px;border:1px solid #d8e8df;border-left:4px solid #75a88a;border-radius:12px;background:#fbfffc;">';
+    h += '<b>🐇 (1) พฤติกรรมกระต่ายจากวันเดือนปีเกิด</b>';
+    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(birthRabbit.name || 'พฤติกรรมพื้นฐานของคุณ') + '</h4>';
+    if (birthRabbit.desc) h += '<p>' + escapeHTML(birthRabbit.desc) + '</p>';
+    h += '</section>';
+    h += '<section class="rhd-section rhd-current-rabbit-behavior" data-rabbit-behavior="current-date" style="margin:10px 0;padding:13px;border:1px solid #dbe5f5;border-left:4px solid #7b9bc8;border-radius:12px;background:#fbfcff;">';
+    h += '<b>🌤️ (2) พฤติกรรมกระต่ายจากวันที่ปัจจุบัน</b>';
+    h += '<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">' + escapeHTML(currentDateLabel) + '</div>';
+    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(rabbit.name || 'พฤติกรรมประจำวัน') + '</h4>';
+    if (rabbit.desc) h += '<p>' + escapeHTML(rabbit.desc) + '</p>';
+    h += '</section>';
+
+    // รูปแบบการรับมือ RHD จากพื้นดวงยังคงแสดงแยกจากพฤติกรรมกระต่าย
+    h += '<section class="rhd-section rhd-core-reading" style="margin:10px 0;padding:13px;border:1px solid #e8e1d7;border-left:4px solid #b69b7b;border-radius:12px;background:#fffdf9;">';
+    h += '<b>🧭 รูปแบบการรับมือพื้นฐาน (RHD)</b>';
+    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(hd.name || 'รูปแบบการรับมือของคุณ') + '</h4>';
     if (hd.description) h += '<p>' + escapeHTML(hd.description) + '</p>';
     if (hd.response) h += '<p><b>รูปแบบการตอบสนอง:</b> ' + escapeHTML(hd.response) + '</p>';
     h += '</section>';
@@ -2022,10 +2052,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (data.decision) h += '<p><b>มุมมองต่อการตัดสินใจ:</b> ' + escapeHTML(data.decision) + '</p>';
     if (data.caution || hd.caution) h += '<p><b>จุดที่ควรสังเกต:</b> ' + escapeHTML(data.caution || hd.caution) + '</p>';
     h += '</section>';
-    h += '<div class="rhd-grid">';
-    h += '<div class="rhd-tile"><div class="rhd-k">วิธีรับมือ</div><div class="rhd-v">'+(hd.name||'')+'</div><div class="rhd-d">'+(hd.response||'ค่อย ๆ เลือกวิธีที่เหมาะกับตัวเอง')+'</div></div>';
-    h += '<div class="rhd-tile"><div class="rhd-k">สถานการณ์</div><div class="rhd-v">'+(rabbit.name||'-')+'</div><div class="rhd-d">'+(rabbit.short||'ลองมองสิ่งที่เกิดขึ้นตามความเป็นจริง')+'</div></div>';
-    h += '</div>';
+
     // คำสะท้อนใจเฉพาะบุคคลจะแสดงด้านล่างในหัวข้อที่อ่านตรงและไม่ซ้ำกัน
     h += '<div class="rhd-section"><b>🌿 สิ่งที่ใจฉันอยากให้เข้าใจ</b><br/><span style="font-style:italic;">“'+escapeHTML(blendRhdSentence((data.mind||'ฉันอยากให้คุณค่อย ๆ สังเกตความรู้สึกของตัวเอง โดยไม่ต้องตัดสินตัวเอง'),matrixInsights.self,'self'))+'”</span>'+'</div>';
     h += '<div class="rhd-section rhd-corrections" style="background:#fffaf5;border:1px solid #f3d7bf;border-left:4px solid #d6a77a;border-radius:12px;padding:13px;margin:10px 0;"><b>🌱 ก้าวเล็ก ๆ ที่อาจช่วยให้ใจเบาขึ้น</b><br/>ไม่จำเป็นต้องเปลี่ยนทุกอย่างในครั้งเดียว ลองเริ่มจากสิ่งที่พอทำไหว:<ul style="margin:7px 0 0;padding-left:20px;"><li>เขียนแยกสิ่งที่รู้แน่ชัดกับสิ่งที่ยังกังวล เพื่อไม่ให้ความคิดปนกัน</li><li>บอกความต้องการหรือขอบเขตของตัวเองให้ชัด โดยไม่ต้องขอโทษที่มีความต้องการ</li><li>เลือกทำเพียงหนึ่งอย่างที่อยู่ในอำนาจของคุณ แล้วค่อยประเมินผล</li></ul><div style="margin-top:8px;">ลองถามตัวเองว่า: <i>ก้าวไหนที่ทำได้จริงในวันนี้ โดยไม่ต้องฝืนตัวเอง?</i></div></div>';
