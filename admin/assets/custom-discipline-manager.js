@@ -168,7 +168,7 @@
     return {id:id,engineId:id,parentId:"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
   }
   function resetEditor() {
-    selected=null;inputs=[];rules=[];previewPassed=false;$("customHide").hidden=true;
+    selected=null;inputs=[];rules=[];previewPassed=false;lastPreview=null;$("customHide").hidden=true;
     $("customSlug").disabled=false;
     ["customSlug","customTitle","customDescription","customCategory"].forEach(function(id){$(id).value="";});$("customFormula").value="birth_day * 3 + birth_month";$("customIcon").value="🔮";applyDisplay({});
     $("customInputsList").textContent="";$("customRulesList").textContent="";
@@ -180,7 +180,7 @@
     message("สร้างศาสตร์ใหม่ได้เลย เมื่อพร้อมแล้วให้ทดลอง Preview ก่อนบันทึก");
   }
   function selectRecord(item) {
-    selected=item;previewPassed=false;
+    selected=item;previewPassed=false;lastPreview=null;
     $("customHide").hidden=item.status!=="published";
     var d=item.data||{};var editorData=d.draftDefinition||d;
     $("customSlug").value=String(item.id||"").replace(/^custom-/,"");
