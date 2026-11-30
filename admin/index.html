@@ -336,8 +336,14 @@
               <label>คำอธิบายสั้น ๆ <input id="predictionDescriptionField" maxlength="1000" placeholder="คำอธิบายสั้น ๆ ที่ต้องการให้แสดง"></label>
               <label>ข้อความคำทำนาย <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์เนื้อหาคำทำนายที่ต้องการให้แสดง"></textarea></label>
               <section class="render-block-manager">
-                <div class="render-block-manager-heading"><strong>แก้ไขข้อความคำทำนาย</strong></div>
+                <div class="render-block-manager-heading"><strong>ส่วนต่าง ๆ ของคำทำนาย</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มกล่องคำทำนาย</button></div>
+                <p class="muted">เพิ่มหรือลบกล่องคำทำนายได้ กำหนดได้ว่าแต่ละกล่องจะแสดงในหน้า Main หรือ Admin และเลือกซ่อนเฉพาะบางกล่องได้</p>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
+              </section>
+              <section class="prediction-weather-manager">
+                <div class="render-block-manager-heading"><strong>ข้อความเสริมตามสภาวะใจ</strong></div>
+                <p class="muted">กำหนดข้อความเพิ่มเติมสำหรับบรรยากาศในใจแต่ละแบบ ข้อความจะแสดงประกอบคำทำนายเมื่อผู้ใช้เลือกสภาวะใจที่ตรงกัน เว้นว่างได้หากไม่ต้องการข้อความเสริม</p>
+                <div id="predictionEmotionalWeather" class="prediction-weather-list"></div>
               </section>
             </div>
             <div class="prediction-editor-actions">
