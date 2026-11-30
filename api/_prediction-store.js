@@ -286,7 +286,7 @@ function validateCustomDefinition(data) {
         keys.has(input.key) || !["number","select","text","date","boolean"].includes(input.type) ||
         typeof input.label !== "string" || !input.label.trim()) throw new Error("INVALID_CUSTOM_INPUT");
     keys.add(input.key);
-    if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("INVALID_CUSTOM_INPUT");
+    if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50 || input.options.some((value) => !Number.isFinite(Number(value))))) throw new Error("INVALID_CUSTOM_INPUT");
   });
   data.rules.forEach((rule) => {
     if (!rule || !["eq","gt","gte","lt","lte","between"].includes(rule.operator) ||
