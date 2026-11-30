@@ -38,7 +38,11 @@ module.exports=async function handler(req,res){
  }catch(error){return res.status(502).json({ok:false,message:"ไม่สามารถตรวจสอบเซสชัน Admin ได้"});}
  if(action==="predictionList"){
   if(typeof body.collection!=="string"||body.collection.length>40)return res.status(400).json({ok:false,message:"ข้อมูลคลังคำทำนายไม่ถูกต้อง"});
-  try{return res.status(200).json({ok:true,collection:body.collection,records:await store.list(body.collection,typeof body.engineId==="string"?body.engineId:"")});}
+  try{
+   let records=await store.list(body.collection,typeof body.engineId==="string"?body.engineId:"");
+   if(session.role!=="full"&&body.collection==="Engines")records=records.filter((record)=>String(record.id||"").indexOf("custom-")!==0);
+   return res.status(200).json({ok:true,collection:body.collection,records});
+  }
   catch(error){return sendError(res,error);}
  }
  if(session.role!=="full")return res.status(403).json({ok:false,code:"FORBIDDEN",message:"บัญชีนี้ไม่มีสิทธิ์แก้ไขคลังคำทำนาย"});
