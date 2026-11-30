@@ -46,7 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function replaceTextNodes(node) {
       Array.prototype.slice.call(node.childNodes || []).forEach(function(child) {
         if (child.nodeType === 3) {
-          child.nodeValue = child.nodeValue
+          if (typeof child.__rabbitastroTokenTemplate !== 'string') {
+            child.__rabbitastroTokenTemplate = child.nodeValue;
+          }
+          child.nodeValue = child.__rabbitastroTokenTemplate
             .replace(/\{1\}/g, birthText)
             .replace(/\{2\}/g, dailyText);
         } else if (child.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(child.tagName)) {
@@ -55,6 +58,29 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
     replaceTextNodes(resultsBox);
+
+    // หากเปิดหน้าเว็บค้างข้ามวัน ให้รีเฟรชเฉพาะตัวแปร {2} ตามวันที่ประเทศไทยโดยอัตโนมัติ
+    if (!window.__RABBITASTRO_TOKEN_REFRESH_TIMER) {
+      window.__RABBITASTRO_TOKEN_REFRESH_TIMER = window.setInterval(function() {
+        var check = {};
+        try {
+          new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+          }).formatToParts(new Date()).forEach(function(part) {
+            if (part.type !== 'literal') check[part.type] = part.value;
+          });
+        } catch (dateError) {}
+        var dateKey = check.year && check.month && check.day
+          ? check.year + '-' + check.month + '-' + check.day : '';
+        if (dateKey && window.__RABBITASTRO_TOKEN_DATE !== dateKey) {
+          window.__RABBITASTRO_TOKEN_DATE = dateKey;
+          applyRabbitBehaviorTokensToResults();
+        }
+      }, 60000);
+    }
+    var todayKey = parts.year && parts.month && parts.day
+      ? parts.year + '-' + parts.month + '-' + parts.day : '';
+    if (todayKey) window.__RABBITASTRO_TOKEN_DATE = todayKey;
   }
 
   function applyManagedRenderBlocks() {
@@ -2020,23 +2046,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var hd = Object.assign({}, legacyHabit, centralHabit || {});
     var centralDeepReading = centralHabit && centralHabit.deepReading && typeof centralHabit.deepReading === 'object'
       ? Object.assign({}, centralHabit.deepReading) : {};
-    // Admin ใส่ (1) และ (2) เป็นตัวแปรในข้อความได้ โดยล็อกชื่อ/คำอธิบายพฤติกรรมไว้ที่ Engine
-    var birthBehaviorText = [birthRabbit.name, birthRabbit.desc].filter(Boolean).join(' — ');
-    var currentBehaviorText = [rabbit.name, rabbit.desc].filter(Boolean).join(' — ');
-    function resolveRabbitBehaviorTokens(value) {
-      if (typeof value !== 'string' || !value) return value;
-      return value
-        .replace(/\{1\}/g, birthBehaviorText)
-        .replace(/\{2\}/g, currentBehaviorText);
-    }
-    ['description', 'response', 'decision', 'caution'].forEach(function(key) {
-      if (typeof hd[key] === 'string') hd[key] = resolveRabbitBehaviorTokens(hd[key]);
-    });
-    Object.keys(centralDeepReading).forEach(function(key) {
-      if (typeof centralDeepReading[key] === 'string') {
-        centralDeepReading[key] = resolveRabbitBehaviorTokens(centralDeepReading[key]);
-      }
-    });
+    // เก็บ {1}/{2} ไว้จนถึงชั้นแสดงผลกลาง เพื่อให้ทุก Engine ใช้ตัวแปรเดียวกัน
+    // และสามารถอัปเดต {2} ได้เมื่อวันที่ในประเทศไทยเปลี่ยน โดยไม่แตะสูตรหรือข้อความล็อก
     function blendRhdSentence(base, insight, kind) {
       base = String(base || '').trim().replace(/[.!?。！？…]+$/g, '');
       insight = String(insight || '').trim();
