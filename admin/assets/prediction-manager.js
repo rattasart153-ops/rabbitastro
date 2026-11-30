@@ -43,7 +43,9 @@
     if (["Engines","Features","Categories","Topics","Variables","Rules","Mappings"].indexOf(collection)>=0) return "";
     return $("predictionEngineFilter").value;
   }
-  function displayName(record) { return record.title || record.name || record.id || "รายการไม่มีชื่อ"; }
+  function displayName(record) { return record.title || record.name || "รายการไม่มีชื่อ"; }
+  function engineLabel(id) { return ({engine1:"ดวงบุคคล",engine2:"เทพประจำตัว",engine3:"โอเรกุรัม",engine4:"ไพ่ทาโรต์และรูน"})[id]||"ระบบทำนาย"; }
+  function statusLabel(status) { return ({draft:"ฉบับร่าง",inactive:"ปิดใช้งาน",active:"เปิดใช้งาน",archived:"เก็บเข้าคลัง",published:"เผยแพร่แล้ว"})[status]||"ยังไม่ระบุสถานะ"; }
   function canEdit() { return window.RABBITASTRO_ADMIN_ROLE === "full"; }
 
   function setEditing(value) {
@@ -67,8 +69,8 @@
     $("predictionCancel").disabled = !editing;
     $("predictionBackToLibrary").disabled = editing;
     $("predictionEditorTitle").textContent = selectedRecord
-      ? (editing ? "กำลังแก้ไข: " : "รายละเอียด: ") + displayName(selectedRecord)
-      : "เลือกคำทำนายจากคลังเดิม";
+      ? (editing ? "กำลังแก้ไขคำทำนาย: " : "รายละเอียดคำทำนาย: ") + displayName(selectedRecord)
+      : "เลือกคำทำนายจากรายการด้านซ้าย";
   }
   function renderList() {
     var list = $("predictionRecordList");
@@ -89,7 +91,7 @@
       title.textContent = displayName(record);
       var meta = document.createElement("small");
       var hiddenBlockCount = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks.filter(function (block) { return block && block.visible === false; }).length : 0;
-      meta.textContent = record.engineId + " · " + record.status + " · v" + record.version + (hiddenBlockCount ? " · ซ่อนจาก Main " + hiddenBlockCount + " กล่อง" : "");
+      meta.textContent = engineLabel(record.engineId) + " · " + statusLabel(record.status) + (hiddenBlockCount ? " · ซ่อนอยู่ " + hiddenBlockCount + " ส่วน" : "");
       button.appendChild(title);
       button.appendChild(meta);
       button.disabled = editing;
@@ -280,11 +282,11 @@
       }
       var titleInput=addField("หัวข้อที่ผู้อ่านจะเห็น","title",false,"เช่น ภาพรวมตัวตน หรือคำแนะนำ");
       var contentInput=addField("ข้อความคำทำนายในส่วนนี้","content",true,"พิมพ์หรือแก้ไขเนื้อหาที่ต้องการให้แสดง");
-      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงส่วนนี้ในผลคำทำนาย");
+      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="แสดงส่วนนี้ในผลคำทำนาย";
       var visibilityInput=document.createElement("input");visibilityInput.type="checkbox";visibilityInput.checked=block.visible!==false;visibilityInput.disabled=!editing;
       visibilityInput.addEventListener("change",function(){block.visible=visibilityInput.checked;});
       visibilityWrap.appendChild(visibilityInput);card.appendChild(visibilityWrap);
-      titleInput.addEventListener("input",function(){label.textContent=titleInput.value||("ข้อความส่วนที่ "+(index+1));});
+      titleInput.addEventListener("input",function(){label.textContent="ส่วนที่ "+(index+1)+" · "+(titleInput.value||labelForPath(block.sourcePath));});
       host.appendChild(card);
     });
     $("predictionAddRenderBlock").hidden=!editing;$("predictionAddRenderBlock").disabled=!editing;
