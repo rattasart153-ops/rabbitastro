@@ -330,6 +330,7 @@
         blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"ข้อความ",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",visible:true});
       }
     }
+    blocks=blocks.filter(function(block){return removedRenderPaths.indexOf(String(block.sourcePath||""))<0;});
     var saved=Array.isArray(data.renderBlocks)?data.renderBlocks:[];
     var savedByPath={};
     saved.forEach(function(block){if(block&&block.sourcePath)savedByPath[block.sourcePath]=block;});
