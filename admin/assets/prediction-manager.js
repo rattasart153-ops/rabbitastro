@@ -131,10 +131,30 @@
   function labelForPath(path) {
     var parts=String(path||"").split(".");
     var key=parts[parts.length-1];
-    if(/^\d+$/.test(key)){var parent=parts[parts.length-2];return (renderLabels[parent]||"รายการ")+" ลำดับที่ "+(Number(key)+1);}
+    var parent=parts.length>1?parts[parts.length-2]:"";
+    var full=String(path||"");
+    var specific={
+      "godInfo.name":"ชื่อองค์เทพ","godInfo.type":"สายความเชื่อขององค์เทพ","godInfo.bless":"พรและสิ่งที่องค์เทพช่วยส่งเสริม","godInfo.advice":"คำแนะนำเกี่ยวกับองค์เทพ","godInfo.mantra":"บทสวดบูชาองค์เทพ",
+      "godRitual.why":"เหตุผลที่องค์เทพเชื่อมโยงกับคุณ","godRitual.bestDay":"วันที่เหมาะแก่การบูชา","godRitual.bestTime":"เวลาที่เหมาะแก่การบูชา","godRitual.offerings":"ของที่ใช้ในการบูชา","godRitual.chantCount":"จำนวนครั้งและระยะเวลาในการสวด","godRitual.chantMeaning":"ความหมายของบทสวด","godRitual.ritual":"ขั้นตอนการบูชา","godRitual.after":"สิ่งที่ควรทำหลังการบูชา","godRitual.luckyColor":"สีที่ช่วยเสริมพลัง","godRitual.warning":"ข้อควรระวังในการบูชา",
+      "meaning":"ความหมายของไพ่","reflection":"ข้อคิดจากไพ่","advice":"คำแนะนำจากไพ่","symbol":"สัญลักษณ์บนไพ่","suit":"ชุดไพ่","thaiSuit":"ชื่อชุดไพ่ภาษาไทย","thai":"ชื่อไพ่ภาษาไทย","rank":"ลำดับไพ่","number":"หมายเลขไพ่","group":"กลุ่มไพ่"
+    };
+    if(specific[full])return specific[full];
+    if(/^\d+$/.test(key)){return (renderLabels[parent]||"รายการ")+" ลำดับที่ "+(Number(key)+1);}
+    if(key==="name"&&parent==="godInfo")return "ชื่อองค์เทพ";
+    if(key==="name")return "ชื่อที่แสดง";
+    if(key==="advice"&&parent!=="godInfo")return "คำแนะนำจากคำทำนาย";
     return renderLabels[key] || "ข้อความคำทำนายเพิ่มเติม";
   }
-  function hintForPath(path) {var key=String(path||"").split(".").pop();return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";}
+  function hintForPath(path) {
+    var full=String(path||"");
+    var specific={
+      "godInfo.name":"ชื่อองค์เทพที่แสดงในคำทำนาย","godInfo.type":"บอกสายความเชื่อหรือประเภทขององค์เทพ","godInfo.bless":"พรหรือด้านชีวิตที่องค์เทพช่วยส่งเสริม","godInfo.advice":"คำแนะนำเกี่ยวกับการบูชาหรือการขอพร","godInfo.mantra":"บทสวดที่แสดงให้ผู้อ่าน",
+      "godRitual.why":"อธิบายความเชื่อมโยงระหว่างองค์เทพกับคำทำนาย","godRitual.offerings":"รายการของที่ใช้ในการบูชา","godRitual.ritual":"ขั้นตอนการบูชาตามคำแนะนำ","godRitual.after":"แนวทางปฏิบัติหลังการบูชา","godRitual.warning":"ข้อควรระวังที่ผู้อ่านควรรู้",
+      "meaning":"อธิบายความหมายของไพ่","reflection":"ข้อคิดหรือคำถามชวนทบทวนจากไพ่","advice":"คำแนะนำที่นำไปใช้ได้","text":"คำถามที่ผู้ใช้เลือกตอบในระบบโอเรกุรัม"
+    };
+    if(specific[full])return specific[full];
+    var key=full.split(".").pop();return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";
+  }
   function flattenPayload(value,path,output) {
     if(value==null)return;
     if(Array.isArray(value)){
@@ -255,7 +275,8 @@
     saved.forEach(function(block){if(block&&block.sourcePath)savedByPath[block.sourcePath]=block;});
     blocks.forEach(function(block){
       var previous=savedByPath[block.sourcePath]; if(!previous)return;
-      ["title","background","textColor","borderColor","visible"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
+      ["background","textColor","borderColor","visible"].forEach(function(key){if(previous[key]!=null)block[key]=previous[key];});
+      if(previous.title&&/[ก-๙]/.test(previous.title)&&!/^ชื่อ$|^ประเภท$|^พร$|^คำแนะนำ$|^หัวข้อ$|^ความหมาย$/.test(previous.title))block.title=previous.title;
     });
     saved.forEach(function(block){
       if(block&&!block.sourcePath)blocks.push(JSON.parse(JSON.stringify(block)));
