@@ -100,13 +100,15 @@
     var slug=slugify($("customSlug").value);
     if(!slug)throw new Error("กรุณากำหนดรหัสศาสตร์ภาษาอังกฤษ");
     var id="custom-"+slug, def=definition();
+    def.icon=$("customIcon").value.trim()||"🔮";
+    def.category=$("customCategory").value.trim();
     core.validateDefinition(def);
     return {id:id,engineId:id,parentId:"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
   }
   function resetEditor() {
     selected=null;inputs=[];rules=[];
     $("customSlug").disabled=false;
-    ["customSlug","customTitle","customDescription","customFormula"].forEach(function(id){$(id).value="";});
+    ["customSlug","customTitle","customDescription","customFormula","customCategory"].forEach(function(id){$(id).value="";});$("customIcon").value="🔮";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     createInputRow({key:"birth_day",label:"วันเกิด",type:"number",required:true});
@@ -122,6 +124,7 @@
     $("customSlug").disabled=true;
     $("customTitle").value=item.title||"";
     $("customDescription").value=item.description||"";
+    $("customIcon").value=d.icon||"🔮";$("customCategory").value=d.category||"";
     $("customFormula").value=d.formula||"";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     (d.inputs||[]).forEach(createInputRow);(d.rules||[]).forEach(createRuleRow);
