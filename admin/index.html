@@ -304,15 +304,6 @@
                 <option value="Engine3AdminPredictions">โอเรกุรัม · คำทำนายเชิงลึก</option>
                 <option value="Engine4Predictions">ไพ่ทาโรต์ · รูน · คริสตัล</option>
               </optgroup>
-              <optgroup label="ข้อมูลตั้งค่าระบบ · สำหรับผู้ดูแลขั้นสูง">
-                <option value="Engines">รายชื่อระบบคำทำนาย</option>
-                <option value="Features">ส่วนย่อยที่เปิดให้ใช้งาน</option>
-                <option value="Categories">หมวดหมู่คำทำนาย</option>
-                <option value="Topics">หัวข้อคำทำนาย</option>
-                <option value="Variables">ข้อความและข้อมูลประกอบ</option>
-                <option value="Rules">เงื่อนไขการเลือกคำทำนาย</option>
-                <option value="Mappings">การเชื่อมผลคำนวณกับคำทำนาย</option>
-              </optgroup>
             </select>
           </label>
         </div>
@@ -345,14 +336,8 @@
               <label>คำอธิบายสั้น ๆ <input id="predictionDescriptionField" maxlength="1000" placeholder="คำอธิบายสั้น ๆ ที่ต้องการให้แสดง"></label>
               <label>ข้อความคำทำนาย <textarea id="predictionContentField" rows="5" maxlength="40000" placeholder="พิมพ์เนื้อหาคำทำนายที่ต้องการให้แสดง"></textarea></label>
               <section class="render-block-manager">
-                <div class="render-block-manager-heading"><strong>ส่วนต่าง ๆ ของคำทำนาย</strong><button type="button" id="predictionAddRenderBlock" class="secondary" hidden>+ เพิ่มส่วนคำทำนาย</button></div>
-                <p class="muted">แต่ละกล่องมีชื่อบอกชัดเจนว่าเป็นส่วนไหน เช่น ภาพรวม คำแนะนำ หรือข้อควรระวัง คุณแก้เฉพาะข้อความที่ต้องการได้ และเลือกซ่อนบางส่วนจากหน้าผู้ใช้ได้</p>
+                <div class="render-block-manager-heading"><strong>แก้ไขข้อความคำทำนาย</strong></div>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
-              </section>
-              <section class="prediction-weather-manager">
-                <div class="render-block-manager-heading"><strong>ข้อความเสริมตามสภาวะใจ</strong></div>
-                <p class="muted">เขียนข้อความเพิ่มเติมให้เหมาะกับความรู้สึกแต่ละแบบ ข้อความนี้จะแสดงประกอบคำทำนายรายการนี้เมื่อผู้ใช้เลือกสภาวะใจที่ตรงกัน หากไม่ต้องการข้อความเฉพาะ ให้เว้นช่องนั้นว่างไว้</p>
-                <div id="predictionEmotionalWeather" class="prediction-weather-list"></div>
               </section>
             </div>
             <div class="prediction-editor-actions">
