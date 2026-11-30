@@ -69,8 +69,8 @@
     row.querySelectorAll("[data-field]").forEach(function(el){el.addEventListener("input",invalidatePreview);el.addEventListener("change",invalidatePreview);var key=el.getAttribute("data-field");if(item&&item[key]!=null)el.value=item[key];});
     row.querySelector('[data-field="operator"]').addEventListener("change",function(){row.querySelector(".custom-max").hidden=this.value!=="between";});
     row.querySelector('[data-field="operator"]').dispatchEvent(new Event("change"));
-    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();});
-    $("customRulesList").appendChild(row);
+    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();invalidatePreview();});
+    $("customRulesList").appendChild(row);invalidatePreview();
   }
   function refreshVariablePicker() {
     var picker=$("customVariablePicker"), previous=picker.value;
@@ -187,7 +187,8 @@
         else {var numeric=Number(value);if(Number.isFinite(numeric))values[input.key]=numeric;}
       });
       var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
-      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย")+"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
+      previewPassed=!!match;
+      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย")+"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ — ปรับเงื่อนไขก่อนเผยแพร่");
     }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
   }
   async function save(publish) {
