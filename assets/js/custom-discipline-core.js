@@ -37,8 +37,6 @@
     function primary() {
       var token = peek();
       if (token.type === "number") { take(); return token.value; }
-      if (token.type === "+") { take(); return primary(); }
-      if (token.type === "-") { take(); return -primary(); }
       if (token.type === "(") { take(); var value = addSub(); take(")"); return value; }
       if (token.type === "name") {
         var name = take().value;
@@ -65,7 +63,11 @@
       if (peek().type === "^") { take("^"); value = Math.pow(value, unary()); }
       return value;
     }
-    function unary() { return power(); }
+    function unary() {
+      if (peek().type === "+") { take("+"); return unary(); }
+      if (peek().type === "-") { take("-"); return -unary(); }
+      return power();
+    }
     function multiply() {
       var value = unary();
       while (["*","/","%"].indexOf(peek().type) >= 0) {
