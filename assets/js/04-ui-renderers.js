@@ -1967,8 +1967,8 @@ document.addEventListener("DOMContentLoaded", function () {
     function resolveRabbitBehaviorTokens(value) {
       if (typeof value !== 'string' || !value) return value;
       return value
-        .replace(/\(1\)/g, birthBehaviorText)
-        .replace(/\(2\)/g, currentBehaviorText);
+        .replace(/\{1\}/g, birthBehaviorText)
+        .replace(/\{2\}/g, currentBehaviorText);
     }
     ['description', 'response', 'decision', 'caution'].forEach(function(key) {
       if (typeof hd[key] === 'string') hd[key] = resolveRabbitBehaviorTokens(hd[key]);
