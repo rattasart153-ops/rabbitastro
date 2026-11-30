@@ -69,6 +69,10 @@
       resultBox.textContent="";
       resultBox.className="custom-discipline-result custom-result-layout-"+(display.layout||"card");
       resultBox.hidden=false;
+      if(display.showIcon!==false&&def.icon)resultBox.appendChild(node("span","custom-result-icon",def.icon));
+      if(display.showTitle!==false&&record.title)resultBox.appendChild(node("h3","custom-discipline-heading",record.title));
+      if(display.showCategory===true&&def.category)resultBox.appendChild(node("div","custom-result-category",def.category));
+      if(display.showDescription!==false&&record.description)resultBox.appendChild(node("p","custom-result-description",record.description));
       if(display.showScore!==false)resultBox.appendChild(node("p","custom-result-score","คะแนนคำนวณ: "+score));
       if(!rule){
         resultBox.appendChild(node("p","","ข้อมูลที่กรอกยังไม่ตรงกับเงื่อนไขคำทำนายที่กำหนดไว้"));
@@ -96,11 +100,6 @@
     var tab=node("button","tab-btn",icon+" "+title);tab.type="button";tab.id=tabId;
     tabs.appendChild(tab);
     var section=node("section","card custom-discipline-main-panel");section.id=panelId;section.hidden=true;
-    var display=data.display||{};
-    if(display.showIcon!==false)section.appendChild(node("h2","custom-discipline-heading",icon+" "+title));
-    else if(display.showTitle!==false)section.appendChild(node("h2","custom-discipline-heading",title));
-    if(display.showDescription!==false&&def.description)section.appendChild(node("p","custom-discipline-description",def.description));
-    if(display.showCategory===true&&data.category)section.appendChild(node("p","custom-discipline-category",data.category));
     var form=node("div","custom-discipline-form");
     (data.inputs||[]).forEach(function(input){buildInput(input,form);});
     var button=node("button","btn-submit","คำนวณคำทำนาย");button.type="button";
