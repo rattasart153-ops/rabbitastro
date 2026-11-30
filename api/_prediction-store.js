@@ -260,7 +260,7 @@ function cleanRecord(record, old, actor) {
     content: String(record.content || "").slice(0, 40000),
     data: record.data && typeof record.data === "object" && !Array.isArray(record.data) ? record.data : {},
     priority: Number.isFinite(Number(record.priority)) ? Number(record.priority) : 100,
-    status: status === "published" ? "draft" : status,
+    status: status === "published" && id.indexOf("custom-") !== 0 ? "draft" : status,
     version: old ? Number(old.version || 1) + 1 : 1,
     sortOrder: Number.isFinite(Number(record.sortOrder)) ? Number(record.sortOrder) : 100,
     createdAt: old && old.createdAt || now,
