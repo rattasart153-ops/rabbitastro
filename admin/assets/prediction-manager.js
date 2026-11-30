@@ -153,7 +153,9 @@
       "meaning":"อธิบายความหมายของไพ่","reflection":"ข้อคิดหรือคำถามชวนทบทวนจากไพ่","advice":"คำแนะนำที่นำไปใช้ได้","text":"คำถามที่ผู้ใช้เลือกตอบในระบบโอเรกุรัม"
     };
     if(specific[full])return specific[full];
-    var key=full.split(".").pop();return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";
+    var parts=full.split("."),key=parts[parts.length-1];
+    if(/^\d+$/.test(key))key=parts[parts.length-2];
+    return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";
   }
   function flattenPayload(value,path,output) {
     if(value==null)return;
