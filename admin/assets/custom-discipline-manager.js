@@ -78,8 +78,9 @@
     picker.textContent="";
     var blank=document.createElement("option");blank.value="";blank.textContent="เลือกตัวแปร";picker.appendChild(blank);
     $("customInputsList").querySelectorAll(".custom-input-row").forEach(function(row){
+      var type=row.querySelector('[data-field="type"]').value;
       var key=row.querySelector('[data-field="key"]').value.trim();
-      if(!key)return;
+      if(!key||["number","select","boolean"].indexOf(type)<0)return;
       var option=document.createElement("option");option.value=key;option.textContent=key;picker.appendChild(option);
     });
     picker.value=previous;
