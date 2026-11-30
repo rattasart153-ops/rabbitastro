@@ -124,15 +124,15 @@
   function selectRecord(item) {
     selected=item;previewPassed=false;
     $("customHide").hidden=item.status!=="published";
-    var d=item.data||{};
+    var d=item.data||{};var editorData=d.draftDefinition||d;
     $("customSlug").value=String(item.id||"").replace(/^custom-/,"");
     $("customSlug").disabled=true;
     $("customTitle").value=item.title||"";
     $("customDescription").value=item.description||"";
-    $("customIcon").value=d.icon||"🔮";$("customCategory").value=d.category||"";
-    $("customFormula").value=d.formula||"";
+    $("customIcon").value=editorData.icon||d.icon||"🔮";$("customCategory").value=editorData.category||d.category||"";
+    $("customFormula").value=editorData.formula||"";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
-    (d.inputs||[]).forEach(createInputRow);(d.rules||[]).forEach(createRuleRow);
+    (editorData.inputs||[]).forEach(createInputRow);(editorData.rules||[]).forEach(createRuleRow);
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
     message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?"เผยแพร่แล้ว":"ฉบับร่าง"));
@@ -196,13 +196,19 @@
       if(publish&&!previewPassed)throw new Error("กรุณาทดลอง Preview ให้ได้ผลลัพธ์ตรงกับเงื่อนไขก่อนเผยแพร่");
       var rec=record();
       if(!rec.title)throw new Error("กรุณากรอกชื่อที่จะแสดงบนหน้า Main");
+      if(selected&&selected.status==="published"&&!publish){
+        rec.data=Object.assign({},selected.data||{},{draftDefinition:rec.data});
+        rec.status="published";
+      }else if(selected&&selected.status==="published"&&publish){
+        rec.status="published";
+      }
       var saved=await request("predictionSave",{collection:"Engines",record:rec});
       selected=saved;
       if(publish){
         var result=await request("predictionPublish",{collection:"Engines",id:saved.id});
         selected=result.record;
         message("เผยแพร่ศาสตร์สำเร็จ — ศาสตร์นี้พร้อมให้หน้า Main โหลดไปแสดงผล");
-      }else message("บันทึกแบบร่างสำเร็จ");
+      }else message(selected.status==="published"?"บันทึกฉบับร่างแล้ว — หน้า Main ยังคงใช้เวอร์ชันที่เผยแพร่เดิม":"บันทึกแบบร่างสำเร็จ");
       await load();selectRecord(selected);
     }catch(error){message(error.message,true);}
   }
