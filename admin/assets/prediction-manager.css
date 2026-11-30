@@ -18,6 +18,12 @@
 .render-block-editor>label{font-size:13px;color:#40534c}
 .render-block-editor>label input:not([type=checkbox]),.render-block-editor>label textarea{font-size:14px;line-height:1.65;background:#fff}
 .render-block-visibility{display:flex!important;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;background:#f7f8f6;font-weight:600!important}
+.render-block-target{display:grid;gap:8px;padding:10px;border:1px solid #e5ddd3;border-radius:10px;background:#fbfaf8}
+.render-block-target>strong{font-size:13px;color:#59483d}
+.render-block-target-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.render-block-target-buttons button{flex:1 1 100px;min-height:38px;padding:7px 10px;border:1px solid #d8c9bc;border-radius:8px;background:#fff;color:#59483d;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.render-block-target-buttons button.active{border-color:#54796b;background:#eaf2ed;color:#315c4c;box-shadow:inset 0 0 0 1px #54796b}
+.render-block-target-buttons button:disabled{opacity:.65;cursor:not-allowed}
 .render-block-visibility input{width:18px;height:18px;accent-color:#54796b}
 .prediction-fields>label[hidden]{display:none!important}
 .prediction-toolbar label{font-size:13px;font-weight:700}
