@@ -18,6 +18,7 @@ const COLLECTIONS = {
   Mappings: "mappings.json"
 };
 const ALLOWED_ENGINES = new Set(["engine1", "engine2", "engine3", "engine4"]);
+function isAllowedEngineId(id) { return ALLOWED_ENGINES.has(String(id || "")) || /^custom-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(id || "")); }
 const ENGINE3_ADMIN_PARENTS = new Set(["OREGURAM_ADMIN_REPLACEMENTS", "OREGU_DEEP", "OREGU_ARCH_DEEP"]);
 const OPERATORS = new Set(["eq", "neq", "gt", "gte", "lt", "lte", "in", "between", "contains", "exists"]);
 
@@ -272,8 +273,32 @@ function cleanRecord(record, old, actor) {
 }
 
 function validateRecord(collection, record) {
-  if (collection !== "Engines" && !ALLOWED_ENGINES.has(record.engineId)) throw new Error("INVALID_ENGINE");
-  if (collection === "Engines" && !ALLOWED_ENGINES.has(record.engineId || record.id)) throw new Error("INVALID_ENGINE");
+  if (collection !== "Engines" && !isAllowedEngineId(record.engineId)) throw new Error("INVALID_ENGINE");
+  if (collection === "Engines" && !isAllowedEngineId(record.engineId || record.id)) throw new Error("INVALID_ENGINE");
+  if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
+    const data = record.data || {};
+    if (record.id !== record.engineId || data.kind !== "custom-discipline" ||
+        !Array.isArray(data.inputs) || data.inputs.length < 1 || data.inputs.length > 30 ||
+        typeof data.formula !== "string" || !data.formula.trim() || data.formula.length > 1000 ||
+        !Array.isArray(data.rules) || data.rules.length < 1 || data.rules.length > 100) {
+      throw new Error("INVALID_CUSTOM_DISCIPLINE");
+    }
+    const keys = new Set();
+    data.inputs.forEach((input) => {
+      if (!input || !/^[A-Za-z_][A-Za-z0-9_]{0,39}$/.test(input.key || "") ||
+          keys.has(input.key) || !["number","select","text","date","boolean"].includes(input.type) ||
+          typeof input.label !== "string" || !input.label.trim()) throw new Error("INVALID_CUSTOM_INPUT");
+      keys.add(input.key);
+      if (input.type === "select" && (!Array.isArray(input.options) || !input.options.length || input.options.length > 50)) throw new Error("INVALID_CUSTOM_INPUT");
+    });
+    data.rules.forEach((rule) => {
+      if (!rule || !["eq","gt","gte","lt","lte","between"].includes(rule.operator) ||
+          !Number.isFinite(Number(rule.value)) ||
+          (rule.operator === "between" && !Number.isFinite(Number(rule.max))) ||
+          typeof rule.content !== "string" || !rule.content.trim()) throw new Error("INVALID_CUSTOM_RULE");
+    });
+    if (!/^[A-Za-z0-9_+*/%().,\s^-]+$/.test(data.formula)) throw new Error("INVALID_CUSTOM_FORMULA");
+  }
   if (collection === "Rules" || collection === "Mappings") {
     const data = record.data || {};
     if (collection === "Mappings" && record.parentId === "SPECIFIC_PREDICTIONS_DETAILED") {
@@ -495,7 +520,7 @@ async function runtime(includeDrafts) {
   const names = ["Engines", "Features", "Categories", "Topics", "Variables", "Predictions", "Engine4Predictions", "Rules", "Mappings"];
   const pairs = await Promise.all(names.map(async (name) => [name, await list(name)]));
   const output = Object.fromEntries(pairs);
-  output.Engines = output.Engines.filter((item) => item.status === "active");
+  output.Engines = output.Engines.filter((item) => item.status === "active" || (String(item.id || "").indexOf("custom-") === 0 && item.status === "published"));
   output.Features = output.Features.filter((item) => item.status === "active");
   output.Variables = output.Variables.filter((item) => item.status === "active");
   const activeEngines = new Set(output.Engines.map((item) => item.id));
