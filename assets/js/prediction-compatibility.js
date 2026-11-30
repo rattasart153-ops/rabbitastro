@@ -37,7 +37,10 @@
         var id=String(block.id||record.id+"-"+index);
         var sourcePath=String(block.sourcePath||"");
         if(sourcePath)visiblePaths[sourcePath]=true;
-        if(block.visible===false && root.RABBITASTRO_ADMIN_MODE!==true){
+        var adminView=root.RABBITASTRO_ADMIN_MODE===true;
+        var displayOn=["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both";
+        var targetMatches=displayOn==="both"||(adminView&&displayOn==="admin")||(!adminView&&displayOn==="main");
+        if(!targetMatches||(block.visible===false&&!adminView)){
           if(!hidden.some(function(item){return item.id===id;}))hidden.push({id:id,sourcePath:sourcePath,content:String(block.content||"")});
           return;
         }
