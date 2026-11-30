@@ -31,7 +31,12 @@ module.exports = async function handler(req, res) {
       }));
     res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    return res.status(200).json({ ok: true, runtime: { Predictions: predictions } });
+    const customDisciplines = (runtime.Engines || []).filter((engine) =>
+      String(engine.id || "").indexOf("custom-") === 0 &&
+      engine.status === "published" &&
+      engine.data && engine.data.kind === "custom-discipline"
+    );
+    return res.status(200).json({ ok: true, runtime: { Predictions: predictions, CustomDisciplines: customDisciplines } });
   } catch (error) {
     if (error.message === "GITHUB_TOKEN_NOT_CONFIGURED") {
       return res.status(503).json({ ok: false, code: error.message, message: "Prediction repository is not configured" });
