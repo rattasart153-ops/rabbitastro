@@ -284,10 +284,10 @@
       <section id="predictionManagerPanel" class="prediction-manager" hidden>
         <div class="page-heading">
           <div><p class="eyebrow">RABBITASTRO · CENTRAL REPOSITORY</p><h2>คลังคำทำนายส่วนกลาง</h2>
-          <p class="muted">เลือกชุดคำทำนายทางด้านบน แล้วเลือกรายการที่ต้องการแก้ไข ระบบจะแสดงเฉพาะส่วนข้อความที่เกี่ยวข้องให้แก้ได้โดยตรง</p></div>
+          <p class="muted">เลือก Engine และหมวดคำทำนาย แล้วแตะรายการที่ต้องการแก้ไข</p></div>
         </div>
         <div class="prediction-toolbar">
-          <label>เลือกระบบคำทำนาย
+          <label>1. เลือก Engine
             <select id="predictionEngineFilter">
               <option value="">ทุกระบบคำทำนาย</option>
               <option value="engine1">ดวงบุคคล</option>
@@ -296,7 +296,7 @@
               <option value="engine4">ไพ่ทาโรต์และรูน</option>
             </select>
           </label>
-          <label>เลือกประเภทข้อมูล
+          <label>2. เลือกหมวดคำทำนาย
             <select id="predictionCollection">
               <optgroup label="แก้ไขข้อความคำทำนาย">
                 <option value="Predictions">พื้นดวง · Matrix Destiny · เทพประจำตัว</option>
@@ -308,22 +308,22 @@
           </label>
         </div>
         <div id="predictionSetup" class="prediction-notice">
-          <strong>คลังคำทำนายของ Rabbitastro</strong>
-          <p>เลือกคำทำนายที่ต้องการทางด้านบน จากนั้นเลือกชื่อรายการทางซ้ายเพื่อเริ่มแก้ไข ข้อมูลจะถูกเก็บเป็นฉบับร่างก่อนเผยแพร่</p>
+          <strong>เริ่มแก้ไขคำทำนาย</strong>
+          <p>เลือก Engine และหมวดคำทำนาย จากนั้นเลือกรายการที่ต้องการแก้ไข</p>
           <button type="button" id="predictionInitialize" class="primary">โหลดคลังคำทำนาย</button>
         </div>
         <p id="predictionMessage" class="message" role="status" aria-live="polite"></p>
         <div class="prediction-workspace">
           <div class="prediction-records">
-            <div class="prediction-records-heading"><strong>เลือกรายการคำทำนาย</strong><span id="predictionCount" class="muted">0 รายการ</span></div>
+            <div class="prediction-records-heading"><strong>รายการคำทำนาย</strong><span id="predictionCount" class="muted">0 รายการ</span></div>
             <div id="predictionRecordList" class="prediction-record-list"></div>
           </div>
           <div class="prediction-editor">
-            <div class="prediction-records-heading"><strong id="predictionEditorTitle">รายละเอียดคำทำนาย</strong><span class="muted">แก้ไขเฉพาะข้อความ</span></div>
-            <p class="muted">เลือกช่องคำทำนายที่ต้องการ แล้วแก้ไขข้อความในช่องนั้นได้ทันที</p>
+            <div class="prediction-records-heading"><strong id="predictionEditorTitle">เลือกคำทำนายที่ต้องการแก้ไข</strong></div>
+            <p class="muted editor-simple-hint">แก้ไขข้อความในช่องด้านล่างได้เลย</p>
             <input id="predictionRecordId" type="hidden">
             <div class="prediction-fields">
-              <p class="muted prediction-help">แก้ไขได้ด้วยข้อความธรรมดาเท่านั้น ระบบจะเก็บรหัส เงื่อนไข สูตรคำนวณ และข้อมูลเชื่อมโยงไว้เบื้องหลังโดยอัตโนมัติ</p>
+              
               <input id="predictionEngineField" type="hidden" value="engine1">
               <label>ชื่อรายการในคลัง <input id="predictionNameField" maxlength="200" placeholder="พิมพ์ชื่อที่ช่วยให้ค้นหารายการนี้ได้ง่าย"></label>
               <input id="predictionParentField" type="hidden">
@@ -340,11 +340,11 @@
                 <p class="muted">เพิ่มหรือลบกล่องคำทำนายได้ กำหนดได้ว่าแต่ละกล่องจะแสดงในหน้า Main หรือ Admin และเลือกซ่อนเฉพาะบางกล่องได้</p>
                 <div id="predictionRenderBlocks" class="render-block-list"></div>
               </section>
-              <section class="prediction-weather-manager">
-                <div class="render-block-manager-heading"><strong>ข้อความเสริมตามสภาวะใจ</strong></div>
-                <p class="muted">กำหนดข้อความเพิ่มเติมสำหรับบรรยากาศในใจแต่ละแบบ ข้อความจะแสดงประกอบคำทำนายเมื่อผู้ใช้เลือกสภาวะใจที่ตรงกัน เว้นว่างได้หากไม่ต้องการข้อความเสริม</p>
+              <details class="prediction-weather-manager">
+                <summary><strong>ข้อความเสริมตามสภาวะใจ</strong><span class="muted">เปิดเมื่อต้องการแก้ไขข้อความเพิ่มเติม</span></summary>
+                <p class="muted">ข้อความส่วนนี้จะแสดงประกอบคำทำนายตามสภาวะใจที่ผู้ใช้งานเลือก</p>
                 <div id="predictionEmotionalWeather" class="prediction-weather-list"></div>
-              </section>
+              </details>
             </div>
             <div class="prediction-editor-actions">
               <button type="button" id="predictionBackToLibrary" class="secondary">กลับไปเลือกรายการ</button>
@@ -353,7 +353,7 @@
               <button type="button" id="predictionPublish" class="primary" disabled hidden>เผยแพร่</button>
               <button type="button" id="predictionCancel" class="secondary" disabled hidden>ยกเลิกการแก้ไข</button>
             </div>
-            <p class="muted prediction-help">บันทึกแบบร่างเพื่อเก็บการแก้ไขไว้ก่อน หรือเผยแพร่เมื่อตรวจข้อความเรียบร้อยแล้ว หากไม่ต้องการเก็บการเปลี่ยนแปลง ให้กดยกเลิกการแก้ไข</p>
+            <p class="muted prediction-help">บันทึกแบบร่างเพื่อเก็บไว้ก่อน หรือเผยแพร่เมื่อนำข้อความไปตรวจเรียบร้อยแล้ว</p>
           </div>
         </div>
       </section>
