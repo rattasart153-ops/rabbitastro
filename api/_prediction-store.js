@@ -446,6 +446,7 @@ async function publish(collection, id, actor) {
   const target = current.records[index];
   // Archived records are retained for history/audit and must never be republished.
   if (target.status === "archived") throw new Error("ARCHIVED_RECORD_CANNOT_PUBLISH");
+  if (collection === "Engines" && String(target.id || "").indexOf("custom-") === 0) validateRecord(collection, target);
   if (collection === "Rules" || collection === "Mappings") {
     const data = target.data || {};
     const isAgeCycleProfile = collection === "Rules" &&
