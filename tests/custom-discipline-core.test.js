@@ -45,6 +45,11 @@ test("validates a complete discipline definition", () => {
     formula:"name + 1",
     rules:[{operator:"gte",value:0,content:"คำทำนาย"}]
   }), /ไม่พบตัวแปร/);
+  assert.throws(() => core.validateDefinition({
+    inputs:[{key:"choice",label:"ตัวเลือก",type:"select",options:["yes"]}],
+    formula:"choice + 1",
+    rules:[{operator:"gte",value:0,content:"คำทำนาย"}]
+  }), /ตัวเลือกต้อง/);
 });
 
 test("server-side store validates custom discipline records and draft definitions", () => {
