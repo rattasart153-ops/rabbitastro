@@ -99,8 +99,56 @@
       return {operator:get("operator"),value:Number(get("value")),max:get("max")===""?undefined:Number(get("max")),priority:Number(get("priority")||100),title:get("title"),content:get("content")};
     });
   }
+  function collectDisplay() {
+    return {
+      showScore:$("customShowScore").checked,
+      showResultTitle:$("customShowResultTitle").checked,
+      showContent:$("customShowContent").checked,
+      showIcon:$("customShowIcon").checked,
+      showDescription:$("customShowDescription").checked,
+      showCategory:$("customShowCategory").checked,
+      layout:$("customResultLayout").value
+    };
+  }
+  function applyDisplay(display) {
+    display=display||{};
+    $("customShowScore").checked=display.showScore!==false;
+    $("customShowResultTitle").checked=display.showResultTitle!==false;
+    $("customShowContent").checked=display.showContent!==false;
+    $("customShowIcon").checked=display.showIcon!==false;
+    $("customShowDescription").checked=display.showDescription!==false;
+    $("customShowCategory").checked=display.showCategory===true;
+    $("customResultLayout").value=["card","compact","minimal"].indexOf(display.layout)>=0?display.layout:"card";
+  }
   function definition() {
-    return {kind:"custom-discipline",inputs:collectInputs(),formula:$("customFormula").value.trim(),rules:collectRules()};
+    return {kind:"custom-discipline",inputs:collectInputs(),formula:$("customFormula").value.trim(),rules:collectRules(),display:collectDisplay()};
+  }
+  function renderConfiguredResult(host, rec, match, score) {
+    host.textContent="";
+    var def=rec.data||{}, display=def.display||{};
+    host.className="custom-preview-result custom-result-layout-"+(display.layout||"card");
+    if(display.showIcon!==false) {
+      var icon=document.createElement("span");icon.className="custom-result-icon";icon.textContent=def.icon||"🔮";host.appendChild(icon);
+    }
+    if(display.showCategory===true&&def.category) {
+      var category=document.createElement("div");category.className="custom-result-category";category.textContent=def.category;host.appendChild(category);
+    }
+    if(display.showDescription!==false&&rec.description) {
+      var description=document.createElement("p");description.className="custom-result-description";description.textContent=rec.description;host.appendChild(description);
+    }
+    if(display.showScore!==false) {
+      var scoreNode=document.createElement("p");scoreNode.className="custom-result-score";scoreNode.textContent="คะแนนคำนวณ: "+score;host.appendChild(scoreNode);
+    }
+    if(match) {
+      if(display.showResultTitle!==false) {
+        var title=document.createElement("h3");title.className="custom-discipline-result-title";title.textContent=match.title||"คำทำนาย";host.appendChild(title);
+      }
+      if(display.showContent!==false) {
+        var content=document.createElement("p");content.className="custom-discipline-result-content";content.textContent=match.content||"";host.appendChild(content);
+      }
+    } else {
+      var empty=document.createElement("p");empty.textContent="ข้อมูลที่กรอกยังไม่ตรงกับเงื่อนไขคำทำนายที่กำหนดไว้";host.appendChild(empty);
+    }
   }
   function record() {
     var slug=slugify($("customSlug").value);
@@ -116,7 +164,7 @@
   function resetEditor() {
     selected=null;inputs=[];rules=[];previewPassed=false;$("customHide").hidden=true;
     $("customSlug").disabled=false;
-    ["customSlug","customTitle","customDescription","customCategory"].forEach(function(id){$(id).value="";});$("customFormula").value="birth_day * 3 + birth_month";$("customIcon").value="🔮";
+    ["customSlug","customTitle","customDescription","customCategory"].forEach(function(id){$(id).value="";});$("customFormula").value="birth_day * 3 + birth_month";$("customIcon").value="🔮";applyDisplay({});
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     createInputRow({key:"birth_day",label:"วันเกิด",type:"number",required:true});
@@ -133,7 +181,7 @@
     $("customSlug").disabled=true;
     $("customTitle").value=item.title||"";
     $("customDescription").value=item.description||"";
-    $("customIcon").value=editorData.icon||d.icon||"🔮";$("customCategory").value=editorData.category||d.category||"";
+    $("customIcon").value=editorData.icon||d.icon||"🔮";$("customCategory").value=editorData.category||d.category||"";applyDisplay(editorData.display||d.display||{});
     $("customFormula").value=editorData.formula||"";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     (editorData.inputs||[]).forEach(createInputRow);(editorData.rules||[]).forEach(createRuleRow);
@@ -194,7 +242,7 @@
       });
       var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
       previewPassed=!!match;
-      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย")+"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ — ปรับเงื่อนไขก่อนเผยแพร่");
+      renderConfiguredResult($("customPreviewResult"),rec,match,score);
     }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
   }
   async function save(publish) {
@@ -237,6 +285,7 @@
     }catch(error){message(error.message,true);}
   });
   $("customFormula").addEventListener("input",invalidatePreview);
+  ["customShowScore","customShowResultTitle","customShowContent","customShowIcon","customShowDescription","customShowCategory","customResultLayout"].forEach(function(id){$(id).addEventListener("change",function(){invalidatePreview();});});
   $("customCancel").addEventListener("click",function(){if(selected)selectRecord(selected);else{$("customEditorForm").hidden=true;$("customEmptyState").hidden=false;}});
   $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";invalidatePreview();});
   panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;invalidatePreview();});});
