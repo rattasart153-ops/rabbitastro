@@ -85,6 +85,9 @@
       skipButton.setAttribute('aria-pressed', selectedWeather ? 'false' : 'true');
     }
     clearPreviousPresentation();
+    if(typeof window.RABBITASTRO_APPLY_EMOTIONAL_WEATHER_TO_PREDICTIONS==="function"){
+      window.RABBITASTRO_APPLY_EMOTIONAL_WEATHER_TO_PREDICTIONS();
+    }
   }
 
   function initWeatherCheckin() {
