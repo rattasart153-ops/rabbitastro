@@ -7,13 +7,6 @@
   var selectedRecord = null;
   var records = [];
   var editing = false;
-  var emotionalWeatherDraft = {};
-  var weatherModes = [
-    {id:"clear_sky",label:"☀️ วันที่ใจโปร่ง",hint:"วันที่ใจเปิดรับโอกาส"},
-    {id:"light_rain",label:"🌧️ วันที่ใจเหนื่อย",hint:"วันที่ต้องการพักและความอ่อนโยน"},
-    {id:"stormy",label:"⛈️ วันที่ใจวุ่นวาย",hint:"วันที่มีแรงกดดันหรือสับสน"},
-    {id:"foggy",label:"🌫️ วันที่ใจไม่ชัดเจน",hint:"วันที่ยังมองทิศทางไม่ออก"}
-  ];
   var fields = ["predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField"];
 
   function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
@@ -354,34 +347,6 @@
       input.addEventListener("input",function(){block.content=input.value;});
       label.append(heading,input); card.appendChild(label); host.appendChild(card);
     });
-    $("predictionAddRenderBlock").hidden=true;
-    $("predictionAddRenderBlock").disabled=true;
-  }
-  function renderEmotionalWeatherEditor(value) {
-    var host=$("predictionEmotionalWeather");
-    if(!host)return;
-    emotionalWeatherDraft=JSON.parse(JSON.stringify(value&&typeof value==="object"?value:{}));
-    host.textContent="";
-    weatherModes.forEach(function(mode){
-      var card=document.createElement("section");card.className="prediction-weather-card";
-      var heading=document.createElement("strong");heading.textContent=mode.label;
-      var hint=document.createElement("p");hint.className="muted";hint.textContent=mode.hint+" · ข้อความนี้จะประกอบคำทำนายรายการนี้โดยเฉพาะ";
-      var input=document.createElement("textarea");input.rows=3;input.maxLength=5000;input.placeholder="เขียนมุมมองหรือคำแนะนำที่เหมาะกับสภาวะใจนี้ (เว้นว่างได้)";
-      var current=emotionalWeatherDraft[mode.id];
-      input.value=typeof current==="string"?current:(current&&current.content)||"";
-      input.disabled=!editing;
-      input.addEventListener("input",function(){emotionalWeatherDraft[mode.id]=input.value;});
-      card.append(heading,hint,input);host.appendChild(card);
-    });
-  }
-  function readEmotionalWeather() {
-    var result={};
-    weatherModes.forEach(function(mode){
-      var raw=emotionalWeatherDraft[mode.id];
-      var item=String(typeof raw==="string"?raw:(raw&&typeof raw.content==="string"?raw.content:"")).trim();
-      if(item)result[mode.id]=item;
-    });
-    return result;
   }
   function setPayloadPath(target,path,value,sourceType) {
     if(!path)return;
@@ -451,7 +416,7 @@
     // Full Admin edits only human-readable text and Render blocks.
     var data = editorDataForRecord(selectedRecord);
     var legacyContent = selectedRecord.content ? parseLegacyObject(selectedRecord.content) : null;
-    if(legacyContent && typeof legacyContent === "object" && selectedRecord.parentId !== "RHD_HABITS") data.__recordContentObject = legacyContent;
+    if(legacyContent && typeof legacyContent === "object" && selectedRecord.parentId !== "RHD_HABITS") data.__recordContentObject = data.payload && typeof data.payload === "object" ? data.payload : legacyContent;
     var record = Object.assign({}, selectedRecord, {
       id: selectedId,
       engineId: selectedRecord.engineId,
