@@ -22,3 +22,25 @@
 .prediction-fields>label[hidden]{display:none!important}
 .prediction-toolbar label{font-size:13px;font-weight:700}
 .prediction-weather-manager>p{line-height:1.65}
+
+
+/* Engine-specific prediction editor context */
+.render-block-engine-intro {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid #e7d7c2;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fffaf2, #f8f1e8);
+}
+.render-block-engine-intro strong {
+  display: block;
+  color: #5a4030;
+  font-size: 0.98rem;
+  margin-bottom: 5px;
+}
+.render-block-engine-intro p {
+  margin: 0;
+  color: #78695d;
+  line-height: 1.55;
+  font-size: 0.88rem;
+}
