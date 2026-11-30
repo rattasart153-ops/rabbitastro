@@ -291,7 +291,7 @@
   }
   function editorDataForRecord(record) {
     var data=Object.assign({},record&&record.data||{});
-    var parseable=["BASE_DEEP","ASC_DEEP","ASC_INNER","ASC_FACE","NAME_PREDICTIONS","RABBIT_EXTRA_DEEP"];
+    var parseable=["BASE_DEEP","ASC_DEEP","ASC_INNER","ASC_FACE","NAME_PREDICTIONS","RABBIT_EXTRA_DEEP","RHD_HABITS"];
     if(!data.payload&&record&&record.engineId==="engine1"&&parseable.indexOf(record.parentId)>=0){
       var parsed=parseLegacyObject(record.content);
       if(parsed)data.payload=parsed;
@@ -303,10 +303,11 @@
     var blocks=[];
     // RHD_HABITS is the one approved exception: its structured behavior definitions
     // are consumed by the Rabbit Habit Design prediction renderer.
-    var allowMachineCode=!!(record&&record.engineId==="engine1"&&record.parentId==="RHD_HABITS");
+    var allowMachineCode=false;
     // Always expose all data leaves as plain text fields. Saved render settings only decorate them.
     if(data.payload&&typeof data.payload==="object") {
       flattenPayload(data.payload,"",blocks,allowMachineCode);
+      if(record&&record.engineId==="engine1"&&record.parentId==="RHD_HABITS") blocks=blocks.filter(function(block){return ["code","en"].indexOf(block.sourcePath)<0;});
       Object.keys(data).forEach(function(key){
         if(key==="payload"||key==="renderBlocks")return;
         flattenPayload(data[key],"data."+key,blocks,allowMachineCode);
@@ -474,7 +475,7 @@
     // Full Admin edits only human-readable text and Render blocks.
     var data = editorDataForRecord(selectedRecord);
     var legacyContent = selectedRecord.content ? parseLegacyObject(selectedRecord.content) : null;
-    if(legacyContent && typeof legacyContent === "object") data.__recordContentObject = legacyContent;
+    if(legacyContent && typeof legacyContent === "object" && selectedRecord.parentId !== "RHD_HABITS") data.__recordContentObject = legacyContent;
     var record = Object.assign({}, selectedRecord, {
       id: selectedId,
       engineId: selectedRecord.engineId,
