@@ -79,3 +79,15 @@ The `Variables`, `Rules`, and `Mappings` collections remain empty as independent
 - No formulas or legacy source files were modified.
 - No changes were made to `main`, `Admin`, or production.
 - This is a content centralization and source-parity check, not approval to publish or switch the runtime to the JSON repository.
+
+
+## Current website source sync — 2026-11-30
+
+- Source branch: `main` at commit `6ccdbc8f7bac38c910353718f42a3cf05be847a7`.
+- Destination: `test-matrix-of-destiny-rhd` only.
+- Compared all top-level static data objects in `assets/js/02-horakratai-engine.js` between the current main source and the test branch. Only three authored prediction objects had changed: `ASC_DEEP`, `RABBIT_DEEP`, and `RHD_HABITS`.
+- Synced 11 changed Engine 1 records into `data/predictions/predictions.json`: `ASC_DEEP.1`, `RABBITS.1 + RABBIT_DEEP.1`, and `RHD_HABITS.1–9`.
+- Preserved the paired `RHD_SELF_QUESTIONS` prompts and existing `deepReading` fields when updating the nine RHD records.
+- Created a history snapshot for each changed record and incremented its version. All 11 records remain `draft`; no content was published.
+- The other static prediction objects compared unchanged. Engine 2, Engine 3, and Engine 4 data files were not modified in this sync.
+- Verification after save: JSON parsed successfully; 11 target records re-read; all remain Draft and have a prior-version history snapshot; total records in `predictions.json` remains 162.
