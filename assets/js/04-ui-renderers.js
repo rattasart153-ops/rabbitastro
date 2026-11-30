@@ -2,9 +2,65 @@
 document.addEventListener("DOMContentLoaded", function () {
   var Engine = window.Horakratai;
   var resultsBox = document.getElementById("results");
+  // ตัวแปรพฤติกรรมกระต่ายเป็นตัวแปรกลาง ใช้ร่วมกันได้กับคำทำนายของ Engine 1-4
+  // คงสูตรเดิม: {1} ใช้ baseCode จาก calcPerson(feature:'base'), {2} ใช้ calcDailyElement ตามวันที่ไทย
+  function applyRabbitBehaviorTokensToResults() {
+    if (!resultsBox || !Engine || !Engine.RABBITS || typeof Engine.calcPerson !== 'function' || typeof Engine.calcDailyElement !== 'function') return;
+    var birth = {};
+    try {
+      var shared = typeof readSharedInputs === 'function' ? readSharedInputs() : {};
+      birth = Engine.calcPerson({
+        feature: 'base',
+        fName: shared.fName || '', fLast: shared.fLast || '',
+        bDay: shared.bDay, bMonth: shared.bMonth, bYear: shared.bYear,
+        bHour: shared.bHour, bMin: shared.bMin,
+        noBirthTime: !!shared.noBirthTime
+      }) || {};
+    } catch (birthError) {
+      console.warn('Birth rabbit token calculation unavailable.', birthError);
+      return;
+    }
+    var birthNumber = parseInt(birth.baseCode, 10);
+    if (!isFinite(birthNumber) || birthNumber < 1 || birthNumber > 9) birthNumber = 9;
+    var now = new Date();
+    var parts = {};
+    try {
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now).forEach(function(part) {
+        if (part.type !== 'literal') parts[part.type] = part.value;
+      });
+    } catch (dateError) {}
+    var dailyDate = parts.year && parts.month && parts.day
+      ? new Date(Number(parts.year), Number(parts.month) - 1, Number(parts.day))
+      : now;
+    var daily = Engine.calcDailyElement(dailyDate) || {};
+    var dailyNumber = parseInt(daily.finalNum, 10);
+    if (!isFinite(dailyNumber) || dailyNumber < 1 || dailyNumber > 9) dailyNumber = 9;
+    var birthRabbit = Engine.RABBITS[birthNumber] || {};
+    var dailyRabbit = Engine.RABBITS[dailyNumber] || {};
+    var birthText = [birthRabbit.name, birthRabbit.desc].filter(Boolean).join(' — ');
+    var dailyText = [dailyRabbit.name, dailyRabbit.desc].filter(Boolean).join(' — ');
+    if (!birthText && !dailyText) return;
+
+    function replaceTextNodes(node) {
+      Array.prototype.slice.call(node.childNodes || []).forEach(function(child) {
+        if (child.nodeType === 3) {
+          child.nodeValue = child.nodeValue
+            .replace(/\\{1\\}/g, birthText)
+            .replace(/\\{2\\}/g, dailyText);
+        } else if (child.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(child.tagName)) {
+          replaceTextNodes(child);
+        }
+      });
+    }
+    replaceTextNodes(resultsBox);
+  }
+
   function applyManagedRenderBlocks() {
+    if (!resultsBox) return;
     var adapter=window.RABBITASTRO_PREDICTION_ADAPTER;
-    if(!resultsBox||!adapter||typeof adapter.getActiveRenderBlocks!=="function")return;
+    if(adapter && typeof adapter.getActiveRenderBlocks==="function") {
     var blocks=adapter.getActiveRenderBlocks();
     var hidden=typeof adapter.getHiddenRenderBlocks==="function"?adapter.getHiddenRenderBlocks():[];
     var selectors=".pred-section-item,.answer-box,.pred-block,.mth,.role-box,.god-detail-box,.dd-box";
@@ -47,6 +103,9 @@ document.addEventListener("DOMContentLoaded", function () {
     window.RABBITASTRO_ACTIVE_RENDER_BLOCKS=[];
     window.RABBITASTRO_HIDDEN_RENDER_BLOCKS=[];
     applyPredictionEmotionalWeather();
+    }
+    // ทำหลังจากแทรกคำทำนายจากคลังกลางแล้ว เพื่อให้ครอบคลุมข้อความทุก Engine
+    applyRabbitBehaviorTokensToResults();
   }
 
   function applyPredictionEmotionalWeather() {
