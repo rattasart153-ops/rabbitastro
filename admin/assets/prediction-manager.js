@@ -128,6 +128,43 @@
     offerings:"รายการของที่ใช้ในการบูชา",bestDay:"วันที่แนะนำสำหรับการบูชา",bestTime:"ช่วงเวลาที่แนะนำสำหรับการบูชา",after:"แนวทางปฏิบัติหลังการบูชา",luckyColor:"สีที่เกี่ยวข้องกับคำทำนาย",warning:"ข้อควรระวังที่ผู้อ่านควรรู้",
     hiddenBelief:"ความเชื่อเดิมที่อาจมีอิทธิพลต่อการตัดสินใจ",hiddenNeed:"ความต้องการภายในที่อาจยังไม่ได้รับการตอบสนอง",subconsciousPattern:"รูปแบบความคิดหรือพฤติกรรมที่เกิดซ้ำ",reflectionPrompt:"คำถามให้ผู้อ่านกลับไปสำรวจตัวเอง",integrationGuidance:"แนวทางนำสิ่งที่ค้นพบไปปรับใช้"
   };
+  // Engine-specific editor vocabulary: keep the visible fields aligned with the kind of reading.
+  var engineEditorProfiles = {
+    engine1: {
+      name:"ดวงบุคคล", intro:"แก้ไขเนื้อหาพื้นดวง ลัคนา Matrix Destiny และคำอ่านเชิงลึก โดยแยกตามส่วนที่แสดงจริง",
+      parents:{
+        BASE_DEEP:"พื้นดวงกำเนิด",ASC_DEEP:"คำอ่านลัคนา",ASC_INNER:"โลกภายในของลัคนา",ASC_FACE:"ภาพที่ผู้อื่นมองเห็น",
+        NAME_PREDICTIONS:"คำทำนายจากชื่อ",RABBITS:"รหัสกระต่าย",RHD_HABITS:"รูปแบบพฤติกรรม RHD",
+        MATRIX_ARCANA:"Matrix Destiny · คำอ่านจิตใต้สำนึก",RABBIT_EXTRA_DEEP:"คำอ่าน RHD เชิงลึก",
+        FEATURE_DEEP_GUIDE:"แนวทางอ่านดวงเชิงลึก",SPECIFIC_PREDICTIONS_DETAILED:"คำทำนายแยกตามเรื่อง",
+        TOPIC_PRED:"คำทำนายตามหัวข้อ",PRED_DEEP:"รายละเอียดคำทำนายเชิงลึก"
+      },
+      fields:{core:"แก่นพื้นดวง",theme:"ธีมหลักของลัคนา",drive:"แรงขับภายใน",whisper:"เสียงลึก ๆ ในใจ",fear:"ความกลัวที่ซ่อนอยู่",need:"ความต้องการภายใน",when:"จังหวะที่พลังนี้แสดงออก",impression:"ภาพที่คนอื่นมองเห็น",magnet:"เสน่ห์ที่ดึงดูดผู้คน",misread:"สิ่งที่คนอื่นอาจเข้าใจผิด",hidden:"ศักยภาพที่ซ่อนอยู่",desc:"คำอธิบายตัวตน",rabbitNumber:"รหัสกระต่าย",arcana:"หมายเลขอาร์คานา",arcanaName:"ชื่ออาร์คานา",subconsciousPattern:"รูปแบบจิตใต้สำนึก",hiddenBelief:"ความเชื่อที่ซ่อนอยู่",hiddenNeed:"ความต้องการที่ซ่อนอยู่",gift:"พรสวรรค์ภายใน",reflectionPrompt:"คำถามสำรวจจิตใจ",integrationGuidance:"แนวทางนำไปใช้"}
+    },
+    engine2: {
+      name:"เทพประจำตัว", intro:"แก้ไขข้อมูลองค์เทพ เหตุผลที่เชื่อมโยงกับเจ้าชะตา และแนวทางการบูชา",
+      parents:{GOD_DATA:"องค์เทพประจำตัว"},
+      fields:{rabbitNumber:"รหัสกระต่ายที่เชื่อมโยง",godInfo:"ข้อมูลองค์เทพ",godRitual:"คำแนะนำการบูชา",name:"ชื่อองค์เทพ",type:"สายความเชื่อขององค์เทพ",bless:"พรและสิ่งที่ช่วยส่งเสริม",mantra:"บทสวดบูชา",why:"เหตุผลที่องค์เทพเชื่อมโยงกับคุณ",bestDay:"วันที่เหมาะแก่การบูชา",bestTime:"เวลาที่เหมาะแก่การบูชา",offerings:"ของที่ใช้ในการบูชา",chantCount:"จำนวนครั้งและระยะเวลาในการสวด",chantMeaning:"ความหมายของบทสวด",ritual:"ขั้นตอนการบูชา",after:"สิ่งที่ควรทำหลังการบูชา",luckyColor:"สีที่ช่วยเสริมพลัง",warning:"ข้อควรระวังในการบูชา"}
+    },
+    engine3: {
+      name:"โอเรกุรัม", intro:"แก้ไขคำถามและคำทำนายแยกตามระดับผลลัพธ์ พร้อมคำอ่านเสริมที่เกี่ยวข้องกับคำถามนี้",
+      parents:{OREGURAM_QUESTIONS:"คำถามและคำทำนายโอเรกุรัม",OREGURAM_ADMIN_REPLACEMENTS:"คำถามเชิงลึก",OREGU_DEEP:"คำอ่านโอเรกุรัมเชิงลึก",OREGU_ARCH_DEEP:"คำอ่านเชิงลึกตามรหัส",OREGU_EASY:"คำอธิบายภาษาง่าย",OREGURAM_SYMBOLS:"ความหมายสัญลักษณ์",OREGU_BUCKET:"กลุ่มผลลัพธ์",OREGU_BUCKET_LABEL:"ชื่อระดับผลลัพธ์",OREGU_ARCHETYPE:"ลักษณะพลังของผลลัพธ์",OREGU_ADVICE:"คำแนะนำตามผลลัพธ์",SPECIFIC_PREDICTIONS_DETAILED:"คำทำนายแยกตามเรื่อง",SHORT_CATEGORIES:"หมวดหมู่คำถาม"},
+      fields:{text:"ข้อความคำถามที่ผู้ใช้เลือก",topic:"หัวข้อของคำถาม",cat:"หมวดหมู่คำถาม",good:"คำทำนายเมื่อผลออกมาดี",mid:"คำทำนายเมื่อผลอยู่ระดับกลาง",warn:"คำทำนายเมื่อมีเรื่องท้าทาย",specialFeature:"ข้อความเสริมของคำถาม",selfDepth:"คำอ่านเชิงลึกด้านจิตใจ",easy:"คำอธิบายแบบเข้าใจง่าย",next3:"แนวทางลงมือทำ 3 ขั้น",symbol:"ความหมายของสัญลักษณ์",bucket:"กลุ่มของผลลัพธ์",label:"ชื่อระดับผลลัพธ์",title:"หัวข้อคำทำนาย",detail:"รายละเอียดคำทำนาย",advice:"คำแนะนำจากผลลัพธ์",focus:"ประเด็นที่ควรให้ความสำคัญ",timing:"ช่วงเวลาที่เกี่ยวข้อง",action:"สิ่งที่แนะนำให้ลงมือทำ",caution:"ข้อควรระวัง",sign:"สัญญาณที่ควรสังเกต",lucky:"สิ่งที่ช่วยส่งเสริม",chant:"บทสวดหรือข้อความเสริม",deepen:"คำอ่านเพิ่มเติม",timeline:"ลำดับช่วงเวลา",boost:"สิ่งที่ช่วยเสริมพลัง",avoid:"สิ่งที่ควรหลีกเลี่ยง",goodBoost:"วิธีต่อยอดผลลัพธ์ที่ดี",midBoost:"แนวทางเมื่อสถานการณ์ทั่วไป",warnFix:"วิธีรับมือเมื่อมีเรื่องท้าทาย"}
+    },
+    engine4: {
+      name:"ไพ่ทาโรต์และรูน", intro:"แก้ไขความหมายไพ่ คำสะท้อนจากไพ่ ความหมายรูน และคำแนะนำจากคริสตัล",
+      parents:{TAROT_MAJOR:"ไพ่ Major Arcana",TAROT_MINOR:"ไพ่ Minor Arcana",TAROT_SELF_REFLECTION:"คำสะท้อนจากไพ่ทาโรต์",TAROT_SUIT_SELF:"คำสะท้อนตามชุดไพ่",TAROT_RANK_SELF:"คำสะท้อนตามลำดับไพ่",RUNE_DATA:"ความหมายรูน",RUNE_SELF_REFLECTION:"คำสะท้อนจากรูน",CRYSTAL_DATA:"คำแนะนำจากคริสตัล"},
+      fields:{number:"หมายเลขไพ่หรือสัญลักษณ์",group:"กลุ่มไพ่",name:"ชื่อไพ่หรือรูน",thai:"ชื่อภาษาไทย",suit:"ชุดไพ่",thaiSuit:"ชื่อชุดไพ่ภาษาไทย",rank:"ลำดับไพ่",meaning:"ความหมายของไพ่หรือรูน",reflection:"คำสะท้อนใจจากไพ่หรือรูน",advice:"คำแนะนำจากรูน",symbol:"สัญลักษณ์รูน",healing:"พลังด้านการเยียวยาของคริสตัล",support:"สิ่งที่คริสตัลช่วยสนับสนุน"}
+    }
+  };
+  function activeEditorProfile() {
+    var engine=selectedRecord&&selectedRecord.engineId||$("predictionEngineField").value||"engine1";
+    return engineEditorProfiles[engine]||engineEditorProfiles.engine1;
+  }
+  function activeParentLabel() {
+    var profile=activeEditorProfile(), parent=selectedRecord&&selectedRecord.parentId||"";
+    return profile.parents[parent]||profile.name;
+  }
   function labelForPath(path) {
     var parts=String(path||"").split(".");
     var key=parts[parts.length-1];
