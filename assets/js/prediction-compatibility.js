@@ -31,6 +31,7 @@
       var active = Array.isArray(root.RABBITASTRO_ACTIVE_RENDER_BLOCKS) ? root.RABBITASTRO_ACTIVE_RENDER_BLOCKS : [];
       var hidden = Array.isArray(root.RABBITASTRO_HIDDEN_RENDER_BLOCKS) ? root.RABBITASTRO_HIDDEN_RENDER_BLOCKS : [];
       var visiblePaths = {};
+      var weatherAttached = false;
       blocks.forEach(function (block,index) {
         function safeColor(value,fallback) { return /^#[0-9a-f]{6}$/i.test(value||"") ? value : fallback; }
         var id=String(block.id||record.id+"-"+index);
@@ -41,7 +42,9 @@
           return;
         }
         if(active.some(function(item){return item.id===id;}))return;
-        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,visible:block.visible!==false,engineId:record.engineId,emotionalWeather:index===0&&record.data.emotionalWeather&&typeof record.data.emotionalWeather==="object"?record.data.emotionalWeather:null});
+        var weatherConfig=!weatherAttached&&record.data.emotionalWeather&&typeof record.data.emotionalWeather==="object"?record.data.emotionalWeather:null;
+        if(weatherConfig)weatherAttached=true;
+        active.push({id:id,sourcePath:sourcePath,title:String(block.title||""),content:String(block.content||""),background:safeColor(block.background,"#fffaf0"),textColor:safeColor(block.textColor,"#3b3028"),borderColor:safeColor(block.borderColor,"#ead7bd"),styleCustomized:block.styleCustomized===true,visible:block.visible!==false,engineId:record.engineId,emotionalWeather:weatherConfig});
       });
       var allFields=[];
       collectRenderFields(record.data.payload,"",allFields);
