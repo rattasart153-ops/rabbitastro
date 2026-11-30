@@ -168,6 +168,8 @@
   function labelForPath(path) {
     var parts=String(path||"").split(".");
     var key=parts[parts.length-1];
+    var profile=activeEditorProfile();
+    if(profile.fields&&profile.fields[key])return profile.fields[key];
     var parent=parts.length>1?parts[parts.length-2]:"";
     var full=String(path||"");
     var specific={
@@ -184,6 +186,9 @@
   }
   function hintForPath(path) {
     var full=String(path||"");
+    var profile=activeEditorProfile();
+    var keyForProfile=full.split(".").pop();
+    if(profile.fields&&profile.fields[keyForProfile])return "ข้อความส่วน \""+profile.fields[keyForProfile]+"\" ที่ใช้ใน "+profile.name+" สามารถแก้ไขได้ที่นี่";
     var specific={
       "godInfo.name":"ชื่อองค์เทพที่แสดงในคำทำนาย","godInfo.type":"บอกสายความเชื่อหรือประเภทขององค์เทพ","godInfo.bless":"พรหรือด้านชีวิตที่องค์เทพช่วยส่งเสริม","godInfo.advice":"คำแนะนำเกี่ยวกับการบูชาหรือการขอพร","godInfo.mantra":"บทสวดที่แสดงให้ผู้อ่าน",
       "godRitual.why":"อธิบายความเชื่อมโยงระหว่างองค์เทพกับคำทำนาย","godRitual.offerings":"รายการของที่ใช้ในการบูชา","godRitual.ritual":"ขั้นตอนการบูชาตามคำแนะนำ","godRitual.after":"แนวทางปฏิบัติหลังการบูชา","godRitual.warning":"ข้อควรระวังที่ผู้อ่านควรรู้",
@@ -325,6 +330,11 @@
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
     var host=$("predictionRenderBlocks"); if(!host)return; host.textContent="";
+    var profile=activeEditorProfile();
+    var intro=document.createElement("section");intro.className="render-block-engine-intro";
+    var introTitle=document.createElement("strong");introTitle.textContent=profile.name+" · "+activeParentLabel();
+    var introText=document.createElement("p");introText.textContent=profile.intro;
+    intro.append(introTitle,introText);host.appendChild(intro);
     renderBlocks.forEach(function(block,index){
       var card=document.createElement("section"); card.className="render-block-editor";
       var head=document.createElement("div"); head.className="render-block-heading";
