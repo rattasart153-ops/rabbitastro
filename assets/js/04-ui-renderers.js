@@ -1960,7 +1960,24 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     var hd = Object.assign({}, legacyHabit, centralHabit || {});
     var centralDeepReading = centralHabit && centralHabit.deepReading && typeof centralHabit.deepReading === 'object'
-      ? centralHabit.deepReading : {};
+      ? Object.assign({}, centralHabit.deepReading) : {};
+    // Admin ใส่ (1) และ (2) เป็นตัวแปรในข้อความได้ โดยล็อกชื่อ/คำอธิบายพฤติกรรมไว้ที่ Engine
+    var birthBehaviorText = [birthRabbit.name, birthRabbit.desc].filter(Boolean).join(' — ');
+    var currentBehaviorText = [rabbit.name, rabbit.desc].filter(Boolean).join(' — ');
+    function resolveRabbitBehaviorTokens(value) {
+      if (typeof value !== 'string' || !value) return value;
+      return value
+        .replace(/\(1\)/g, birthBehaviorText)
+        .replace(/\(2\)/g, currentBehaviorText);
+    }
+    ['description', 'response', 'decision', 'caution'].forEach(function(key) {
+      if (typeof hd[key] === 'string') hd[key] = resolveRabbitBehaviorTokens(hd[key]);
+    });
+    Object.keys(centralDeepReading).forEach(function(key) {
+      if (typeof centralDeepReading[key] === 'string') {
+        centralDeepReading[key] = resolveRabbitBehaviorTokens(centralDeepReading[key]);
+      }
+    });
     function blendRhdSentence(base, insight, kind) {
       base = String(base || '').trim().replace(/[.!?。！？…]+$/g, '');
       insight = String(insight || '').trim();
@@ -2027,17 +2044,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var currentDateLabel = dailyRabbit && dailyRabbit.dateText
       ? dailyRabbit.dateText
       : rhdQueryTime.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
-    h += '<section class="rhd-section rhd-birth-rabbit-behavior" data-rabbit-behavior="birth" style="margin:10px 0;padding:13px;border:1px solid #d8e8df;border-left:4px solid #75a88a;border-radius:12px;background:#fbfffc;">';
-    h += '<b>🐇 (1) พฤติกรรมกระต่ายจากวันเดือนปีเกิด</b>';
-    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(birthRabbit.name || 'พฤติกรรมพื้นฐานของคุณ') + '</h4>';
-    if (birthRabbit.desc) h += '<p>' + escapeHTML(birthRabbit.desc) + '</p>';
-    h += '</section>';
-    h += '<section class="rhd-section rhd-current-rabbit-behavior" data-rabbit-behavior="current-date" style="margin:10px 0;padding:13px;border:1px solid #dbe5f5;border-left:4px solid #7b9bc8;border-radius:12px;background:#fbfcff;">';
-    h += '<b>🌤️ (2) พฤติกรรมกระต่ายจากวันที่ปัจจุบัน</b>';
-    h += '<div style="font-size:12px;color:var(--text-muted);margin-top:4px;">' + escapeHTML(currentDateLabel) + '</div>';
-    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(rabbit.name || 'พฤติกรรมประจำวัน') + '</h4>';
-    if (rabbit.desc) h += '<p>' + escapeHTML(rabbit.desc) + '</p>';
-    h += '</section>';
+    // (1) และ (2) จะแสดงเฉพาะตำแหน่งที่ผู้ดูแลใส่ token ไว้ในคำทำนาย ไม่สร้างกล่องแยกอัตโนมัติ
+
 
     // รูปแบบการรับมือ RHD จากพื้นดวงยังคงแสดงแยกจากพฤติกรรมกระต่าย
     h += '<section class="rhd-section rhd-core-reading" style="margin:10px 0;padding:13px;border:1px solid #e8e1d7;border-left:4px solid #b69b7b;border-radius:12px;background:#fffdf9;">';
