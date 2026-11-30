@@ -276,7 +276,7 @@ function validateCustomDefinition(data) {
   if (!data || data.kind !== "custom-discipline" ||
       !Array.isArray(data.inputs) || data.inputs.length < 1 || data.inputs.length > 30 ||
       typeof data.formula !== "string" || !data.formula.trim() || data.formula.length > 1000 ||
-      !/^[A-Za-z0-9_+*/%().,\\s^-]+$/.test(data.formula) ||
+      !/^[A-Za-z0-9_+*/%().,\s^-]+$/.test(data.formula) ||
       !Array.isArray(data.rules) || data.rules.length < 1 || data.rules.length > 100) {
     throw new Error("INVALID_CUSTOM_DISCIPLINE");
   }
@@ -295,7 +295,8 @@ function validateCustomDefinition(data) {
         typeof rule.content !== "string" || !rule.content.trim()) throw new Error("INVALID_CUSTOM_RULE");
   });
 }
-\nfunction validateRecord(collection, record) {
+
+function validateRecord(collection, record) {
   if (collection !== "Engines" && !isAllowedEngineId(record.engineId)) throw new Error("INVALID_ENGINE");
   if (collection === "Engines" && !isAllowedEngineId(record.engineId || record.id)) throw new Error("INVALID_ENGINE");
   if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
