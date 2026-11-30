@@ -66,6 +66,7 @@
       var score=core.evaluate(def.formula,values);
       var rule=core.interpret(score,def.rules||[]);
       resultBox.textContent="";
+      resultBox.hidden=false;
       if(!rule){
         resultBox.appendChild(node("h3","custom-discipline-result-title","ผลการอ่าน"));
         resultBox.appendChild(node("p","", "ข้อมูลที่กรอกยังไม่ตรงกับเงื่อนไขคำทำนายที่กำหนดไว้"));
