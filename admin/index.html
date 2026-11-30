@@ -35,6 +35,7 @@
         <div class="nav-heading">เมนูผู้ดูแล</div>
         <button type="button" id="showEngines" class="nav-button active">🔮 ระบบทำนาย · Engines 1–4</button>
         <button type="button" id="showPredictions" class="nav-button">🗂️ คลังคำทำนายส่วนกลาง</button>
+        <button type="button" id="showCustomDisciplines" class="nav-button">🧪 สร้างศาสตร์ดูดวงใหม่</button>
         <button type="button" id="showSystem" class="nav-button" hidden>⚙️ จัดการ Engine / Features</button>
         <button type="button" id="logoutButton" class="nav-button logout">ออกจากระบบ</button>
       </nav>
@@ -281,6 +282,68 @@
         <p class="muted">หมายเหตุ: หน้านี้ควบคุมการเปิด/ซ่อน Engine และ Features ที่มีอยู่แล้วเท่านั้น การเพิ่ม Engine ใหม่หรือ Feature ที่ต้องใช้สูตรคำนวณใหม่ ยังต้องพัฒนาโค้ดและทดสอบแยกต่างหาก</p>
       </section>
 
+      <section id="customDisciplinePanel" class="prediction-manager custom-discipline-panel" hidden>
+        <div class="page-heading"><div><p class="eyebrow">RABBITASTRO · DIVINATION BUILDER</p><h2>สร้างศาสตร์ดูดวงใหม่</h2>
+          <p class="muted">สร้างศาสตร์อิสระ กำหนดข้อมูล สูตรคำนวณ และคำทำนาย โดยไม่แก้ Engine 1–4</p></div>
+          <button type="button" id="customCreateNew" class="primary">+ สร้างศาสตร์ใหม่</button>
+        </div>
+        <p id="customDisciplineMessage" class="message" role="status" aria-live="polite"></p>
+        <div class="custom-builder-layout">
+          <aside class="panel custom-library"><h3>ศาสตร์ของฉัน</h3><div id="customDisciplineList"></div></aside>
+          <section class="panel custom-editor">
+            <div id="customEmptyState" class="muted">เลือกศาสตร์เดิมเพื่อแก้ไข หรือกด “สร้างศาสตร์ใหม่”</div>
+            <div id="customEditorForm" hidden>
+              <div class="custom-form-grid">
+                <label>ชื่อศาสตร์ (ใช้เป็นรหัสภาษาอังกฤษ)
+                  <input id="customSlug" maxlength="48" placeholder="เช่น lunar-cycle" autocomplete="off">
+                </label>
+                <label>ชื่อที่แสดงบนหน้า Main
+                  <input id="customTitle" maxlength="100" placeholder="เช่น ศาสตร์จันทรคติ">
+                </label>
+                <label class="custom-full">คำอธิบาย
+                  <textarea id="customDescription" rows="2" maxlength="1000" placeholder="อธิบายหลักการของศาสตร์นี้แบบสั้น ๆ"></textarea>
+                </label>
+              </div>
+              <section class="custom-section">
+                <div class="custom-section-heading"><h3>1. ข้อมูลที่ผู้ใช้ต้องกรอก</h3><button type="button" id="customAddInput" class="secondary">+ เพิ่มข้อมูล</button></div>
+                <div id="customInputsList" class="custom-inputs-list"></div>
+              </section>
+              <section class="custom-section">
+                <div class="custom-section-heading"><h3>2. สูตรคำนวณ</h3><span class="muted">เลือกตัวแปรและเครื่องหมาย หรือพิมพ์สูตรได้โดยตรง</span></div>
+                <div class="custom-formula-tools">
+                  <select id="customVariablePicker" aria-label="เลือกตัวแปร"><option value="">เลือกตัวแปร</option></select>
+                  <button type="button" data-formula-token=" + " class="secondary">+</button>
+                  <button type="button" data-formula-token=" - " class="secondary">−</button>
+                  <button type="button" data-formula-token=" * " class="secondary">×</button>
+                  <button type="button" data-formula-token=" / " class="secondary">÷</button>
+                  <button type="button" data-formula-token="(" class="secondary">(</button>
+                  <button type="button" data-formula-token=")" class="secondary">)</button>
+                </div>
+                <label>สูตรคำนวณ
+                  <textarea id="customFormula" rows="3" maxlength="1000" placeholder="ตัวอย่าง: birth_day * 3 + birth_month"></textarea>
+                </label>
+                <p class="muted">รองรับ + − × ÷ % ยกกำลัง วงเล็บ และ min, max, abs, floor, ceil, round · ไม่รองรับการเขียน JavaScript</p>
+              </section>
+              <section class="custom-section">
+                <div class="custom-section-heading"><h3>3. เงื่อนไขแปลผลและคำทำนาย</h3><button type="button" id="customAddRule" class="secondary">+ เพิ่มเงื่อนไข</button></div>
+                <div id="customRulesList" class="custom-rules-list"></div>
+              </section>
+              <section class="custom-section">
+                <div class="custom-section-heading"><h3>4. ทดลองคำนวณ</h3><button type="button" id="customPreview" class="secondary">ทดลอง Preview</button></div>
+                <div id="customPreviewInputs" class="custom-preview-inputs"></div>
+                <div id="customPreviewResult" class="custom-preview-result" aria-live="polite"></div>
+              </section>
+              <div class="custom-actions">
+                <button type="button" id="customSaveDraft" class="primary">บันทึกแบบร่าง</button>
+                <button type="button" id="customPublish" class="primary">เผยแพร่ศาสตร์</button>
+                <button type="button" id="customCancel" class="secondary">ยกเลิก</button>
+              </div>
+              <p class="muted">ศาสตร์ใหม่จะไม่แสดงบนหน้า Main จนกว่าจะบันทึกและเผยแพร่สำเร็จ</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
       <section id="predictionManagerPanel" class="prediction-manager" hidden>
         <div class="page-heading">
           <div><p class="eyebrow">RABBITASTRO · CENTRAL REPOSITORY</p><h2>คลังคำทำนายส่วนกลาง</h2>
@@ -373,5 +436,7 @@
   <script src="/admin/assets/admin.js"></script>
   <script src="/admin/assets/prediction-manager.js"></script>
   <script src="/admin/assets/system-manager.js"></script>
+  <script src="/assets/js/custom-discipline-core.js"></script>
+  <script src="/admin/assets/custom-discipline-manager.js"></script>
 </body>
 </html>
