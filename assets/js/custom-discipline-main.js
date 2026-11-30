@@ -60,20 +60,22 @@
     });
     return values;
   }
-  function calculate(def,panel,resultBox){
+  function calculate(def,record,panel,resultBox){
     try{
       var values=collectValues(def,panel);
       var score=core.evaluate(def.formula,values);
       var rule=core.interpret(score,def.rules||[]);
+      var display=def.display||{};
       resultBox.textContent="";
+      resultBox.className="custom-discipline-result custom-result-layout-"+(display.layout||"card");
       resultBox.hidden=false;
+      if(display.showScore!==false)resultBox.appendChild(node("p","custom-result-score","คะแนนคำนวณ: "+score));
       if(!rule){
-        resultBox.appendChild(node("h3","custom-discipline-result-title","ผลการอ่าน"));
-        resultBox.appendChild(node("p","", "ข้อมูลที่กรอกยังไม่ตรงกับเงื่อนไขคำทำนายที่กำหนดไว้"));
+        resultBox.appendChild(node("p","","ข้อมูลที่กรอกยังไม่ตรงกับเงื่อนไขคำทำนายที่กำหนดไว้"));
         return;
       }
-      resultBox.appendChild(node("h3","custom-discipline-result-title",rule.title||"คำทำนาย"));
-      resultBox.appendChild(node("p","custom-discipline-result-content",rule.content));
+      if(display.showResultTitle!==false)resultBox.appendChild(node("h3","custom-discipline-result-title",rule.title||"คำทำนาย"));
+      if(display.showContent!==false)resultBox.appendChild(node("p","custom-discipline-result-content",rule.content||""));
       resultBox.hidden=false;
       resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
     }catch(error){
@@ -94,14 +96,16 @@
     var tab=node("button","tab-btn",icon+" "+title);tab.type="button";tab.id=tabId;
     tabs.appendChild(tab);
     var section=node("section","card custom-discipline-main-panel");section.id=panelId;section.hidden=true;
-    section.appendChild(node("h2","custom-discipline-heading",icon+" "+title));
-    if(def.description)section.appendChild(node("p","custom-discipline-description",def.description));
-    if(data.category)section.appendChild(node("p","custom-discipline-category",data.category));
+    var display=data.display||{};
+    if(display.showIcon!==false)section.appendChild(node("h2","custom-discipline-heading",icon+" "+title));
+    else if(display.showTitle!==false)section.appendChild(node("h2","custom-discipline-heading",title));
+    if(display.showDescription!==false&&def.description)section.appendChild(node("p","custom-discipline-description",def.description));
+    if(display.showCategory===true&&data.category)section.appendChild(node("p","custom-discipline-category",data.category));
     var form=node("div","custom-discipline-form");
     (data.inputs||[]).forEach(function(input){buildInput(input,form);});
     var button=node("button","btn-submit","คำนวณคำทำนาย");button.type="button";
     var result=node("div","custom-discipline-result");result.hidden=true;
-    button.addEventListener("click",function(){calculate(data,form,result);});
+    button.addEventListener("click",function(){calculate(data,def,form,result);});
     form.appendChild(button);section.appendChild(form);section.appendChild(result);panelHost.appendChild(section);
     tab.addEventListener("click",function(){
       legacyPanels.forEach(function(id){var el=document.getElementById(id);if(el)el.style.display="none";});
