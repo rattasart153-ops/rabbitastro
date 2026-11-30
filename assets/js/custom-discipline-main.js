@@ -45,7 +45,7 @@
     label.appendChild(control);host.appendChild(label);
   }
   function collectValues(def,panel){
-    var values={};
+    var values=Object.create(null);
     var controls=panel.querySelectorAll("[data-custom-key]");
     controls.forEach(function(control){
       var key=control.dataset.customKey,input=def.inputs.find(function(item){return item.key===key;});
