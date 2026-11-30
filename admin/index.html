@@ -7,6 +7,7 @@
   <title>Rabbitastro · Admin</title>
   <link rel="stylesheet" href="/assets/css/styles.css">
   <link rel="stylesheet" href="/admin/assets/admin.css">
+  <link rel="stylesheet" href="/assets/css/emotional-weather.css">
   <link rel="stylesheet" href="/admin/assets/prediction-manager.css">
 </head>
 <body>
@@ -85,6 +86,15 @@
             <div class="field"><label for="fName">ชื่อ</label><input id="fName" type="text" placeholder="-" /></div>
             <div class="field"><label for="fLast">สกุล</label><input id="fLast" type="text" placeholder="-" /></div>
           </div>
+        </section>
+        <section class="emotional-weather-checkin" id="emotionalWeatherCheckin" aria-labelledby="emotionalWeatherTitle">
+          <div class="emotional-weather-heading">
+            <span class="emotional-weather-eyebrow">EMOTIONAL WEATHER CHECK-IN</span>
+            <strong id="emotionalWeatherTitle">บรรยากาศในใจวันนี้</strong>
+          </div>
+          <p class="emotional-weather-prompt">ตอนนี้ใจของคุณเป็นแบบไหน?</p>
+          <div class="emotional-weather-options" id="emotionalWeatherOptions" role="group" aria-label="เลือกบรรยากาศในใจ"></div>
+          <button type="button" class="emotional-weather-skip" id="emotionalWeatherSkip" aria-pressed="true">ข้ามขั้นตอนนี้</button>
         </section>
       </div>
 
@@ -360,6 +370,7 @@
   <script src="/assets/js/03-daily-element.js"></script>
   <script>window.RABBITASTRO_ADMIN_MODE = true;</script>
   <script src="/assets/js/prediction-compatibility.js"></script>
+  <script src="/assets/js/08-emotional-weather.js"></script>
   <script src="/assets/js/04-ui-renderers.js"></script>
   <script src="/admin/assets/prediction-runtime.js"></script>
   <script src="/assets/js/05-form-storage.js"></script>
