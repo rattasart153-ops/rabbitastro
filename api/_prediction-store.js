@@ -527,7 +527,14 @@ async function runtime(includeDrafts) {
   const names = ["Engines", "Features", "Categories", "Topics", "Variables", "Predictions", "Engine4Predictions", "Rules", "Mappings"];
   const pairs = await Promise.all(names.map(async (name) => [name, await list(name)]));
   const output = Object.fromEntries(pairs);
-  output.Engines = output.Engines.filter((item) => item.status === "active" || (String(item.id || "").indexOf("custom-") === 0 && item.status === "published"));
+  output.Engines = output.Engines
+    .filter((item) => item.status === "active" || (String(item.id || "").indexOf("custom-") === 0 && item.status === "published"))
+    .map((item) => {
+      if (String(item.id || "").indexOf("custom-") !== 0 || !item.data || !item.data.draftDefinition) return item;
+      const copy = Object.assign({}, item, { data: Object.assign({}, item.data) });
+      delete copy.data.draftDefinition;
+      return copy;
+    });
   output.Features = output.Features.filter((item) => item.status === "active");
   output.Variables = output.Variables.filter((item) => item.status === "active");
   const activeEngines = new Set(output.Engines.map((item) => item.id));
