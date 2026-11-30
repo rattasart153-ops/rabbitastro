@@ -275,7 +275,8 @@
   function readEmotionalWeather() {
     var result={};
     weatherModes.forEach(function(mode){
-      var item=String(emotionalWeatherDraft[mode.id]||"").trim();
+      var raw=emotionalWeatherDraft[mode.id];
+      var item=String(typeof raw==="string"?raw:(raw&&typeof raw.content==="string"?raw.content:"")).trim();
       if(item)result[mode.id]=item;
     });
     return result;
