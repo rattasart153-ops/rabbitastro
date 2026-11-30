@@ -25,6 +25,7 @@
   }
   function canEdit() { return window.RABBITASTRO_ADMIN_ROLE === "full"; }
   function showPanel() {
+    if(!canEdit())return;
     ["enginesPanel","predictionManagerPanel","systemControlsPanel"].forEach(function(id){var el=$(id);if(el)el.hidden=true;});
     panel.hidden=false;
     ["showEngines","showPredictions","showSystem"].forEach(function(id){var el=$(id);if(el)el.classList.remove("active");});
@@ -202,7 +203,4 @@
   $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";});
   panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;});});
   $("customEditorForm").hidden=true;
-  $("customPublish").hidden=!canEdit();
-  $("customSaveDraft").hidden=!canEdit();
-  if(!canEdit())$("showCustomDisciplines").hidden=true;
 })();
