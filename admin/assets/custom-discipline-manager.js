@@ -1,0 +1,205 @@
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var panel = $("customDisciplinePanel");
+  if (!panel) return;
+  var selected = null;
+  var inputs = [];
+  var rules = [];
+  var core = window.RABBITASTRO_CUSTOM_DISCIPLINE;
+
+  function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
+  function message(text, error) {
+    var node = $("customDisciplineMessage");
+    node.textContent = text || "";
+    node.style.color = error ? "#a33b32" : "#39734d";
+  }
+  async function request(action, extra) {
+    var response = await fetch("/api/admin", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign({ action: action, token: token() }, extra || {}))
+    });
+    var data = await response.json();
+    if (!response.ok || !data.ok) throw new Error(data.message || "ไม่สามารถดำเนินการได้");
+    return data;
+  }
+  function canEdit() { return window.RABBITASTRO_ADMIN_ROLE === "full"; }
+  function showPanel() {
+    ["enginesPanel","predictionManagerPanel","systemControlsPanel"].forEach(function(id){var el=$(id);if(el)el.hidden=true;});
+    panel.hidden=false;
+    ["showEngines","showPredictions","showSystem"].forEach(function(id){var el=$(id);if(el)el.classList.remove("active");});
+    $("showCustomDisciplines").classList.add("active");
+    load();
+  }
+  function slugify(value) {
+    return String(value||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
+  }
+  function createInputRow(item) {
+    var row=document.createElement("div");row.className="custom-input-row";
+    row.innerHTML='<label>ชื่อข้อมูล<input data-field="label" maxlength="80" placeholder="เช่น วันเกิด"></label>'+
+      '<label>ชื่อตัวแปร<input data-field="key" maxlength="40" placeholder="birth_day"></label>'+
+      '<label>ชนิดข้อมูล<select data-field="type"><option value="number">ตัวเลข</option><option value="select">ตัวเลือก</option><option value="text">ข้อความ</option><option value="date">วันที่</option><option value="boolean">ใช่ / ไม่ใช่</option></select></label>'+
+      '<label class="custom-required"><input data-field="required" type="checkbox"> จำเป็น</label>'+
+      '<label class="custom-options">ตัวเลือก (คั่นด้วย ,)<input data-field="options" placeholder="1,2,3"></label>'+
+      '<button type="button" class="secondary custom-remove">ลบ</button>';
+    row.querySelectorAll("[data-field]").forEach(function(el){
+      var key=el.getAttribute("data-field");
+      if(key==="required")el.checked=!!(item&&item.required);
+      else if(key==="options")el.value=(item&&item.options||[]).join(",");
+      else if(item&&item[key]!=null)el.value=item[key];
+    });
+    row.querySelector('[data-field="type"]').addEventListener("change",function(){row.querySelector(".custom-options").hidden=this.value!=="select";});
+    row.querySelector('[data-field="type"]').dispatchEvent(new Event("change"));
+    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();refreshVariablePicker();});
+    row.querySelector('[data-field="key"]').addEventListener("input",refreshVariablePicker);
+    $("customInputsList").appendChild(row);
+    refreshVariablePicker();
+  }
+  function createRuleRow(item) {
+    var row=document.createElement("div");row.className="custom-rule-row";
+    row.innerHTML='<div class="custom-rule-top"><label>เงื่อนไข<select data-field="operator"><option value="gte">มากกว่าหรือเท่ากับ</option><option value="gt">มากกว่า</option><option value="lte">น้อยกว่าหรือเท่ากับ</option><option value="lt">น้อยกว่า</option><option value="eq">เท่ากับ</option><option value="between">อยู่ระหว่าง</option></select></label>'+
+      '<label>ค่าเริ่มต้น<input data-field="value" type="number" step="any"></label><label class="custom-max">ค่าสิ้นสุด<input data-field="max" type="number" step="any"></label>'+
+      '<label>ลำดับความสำคัญ<input data-field="priority" type="number" value="100"></label><button type="button" class="secondary custom-remove">ลบเงื่อนไข</button></div>'+
+      '<label>หัวข้อผลลัพธ์<input data-field="title" maxlength="120" placeholder="เช่น พลังแห่งการเริ่มต้น"></label>'+
+      '<label>คำทำนาย<textarea data-field="content" rows="3" maxlength="4000" placeholder="เขียนคำทำนายของเงื่อนไขนี้"></textarea></label>';
+    row.querySelectorAll("[data-field]").forEach(function(el){var key=el.getAttribute("data-field");if(item&&item[key]!=null)el.value=item[key];});
+    row.querySelector('[data-field="operator"]').addEventListener("change",function(){row.querySelector(".custom-max").hidden=this.value!=="between";});
+    row.querySelector('[data-field="operator"]').dispatchEvent(new Event("change"));
+    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();});
+    $("customRulesList").appendChild(row);
+  }
+  function refreshVariablePicker() {
+    var picker=$("customVariablePicker"), previous=picker.value;
+    picker.textContent="";
+    var blank=document.createElement("option");blank.value="";blank.textContent="เลือกตัวแปร";picker.appendChild(blank);
+    $("customInputsList").querySelectorAll(".custom-input-row").forEach(function(row){
+      var key=row.querySelector('[data-field="key"]').value.trim();
+      if(!key)return;
+      var option=document.createElement("option");option.value=key;option.textContent=key;picker.appendChild(option);
+    });
+    picker.value=previous;
+  }
+  function collectInputs() {
+    return Array.prototype.map.call($("customInputsList").querySelectorAll(".custom-input-row"),function(row){
+      var get=function(key){var el=row.querySelector('[data-field="'+key+'"]');return el?el.value.trim():"";};
+      var type=get("type"),item={label:get("label"),key:get("key"),type:type,required:row.querySelector('[data-field="required"]').checked};
+      if(type==="select")item.options=get("options").split(",").map(function(v){return v.trim();}).filter(Boolean);
+      return item;
+    });
+  }
+  function collectRules() {
+    return Array.prototype.map.call($("customRulesList").querySelectorAll(".custom-rule-row"),function(row){
+      var get=function(key){var el=row.querySelector('[data-field="'+key+'"]');return el?el.value.trim():"";};
+      return {operator:get("operator"),value:Number(get("value")),max:get("max")===""?undefined:Number(get("max")),priority:Number(get("priority")||100),title:get("title"),content:get("content")};
+    });
+  }
+  function definition() {
+    return {kind:"custom-discipline",inputs:collectInputs(),formula:$("customFormula").value.trim(),rules:collectRules()};
+  }
+  function record() {
+    var slug=slugify($("customSlug").value);
+    if(!slug)throw new Error("กรุณากำหนดรหัสศาสตร์ภาษาอังกฤษ");
+    var id="custom-"+slug, def=definition();
+    core.validateDefinition(def);
+    return {id:id,engineId:id,parentId:"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
+  }
+  function resetEditor() {
+    selected=null;inputs=[];rules=[];
+    $("customSlug").disabled=false;
+    ["customSlug","customTitle","customDescription","customFormula"].forEach(function(id){$(id).value="";});
+    $("customInputsList").textContent="";$("customRulesList").textContent="";
+    $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
+    createInputRow({key:"birth_day",label:"วันเกิด",type:"number",required:true});
+    createInputRow({key:"birth_month",label:"เดือนเกิด",type:"number",required:true});
+    createRuleRow({operator:"between",value:1,max:20,priority:10,title:"ผลลัพธ์ตัวอย่าง",content:"เขียนคำทำนายสำหรับผลลัพธ์ช่วงนี้"});
+    $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
+    message("สร้างศาสตร์ใหม่ได้เลย เมื่อพร้อมแล้วให้ทดลอง Preview ก่อนบันทึก");
+  }
+  function selectRecord(item) {
+    selected=item;
+    var d=item.data||{};
+    $("customSlug").value=String(item.id||"").replace(/^custom-/,"");
+    $("customSlug").disabled=true;
+    $("customTitle").value=item.title||"";
+    $("customDescription").value=item.description||"";
+    $("customFormula").value=d.formula||"";
+    $("customInputsList").textContent="";$("customRulesList").textContent="";
+    (d.inputs||[]).forEach(createInputRow);(d.rules||[]).forEach(createRuleRow);
+    $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
+    $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
+    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?"เผยแพร่แล้ว":"ฉบับร่าง"));
+  }
+  async function load() {
+    try {
+      var data=await request("predictionList",{collection:"Engines"});
+      var list=(data.records||[]).filter(function(item){return String(item.id||"").indexOf("custom-")===0;});
+      var target=$("customDisciplineList");target.textContent="";
+      if(!list.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="ยังไม่มีศาสตร์ใหม่";target.appendChild(empty);}
+      list.forEach(function(item){
+        var button=document.createElement("button");button.type="button";button.className="custom-library-item";
+        var strong=document.createElement("strong");strong.textContent=item.title||item.id;
+        var small=document.createElement("small");small.textContent=item.status==="published"?"เผยแพร่แล้ว":"ฉบับร่าง";
+        button.appendChild(strong);button.appendChild(small);button.addEventListener("click",function(){selectRecord(item);});
+        target.appendChild(button);
+      });
+      message("โหลดรายการศาสตร์แล้ว "+list.length+" รายการ");
+    }catch(error){message(error.message,true);}
+  }
+  function preview() {
+    try {
+      var rec=record(), def=rec.data, values={};
+      $("customPreviewInputs").textContent="";
+      def.inputs.forEach(function(input){
+        var label=document.createElement("label");label.textContent=input.label;
+        var control;
+        if(input.type==="select"){
+          control=document.createElement("select");
+          (input.options||[]).forEach(function(v){var option=document.createElement("option");option.value=v;option.textContent=v;control.appendChild(option);});
+        }else if(input.type==="boolean"){
+          control=document.createElement("select");["1","0"].forEach(function(v){var option=document.createElement("option");option.value=v;option.textContent=v==="1"?"ใช่":"ไม่ใช่";control.appendChild(option);});
+        }else{control=document.createElement("input");control.type=input.type==="number"?"number":input.type==="date"?"date":"text";}
+        control.setAttribute("data-preview-key",input.key);control.required=!!input.required;label.appendChild(control);$("customPreviewInputs").appendChild(label);
+      });
+      var controls=$("customPreviewInputs").querySelectorAll("[data-preview-key]");
+      controls.forEach(function(control){
+        var input=def.inputs.find(function(item){return item.key===control.getAttribute("data-preview-key");});
+        var value=control.value;
+        if(input.type==="boolean")values[input.key]=Number(value);
+        else if(input.type==="number"||input.type==="select")values[input.key]=Number(value);
+        else if(value.trim()!=="")values[input.key]=Number(value);
+      });
+      var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
+      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย") +"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
+    }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
+  }
+  async function save(publish) {
+    try {
+      var rec=record();
+      if(!rec.title)throw new Error("กรุณากรอกชื่อที่จะแสดงบนหน้า Main");
+      var saved=await request("predictionSave",{collection:"Engines",record:rec});
+      selected=saved;
+      if(publish){
+        var result=await request("predictionPublish",{collection:"Engines",id:saved.id});
+        selected=result.record;
+        message("เผยแพร่ศาสตร์สำเร็จ — ศาสตร์นี้พร้อมให้หน้า Main โหลดไปแสดงผล");
+      }else message("บันทึกแบบร่างสำเร็จ");
+      await load();selectRecord(selected);
+    }catch(error){message(error.message,true);}
+  }
+
+  $("showCustomDisciplines").addEventListener("click",showPanel);
+  ["showEngines","showPredictions","showSystem"].forEach(function(id){var el=$(id);if(el)el.addEventListener("click",function(){panel.hidden=true;$("showCustomDisciplines").classList.remove("active");});});
+  $("customCreateNew").addEventListener("click",resetEditor);
+  $("customAddInput").addEventListener("click",function(){createInputRow({type:"number",required:false});});
+  $("customAddRule").addEventListener("click",function(){createRuleRow({operator:"gte",value:0,priority:100});});
+  $("customPreview").addEventListener("click",preview);
+  $("customSaveDraft").addEventListener("click",function(){save(false);});
+  $("customPublish").addEventListener("click",function(){save(true);});
+  $("customCancel").addEventListener("click",function(){if(selected)selectRecord(selected);else{$("customEditorForm").hidden=true;$("customEmptyState").hidden=false;}});
+  $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";});
+  panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;});});
+  $("customEditorForm").hidden=true;
+  $("customPublish").hidden=!canEdit();
+  $("customSaveDraft").hidden=!canEdit();
+  if(!canEdit())$("showCustomDisciplines").hidden=true;
+})();
