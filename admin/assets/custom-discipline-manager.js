@@ -7,6 +7,7 @@
   var inputs = [];
   var rules = [];
   var core = window.RABBITASTRO_CUSTOM_DISCIPLINE;
+  var previewPassed = false;
 
   function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
   function message(text, error) {
@@ -35,7 +36,7 @@
   function slugify(value) {
     return String(value||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
   }
-  function invalidatePreview(){ $("customPreviewInputs").textContent=""; $("customPreviewResult").textContent=""; }
+  function invalidatePreview(){ previewPassed=false; $("customPreviewInputs").textContent=""; $("customPreviewResult").textContent=""; }
   function createInputRow(item) {
     var row=document.createElement("div");row.className="custom-input-row";
     row.innerHTML='<label>ชื่อข้อมูล<input data-field="label" maxlength="80" placeholder="เช่น วันเกิด"></label>'+
@@ -65,7 +66,7 @@
       '<label>ลำดับความสำคัญ<input data-field="priority" type="number" value="100"></label><button type="button" class="secondary custom-remove">ลบเงื่อนไข</button></div>'+
       '<label>หัวข้อผลลัพธ์<input data-field="title" maxlength="120" placeholder="เช่น พลังแห่งการเริ่มต้น"></label>'+
       '<label>คำทำนาย<textarea data-field="content" rows="3" maxlength="4000" placeholder="เขียนคำทำนายของเงื่อนไขนี้"></textarea></label>';
-    row.querySelectorAll("[data-field]").forEach(function(el){var key=el.getAttribute("data-field");if(item&&item[key]!=null)el.value=item[key];});
+    row.querySelectorAll("[data-field]").forEach(function(el){el.addEventListener("input",invalidatePreview);el.addEventListener("change",invalidatePreview);var key=el.getAttribute("data-field");if(item&&item[key]!=null)el.value=item[key];});
     row.querySelector('[data-field="operator"]').addEventListener("change",function(){row.querySelector(".custom-max").hidden=this.value!=="between";});
     row.querySelector('[data-field="operator"]').dispatchEvent(new Event("change"));
     row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();});
@@ -109,7 +110,7 @@
     return {id:id,engineId:id,parentId:"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
   }
   function resetEditor() {
-    selected=null;inputs=[];rules=[];
+    selected=null;inputs=[];rules=[];previewPassed=false;$("customHide").hidden=true;
     $("customSlug").disabled=false;
     ["customSlug","customTitle","customDescription","customFormula","customCategory"].forEach(function(id){$(id).value="";});$("customIcon").value="🔮";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
@@ -121,7 +122,8 @@
     message("สร้างศาสตร์ใหม่ได้เลย เมื่อพร้อมแล้วให้ทดลอง Preview ก่อนบันทึก");
   }
   function selectRecord(item) {
-    selected=item;
+    selected=item;previewPassed=false;
+    $("customHide").hidden=item.status!=="published";
     var d=item.data||{};
     $("customSlug").value=String(item.id||"").replace(/^custom-/,"");
     $("customSlug").disabled=true;
@@ -190,6 +192,7 @@
   }
   async function save(publish) {
     try {
+      if(publish&&!previewPassed)throw new Error("กรุณาทดลอง Preview ให้ได้ผลลัพธ์ตรงกับเงื่อนไขก่อนเผยแพร่");
       var rec=record();
       if(!rec.title)throw new Error("กรุณากรอกชื่อที่จะแสดงบนหน้า Main");
       var saved=await request("predictionSave",{collection:"Engines",record:rec});
@@ -211,6 +214,16 @@
   $("customPreview").addEventListener("click",preview);
   $("customSaveDraft").addEventListener("click",function(){save(false);});
   $("customPublish").addEventListener("click",function(){save(true);});
+  $("customHide").addEventListener("click",async function(){
+    if(!selected||selected.status!=="published")return;
+    try{
+      var hiddenRecord=Object.assign({},selected,{status:"inactive"});
+      var result=await request("predictionSave",{collection:"Engines",record:hiddenRecord});
+      selected=result;await load();selectRecord(result);
+      message("ซ่อนศาสตร์จากหน้า Main แล้ว — ข้อมูลและสูตรยังอยู่ในคลัง");
+    }catch(error){message(error.message,true);}
+  });
+  $("customFormula").addEventListener("input",invalidatePreview);
   $("customCancel").addEventListener("click",function(){if(selected)selectRecord(selected);else{$("customEditorForm").hidden=true;$("customEmptyState").hidden=false;}});
   $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";});
   panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;});});
