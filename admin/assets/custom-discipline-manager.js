@@ -9,6 +9,7 @@
   var rules = [];
   var core = window.RABBITASTRO_CUSTOM_DISCIPLINE;
   var previewPassed = false;
+  var lastPreview = null;
 
   function token() { return sessionStorage.getItem("rabbitastro_admin_token") || ""; }
   function message(text, error) {
@@ -37,7 +38,7 @@
   function slugify(value) {
     return String(value||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
   }
-  function invalidatePreview(){ previewPassed=false; $("customPreviewInputs").textContent=""; $("customPreviewResult").textContent=""; }
+  function invalidatePreview(){ previewPassed=false; lastPreview=null; $("customPreviewInputs").textContent=""; $("customPreviewResult").textContent=""; }
   function createInputRow(item) {
     var row=document.createElement("div");row.className="custom-input-row";
     row.innerHTML='<label>ชื่อข้อมูล<input data-field="label" maxlength="80" placeholder="เช่น วันเกิด"></label>'+
@@ -101,6 +102,7 @@
   }
   function collectDisplay() {
     return {
+      showTitle:$("customShowTitle").checked,
       showScore:$("customShowScore").checked,
       showResultTitle:$("customShowResultTitle").checked,
       showContent:$("customShowContent").checked,
@@ -112,6 +114,7 @@
   }
   function applyDisplay(display) {
     display=display||{};
+    $("customShowTitle").checked=display.showTitle!==false;
     $("customShowScore").checked=display.showScore!==false;
     $("customShowResultTitle").checked=display.showResultTitle!==false;
     $("customShowContent").checked=display.showContent!==false;
@@ -129,6 +132,9 @@
     host.className="custom-preview-result custom-result-layout-"+(display.layout||"card");
     if(display.showIcon!==false) {
       var icon=document.createElement("span");icon.className="custom-result-icon";icon.textContent=def.icon||"🔮";host.appendChild(icon);
+    }
+    if(display.showTitle!==false&&rec.title) {
+      var disciplineTitle=document.createElement("h3");disciplineTitle.className="custom-discipline-heading";disciplineTitle.textContent=rec.title;host.appendChild(disciplineTitle);
     }
     if(display.showCategory===true&&def.category) {
       var category=document.createElement("div");category.className="custom-result-category";category.textContent=def.category;host.appendChild(category);
@@ -242,6 +248,7 @@
       });
       var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
       previewPassed=!!match;
+      lastPreview={record:rec,match:match,score:score};
       renderConfiguredResult($("customPreviewResult"),rec,match,score);
     }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
   }
@@ -285,7 +292,7 @@
     }catch(error){message(error.message,true);}
   });
   $("customFormula").addEventListener("input",invalidatePreview);
-  ["customShowScore","customShowResultTitle","customShowContent","customShowIcon","customShowDescription","customShowCategory","customResultLayout"].forEach(function(id){$(id).addEventListener("change",function(){previewPassed=false;$("customPreviewResult").textContent="ปรับรูปแบบแล้ว กด “ทดลอง Preview” เพื่อดูผลลัพธ์ตามที่เลือก";});});
+  ["customShowTitle","customShowScore","customShowResultTitle","customShowContent","customShowIcon","customShowDescription","customShowCategory","customResultLayout"].forEach(function(id){$(id).addEventListener("change",function(){if(lastPreview){lastPreview.record.data.display=collectDisplay();renderConfiguredResult($("customPreviewResult"),lastPreview.record,lastPreview.match,lastPreview.score);}previewPassed=!!(lastPreview&&lastPreview.match);});});
   $("customCancel").addEventListener("click",function(){if(selected)selectRecord(selected);else{$("customEditorForm").hidden=true;$("customEmptyState").hidden=false;}});
   $("customVariablePicker").addEventListener("change",function(){if(!this.value)return;var field=$("customFormula");var start=field.selectionStart,end=field.selectionEnd;field.value=field.value.slice(0,start)+this.value+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+this.value.length;this.value="";invalidatePreview();});
   panel.querySelectorAll("[data-formula-token]").forEach(function(button){button.addEventListener("click",function(){var field=$("customFormula"),start=field.selectionStart,end=field.selectionEnd,token=button.getAttribute("data-formula-token");field.value=field.value.slice(0,start)+token+field.value.slice(end);field.focus();field.selectionStart=field.selectionEnd=start+token.length;invalidatePreview();});});
