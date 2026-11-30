@@ -9,6 +9,7 @@
   var editing = false;
   var fields = ["predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField"];
   var emotionalWeatherDraft = {};
+  var removedRenderPaths = [];
   var weatherModes = [
     {id:"clear_sky",label:"☀️ วันที่ใจโปร่ง",hint:"วันที่ใจเปิดรับโอกาส"},
     {id:"light_rain",label:"🌧️ วันที่ใจเหนื่อย",hint:"วันที่ต้องการพักและความอ่อนโยน"},
@@ -307,6 +308,7 @@
     // Always expose all data leaves as plain text fields. Saved render settings only decorate them.
     if(data.payload&&typeof data.payload==="object") {
       flattenPayload(data.payload,"",blocks,allowMachineCode);
+      blocks=blocks.filter(function(block){return removedRenderPaths.indexOf(String(block.sourcePath||""))<0;});
       if(record&&record.engineId==="engine1"&&record.parentId==="RHD_HABITS") blocks=blocks.filter(function(block){return ["code","en"].indexOf(block.sourcePath)<0;});
       Object.keys(data).forEach(function(key){
         if(key==="payload"||key==="renderBlocks")return;
@@ -353,7 +355,7 @@
       title.addEventListener("input",function(){block.title=title.value;});
       var remove=document.createElement("button"); remove.type="button"; remove.className="danger";
       remove.textContent="ลบกล่องนี้"; remove.hidden=!editing; remove.disabled=!editing;
-      remove.addEventListener("click",function(){renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
+      remove.addEventListener("click",function(){var removed=renderBlocks[index];if(removed&&removed.sourcePath&&removedRenderPaths.indexOf(removed.sourcePath)<0)removedRenderPaths.push(removed.sourcePath);renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
       headingRow.append(title,remove);
       var input=document.createElement("textarea");
       input.value=block.content==null?"":String(block.content);
@@ -449,6 +451,7 @@
     $("predictionPriorityField").value = Number.isFinite(Number(record.priority)) ? record.priority : 100;
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
     $("predictionParentField").value = record.parentId || "";
+    removedRenderPaths=Array.isArray(record.data&&record.data.renderBlockRemovedPaths)?record.data.renderBlockRemovedPaths.slice():[];
     renderBlockEditor(blocksForRecord(record));
     renderEmotionalWeatherEditor(record.data&&record.data.emotionalWeather||{});
   }
@@ -486,6 +489,7 @@
       sortOrder: Number(selectedRecord.sortOrder || 100)
     });
     record.data.renderBlocks = readRenderBlocks(record.data);
+    record.data.renderBlockRemovedPaths = removedRenderPaths.slice();
     record.data.emotionalWeather = readEmotionalWeather();
     if(record.data.__recordFields&&typeof record.data.__recordFields==="object"){
       Object.keys(record.data.__recordFields).forEach(function(key){record[key]=record.data.__recordFields[key];});
