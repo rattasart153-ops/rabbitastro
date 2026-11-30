@@ -199,11 +199,21 @@
     if(/^\d+$/.test(key))key=parts[parts.length-2];
     return renderHints[key]||"แก้ไขข้อความในส่วนนี้ได้โดยตรง ข้อความจะปรากฏในคำทำนายของรายการนี้";
   }
+  function isMachineCodeText(value) {
+    var text=String(value==null?"":value).trim();
+    if(!text)return false;
+    // Serialized JSON / legacy JavaScript objects must never appear as editable prediction text.
+    if(/^[\\[{]/.test(text))return true;
+    if(/^(?:function\\b|(?:const|let|var)\\s+|return\\b|import\\s|export\\s|class\\s+[A-Za-z_$]|async\\s+function\\b)/i.test(text))return true;
+    if(/^(?:[A-Za-z_$][\\w$]*\\s*:\\s*(?:[\\[{]|["']))/.test(text))return true;
+    return false;
+  }
   function flattenPayload(value,path,output) {
     if(value==null)return;
     if(Array.isArray(value)){
       if(value.every(function(item){return item==null || ["string","number","boolean"].indexOf(typeof item)>=0;})){
-        output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:value.map(function(item){return item==null?"":String(item);}).join("\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
+        var readable=value.filter(function(item){return item==null || !isMachineCodeText(item);});
+        if(readable.length)output.push({id:"render-"+path,sourcePath:path,sourceType:"array",title:labelForPath(path),content:readable.map(function(item){return item==null?"":String(item);}).join("\\n"),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
       } else value.forEach(function(item,index){flattenPayload(item,path+"."+index,output);});
       return;
     }
@@ -213,7 +223,7 @@
     });return;}
     var leaf=String(path||"").split(".").pop();
     if(["id","_id","recordId","createdAt","updatedAt","createdBy","updatedBy","version","history","renderBlocks"].indexOf(leaf)>=0)return;
-    if(["string","number","boolean"].indexOf(typeof value)>=0)output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
+    if(["string","number","boolean"].indexOf(typeof value)>=0&&!isMachineCodeText(value))output.push({id:"render-"+path,sourcePath:path,sourceType:typeof value,title:labelForPath(path),content:String(value),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false});
   }
   function parseLegacyObject(source) {
     if(typeof source!=="string")return null;
@@ -310,7 +320,7 @@
     if(!blocks.length&&record&&record.content){
       var legacy=parseLegacyObject(record.content);
       if(legacy&&typeof legacy==="object") flattenPayload(legacy,"__recordContentObject",blocks);
-      else if(!/^\\s*[\\[{]/.test(String(record.content))) {
+      else if(!/^\\s*[\\[{]/.test(String(record.content))&&!isMachineCodeText(record.content)) {
         blocks.push({id:"render-record-content",sourcePath:"__recordContent",sourceType:"string",title:record.title||"ข้อความ",content:String(record.content),background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",visible:true});
       }
     }
