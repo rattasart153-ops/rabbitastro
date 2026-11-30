@@ -1932,6 +1932,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // (1) พฤติกรรมกระต่ายพื้นฐาน: ใช้รหัสพื้นดวงเดิมจากวันเดือนปีเกิด
     var birthRabbitNumber = parseInt(res.baseCode, 10);
     if (!isFinite(birthRabbitNumber) || birthRabbitNumber < 1 || birthRabbitNumber > 9) birthRabbitNumber = 9;
+    var habit = birthRabbitNumber;
     var birthRabbit = (Engine.RABBITS && Engine.RABBITS[birthRabbitNumber]) || {};
 
     // (2) พฤติกรรมกระต่ายประจำวัน: ใช้ผลคำนวณรายวันเดิมจากวันที่ปัจจุบัน
