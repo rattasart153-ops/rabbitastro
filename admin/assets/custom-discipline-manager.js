@@ -156,7 +156,8 @@
       var rec=record(), def=rec.data;
       var host=$("customPreviewInputs");
       var existing=host.querySelectorAll("[data-preview-key]");
-      if(existing.length!==def.inputs.length){
+      var keysMatch=existing.length===def.inputs.length&&Array.prototype.every.call(existing,function(el,index){return el.getAttribute("data-preview-key")===def.inputs[index].key;});
+      if(!keysMatch){
         host.textContent="";
         def.inputs.forEach(function(input){
           var label=document.createElement("label");label.textContent=input.label;
@@ -184,7 +185,7 @@
         else {var numeric=Number(value);if(Number.isFinite(numeric))values[input.key]=numeric;}
       });
       var score=core.evaluate(def.formula,values),match=core.interpret(score,def.rules);
-      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\\n"+(match.title||"คำทำนาย")+"\\n"+match.content:"\\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
+      $("customPreviewResult").textContent="ผลคำนวณ: "+score+(match?"\n"+(match.title||"คำทำนาย")+"\n"+match.content:"\nยังไม่มีเงื่อนไขที่ตรงกับผลคำนวณ");
     }catch(error){$("customPreviewResult").textContent="Preview ไม่สำเร็จ: "+error.message;}
   }
   async function save(publish) {
