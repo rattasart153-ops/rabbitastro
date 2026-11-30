@@ -35,6 +35,7 @@
   function slugify(value) {
     return String(value||"").trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,48);
   }
+  function invalidatePreview(){ $("customPreviewInputs").textContent=""; $("customPreviewResult").textContent=""; }
   function createInputRow(item) {
     var row=document.createElement("div");row.className="custom-input-row";
     row.innerHTML='<label>ชื่อข้อมูล<input data-field="label" maxlength="80" placeholder="เช่น วันเกิด"></label>'+
@@ -44,6 +45,7 @@
       '<label class="custom-options">ตัวเลือก (คั่นด้วย ,)<input data-field="options" placeholder="1,2,3"></label>'+
       '<button type="button" class="secondary custom-remove">ลบ</button>';
     row.querySelectorAll("[data-field]").forEach(function(el){
+      el.addEventListener("input",invalidatePreview);el.addEventListener("change",invalidatePreview);
       var key=el.getAttribute("data-field");
       if(key==="required")el.checked=!!(item&&item.required);
       else if(key==="options")el.value=(item&&item.options||[]).join(",");
@@ -51,10 +53,10 @@
     });
     row.querySelector('[data-field="type"]').addEventListener("change",function(){row.querySelector(".custom-options").hidden=this.value!=="select";});
     row.querySelector('[data-field="type"]').dispatchEvent(new Event("change"));
-    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();refreshVariablePicker();});
+    row.querySelector(".custom-remove").addEventListener("click",function(){row.remove();refreshVariablePicker();invalidatePreview();});
     row.querySelector('[data-field="key"]').addEventListener("input",refreshVariablePicker);
     $("customInputsList").appendChild(row);
-    refreshVariablePicker();
+    refreshVariablePicker();invalidatePreview();
   }
   function createRuleRow(item) {
     var row=document.createElement("div");row.className="custom-rule-row";
