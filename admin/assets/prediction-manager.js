@@ -52,7 +52,6 @@
     editing = Boolean(value) && canEdit();
     fields.forEach(function (id) { $(id).disabled = !editing; });
     renderBlockEditor(renderBlocks);
-    renderEmotionalWeatherEditor(emotionalWeatherDraft);
     $("predictionStatusField").disabled = true;
 
     // View mode: Library + Edit. Edit mode: Save Draft + Publish + Back only.
@@ -344,43 +343,19 @@
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
     var host=$("predictionRenderBlocks"); if(!host)return; host.textContent="";
-    var profile=activeEditorProfile();
-    var intro=document.createElement("section");intro.className="render-block-engine-intro";
-    var introTitle=document.createElement("strong");introTitle.textContent=profile.name+" · "+activeParentLabel();
-    var introText=document.createElement("p");introText.textContent=profile.intro;
-    intro.append(introTitle,introText);host.appendChild(intro);
-    renderBlocks.forEach(function(block,index){
+    renderBlocks.forEach(function(block){
       var card=document.createElement("section"); card.className="render-block-editor";
-      var head=document.createElement("div"); head.className="render-block-heading";
-      var label=document.createElement("strong"); label.textContent="ส่วนที่ "+(index+1)+" · "+(block.title||labelForPath(block.sourcePath));
-      var remove=document.createElement("button"); remove.type="button"; remove.className="danger"; remove.textContent="ลบส่วนนี้"; remove.disabled=!editing;
-      remove.addEventListener("click",function(){renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
-      head.append(label,remove);card.appendChild(head);
-      var purpose=document.createElement("p");purpose.className="render-block-purpose";purpose.textContent=hintForPath(block.sourcePath);card.appendChild(purpose);
-      function addField(caption,key,multiline,placeholder){
-        var wrap=document.createElement("label");wrap.textContent=caption;
-        var input=document.createElement(multiline?"textarea":"input");input.value=block[key]==null?"":String(block[key]);input.disabled=!editing;
-        if(placeholder)input.placeholder=placeholder;
-        input.addEventListener("input",function(){block[key]=input.value;});
-        wrap.appendChild(input);card.appendChild(wrap);return input;
-      }
-      var titleInput=addField("หัวข้อที่ผู้อ่านจะเห็น","title",false,"เช่น ภาพรวมตัวตน หรือคำแนะนำ");
-      var contentInput=addField("ข้อความคำทำนายในส่วนนี้","content",true,"พิมพ์หรือแก้ไขเนื้อหาที่ต้องการให้แสดง");
-      var targetWrap=document.createElement("div");targetWrap.className="render-block-target";
-      var targetTitle=document.createElement("strong");targetTitle.textContent="กำหนดหน้าที่จะแสดง";
-      var targetButtons=document.createElement("div");targetButtons.className="render-block-target-buttons";
-      var targetOptions=[{value:"main",label:"หน้า Main"},{value:"admin",label:"หน้า Admin"},{value:"both",label:"ทั้ง 2 หน้า"}];
-      function updateTargetButtons(){targetButtons.querySelectorAll("button").forEach(function(button){var active=button.dataset.target===(["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both");button.classList.toggle("active",active);button.setAttribute("aria-pressed",active?"true":"false");});}
-      targetOptions.forEach(function(option){var targetButton=document.createElement("button");targetButton.type="button";targetButton.dataset.target=option.value;targetButton.textContent=option.label;targetButton.disabled=!editing;targetButton.addEventListener("click",function(){block.displayOn=option.value;updateTargetButtons();});targetButtons.appendChild(targetButton);});
-      targetWrap.append(targetTitle,targetButtons);card.appendChild(targetWrap);updateTargetButtons();
-      var visibilityWrap=document.createElement("label");visibilityWrap.className="render-block-visibility";visibilityWrap.textContent="ปิดการแสดงส่วนนี้ชั่วคราว";
-      var visibilityInput=document.createElement("input");visibilityInput.type="checkbox";visibilityInput.checked=block.visible!==false;visibilityInput.disabled=!editing;
-      visibilityInput.addEventListener("change",function(){block.visible=visibilityInput.checked;});
-      visibilityWrap.appendChild(visibilityInput);card.appendChild(visibilityWrap);
-      titleInput.addEventListener("input",function(){label.textContent="ส่วนที่ "+(index+1)+" · "+(titleInput.value||labelForPath(block.sourcePath));});
-      host.appendChild(card);
+      var label=document.createElement("label"); label.className="prediction-direct-field";
+      var heading=document.createElement("strong"); heading.textContent=block.title||labelForPath(block.sourcePath);
+      var input=document.createElement("textarea");
+      input.value=block.content==null?"":String(block.content);
+      input.disabled=!editing;
+      input.placeholder="แก้ไขข้อความคำทำนายในช่องนี้ได้โดยตรง";
+      input.addEventListener("input",function(){block.content=input.value;});
+      label.append(heading,input); card.appendChild(label); host.appendChild(card);
     });
-    $("predictionAddRenderBlock").hidden=!editing;$("predictionAddRenderBlock").disabled=!editing;
+    $("predictionAddRenderBlock").hidden=true;
+    $("predictionAddRenderBlock").disabled=true;
   }
   function renderEmotionalWeatherEditor(value) {
     var host=$("predictionEmotionalWeather");
@@ -446,7 +421,9 @@
     var contentWrap=$("predictionContentField").closest("label");
     if(contentWrap)contentWrap.hidden=structured||blocksForRecord(record).length>0;
     var descriptionWrap=$("predictionDescriptionField").closest("label");
-    if(descriptionWrap)descriptionWrap.hidden=!record.description||/นำเข้า|สำเนาข้อมูลต้นฉบับ|Mapping ระหว่าง|ข้อมูลเทพประจำตัวรหัสกระต่าย/.test(record.description);
+    if(descriptionWrap)descriptionWrap.hidden=true;
+    var titleWrap=$("predictionTitleField").closest("label");
+    if(titleWrap)titleWrap.hidden=true;
     var nameWrap=$("predictionNameField").closest("label");
     if(nameWrap)nameWrap.hidden=true;
     $("predictionStatusField").value = ["draft","inactive","active","archived","published"].indexOf(record.status) >= 0 ? record.status : "draft";
@@ -454,7 +431,6 @@
     $("predictionSortOrderField").value = Number.isFinite(Number(record.sortOrder)) ? record.sortOrder : 100;
     $("predictionParentField").value = record.parentId || "";
     renderBlockEditor(blocksForRecord(record));
-    renderEmotionalWeatherEditor(record.data&&record.data.emotionalWeather||{});
   }
   function selectRecord(record) {
     if (editing) return;
@@ -490,9 +466,6 @@
       sortOrder: Number(selectedRecord.sortOrder || 100)
     });
     record.data.renderBlocks = readRenderBlocks(record.data);
-    var weatherCopy=readEmotionalWeather();
-    if(Object.keys(weatherCopy).length)record.data.emotionalWeather=weatherCopy;
-    else delete record.data.emotionalWeather;
     if(record.data.__recordFields&&typeof record.data.__recordFields==="object"){
       Object.keys(record.data.__recordFields).forEach(function(key){record[key]=record.data.__recordFields[key];});
       delete record.data.__recordFields;
@@ -579,7 +552,6 @@
     setMessage("เข้าสู่โหมดแก้ไขแล้ว");
   });
   $("predictionConfirm").addEventListener("click", confirmEdit);
-  $("predictionAddRenderBlock").addEventListener("click", function () { if (!editing) return; renderBlocks.push({id:"render-" + Date.now(),sourcePath:"",sourceType:"string",title:"กล่องคำทำนายใหม่",content:"",background:"#fffaf0",textColor:"#3b3028",borderColor:"#ead7bd",styleCustomized:false}); renderBlockEditor(renderBlocks); });
   $("predictionPublish").addEventListener("click", async function () {
     if (!canEdit() || !editing || !selectedRecord || selectedRecord.status === "archived") return;
     $("predictionPublish").disabled = true;
