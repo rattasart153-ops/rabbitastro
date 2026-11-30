@@ -4,6 +4,7 @@
   var panel = $("customDisciplinePanel");
   if (!panel) return;
   var selected = null;
+  var library = [];
   var inputs = [];
   var rules = [];
   var core = window.RABBITASTRO_CUSTOM_DISCIPLINE;
@@ -103,7 +104,9 @@
   function record() {
     var slug=slugify($("customSlug").value);
     if(!slug)throw new Error("กรุณากำหนดรหัสศาสตร์ภาษาอังกฤษ");
-    var id="custom-"+slug, def=definition();
+    var id="custom-"+slug;
+    if(!selected&&library.some(function(item){return item.id===id;}))throw new Error("รหัสศาสตร์นี้มีอยู่แล้ว กรุณาใช้รหัสอื่น");
+    var def=definition();
     def.icon=$("customIcon").value.trim()||"🔮";
     def.category=$("customCategory").value.trim();
     core.validateDefinition(def);
@@ -135,18 +138,19 @@
     (editorData.inputs||[]).forEach(createInputRow);(editorData.rules||[]).forEach(createRuleRow);
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
-    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?"เผยแพร่แล้ว":"ฉบับร่าง"));
+    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?(d.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง"));
   }
   async function load() {
     try {
       var data=await request("predictionList",{collection:"Engines"});
       var list=(data.records||[]).filter(function(item){return String(item.id||"").indexOf("custom-")===0;});
+      library=list;
       var target=$("customDisciplineList");target.textContent="";
       if(!list.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="ยังไม่มีศาสตร์ใหม่";target.appendChild(empty);}
       list.forEach(function(item){
         var button=document.createElement("button");button.type="button";button.className="custom-library-item";
         var strong=document.createElement("strong");strong.textContent=item.title||item.id;
-        var small=document.createElement("small");small.textContent=item.status==="published"?"เผยแพร่แล้ว":"ฉบับร่าง";
+        var small=document.createElement("small");small.textContent=item.status==="published"?(item.data&&item.data.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง";
         button.appendChild(strong);button.appendChild(small);button.addEventListener("click",function(){selectRecord(item);});
         target.appendChild(button);
       });
