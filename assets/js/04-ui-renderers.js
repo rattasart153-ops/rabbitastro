@@ -1936,7 +1936,17 @@ document.addEventListener("DOMContentLoaded", function () {
       try { data = Engine.RHD.synthesize(rabbitNumber, habit) || data; } catch (e) {}
     }
     var rabbit = data.rabbit || (Engine.RABBITS && Engine.RABBITS[rabbitNumber]) || {};
-    var hd = data.habit || (Engine.RHD.HABITS && Engine.RHD.HABITS[habit]) || {};
+    var legacyHabit = data.habit || (Engine.RHD.HABITS && Engine.RHD.HABITS[habit]) || {};
+    var centralHabit = null;
+    try {
+      var predictionAdapter = window.RABBITASTRO_PREDICTION_ADAPTER;
+      if (predictionAdapter && typeof predictionAdapter.getRhdHabit === 'function') centralHabit = predictionAdapter.getRhdHabit(habit);
+    } catch (rhdPredictionError) {
+      console.warn('Central RHD prediction unavailable; using built-in habit text.', rhdPredictionError);
+    }
+    var hd = Object.assign({}, legacyHabit, centralHabit || {});
+    var centralDeepReading = centralHabit && centralHabit.deepReading && typeof centralHabit.deepReading === 'object'
+      ? centralHabit.deepReading : {};
     function blendRhdSentence(base, insight, kind) {
       base = String(base || '').trim().replace(/[.!?。！？…]+$/g, '');
       insight = String(insight || '').trim();
@@ -1998,6 +2008,20 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     // ไม่แสดงกล่องอ่านจากข้อมูลเฉพาะตัวใน UI
     // ซ่อนรายละเอียดสูตรและข้อมูลที่ใช้คำนวณจากหน้าคำทำนาย แต่คงการคำนวณเบื้องหลังไว้
+    // ชั้นที่ 1: พฤติกรรมหลักจากคลังกลาง (fallback ไปยังข้อมูลเดิมเมื่อยังไม่มี Published record)
+    h += '<section class="rhd-section rhd-core-reading" style="margin:10px 0;padding:13px;border:1px solid #d8e8df;border-left:4px solid #75a88a;border-radius:12px;background:#fbfffc;">';
+    h += '<b>🐇 พฤติกรรมกระต่ายหลัก</b>';
+    h += '<h4 style="margin:7px 0 5px;">' + escapeHTML(hd.name || 'รูปแบบพฤติกรรมของคุณ') + '</h4>';
+    if (hd.description) h += '<p>' + escapeHTML(hd.description) + '</p>';
+    if (hd.response) h += '<p><b>รูปแบบการตอบสนอง:</b> ' + escapeHTML(hd.response) + '</p>';
+    h += '</section>';
+    // ชั้นที่ 2: ใช้ผลสังเคราะห์คู่ Rabbit + Habit จากสูตรเดิมโดยตรง
+    h += '<section class="rhd-section rhd-synthesis-reading" style="margin:10px 0;padding:13px;border:1px solid #dbe5f5;border-left:4px solid #7b9bc8;border-radius:12px;background:#fbfcff;">';
+    h += '<b>🧭 การผสมผสานระหว่างตัวตนและสถานการณ์</b>';
+    if (data.description) h += '<p>' + escapeHTML(data.description) + '</p>';
+    if (data.decision) h += '<p><b>มุมมองต่อการตัดสินใจ:</b> ' + escapeHTML(data.decision) + '</p>';
+    if (data.caution || hd.caution) h += '<p><b>จุดที่ควรสังเกต:</b> ' + escapeHTML(data.caution || hd.caution) + '</p>';
+    h += '</section>';
     h += '<div class="rhd-grid">';
     h += '<div class="rhd-tile"><div class="rhd-k">วิธีรับมือ</div><div class="rhd-v">'+(hd.name||'')+'</div><div class="rhd-d">'+(hd.response||'ค่อย ๆ เลือกวิธีที่เหมาะกับตัวเอง')+'</div></div>';
     h += '<div class="rhd-tile"><div class="rhd-k">สถานการณ์</div><div class="rhd-v">'+(rabbit.name||'-')+'</div><div class="rhd-d">'+(rabbit.short||'ลองมองสิ่งที่เกิดขึ้นตามความเป็นจริง')+'</div></div>';
@@ -2109,6 +2133,27 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     };
     var reflection = rhdReflection[habit] || rhdReflection[1];
+    // ชั้นที่ 3: ช่องคำอ่านจิตใต้สำนึกที่แก้ไขได้จาก Admin ต่อ Habit Number แต่ละรูปแบบ
+    var deepFields = [
+      ['innerPattern', 'รูปแบบที่ซ่อนอยู่ภายใต้พฤติกรรม'],
+      ['hiddenBelief', 'ความเชื่อที่อาจกำลังขับเคลื่อนคุณ'],
+      ['hiddenNeed', 'ความต้องการที่อาจยังไม่ได้รับการตอบสนอง'],
+      ['shadow', 'ด้านที่ควรทำความเข้าใจอย่างอ่อนโยน'],
+      ['gift', 'ศักยภาพที่ซ่อนอยู่ในตัวคุณ'],
+      ['reflectionPrompt', 'คำถามชวนสำรวจจิตใจ'],
+      ['integrationGuidance', 'แนวทางนำความเข้าใจไปใช้ในชีวิต']
+    ];
+    var hasDeepFields = deepFields.some(function(field) { return String(centralDeepReading[field[0]] || '').trim().length > 0; });
+    if (hasDeepFields) {
+      h += '<section class="rhd-section rhd-deep-library" style="margin:12px 0;padding:14px;border:1px solid #ddd6fe;border-left:4px solid #9b87c5;border-radius:12px;background:#fcfaff;">';
+      h += '<b>🪞 คำอ่านจิตใต้สำนึก</b>';
+      deepFields.forEach(function(field) {
+        var value = String(centralDeepReading[field[0]] || '').trim();
+        if (!value) return;
+        h += '<div style="margin-top:10px;"><b>' + escapeHTML(field[1]) + '</b><p>' + escapeHTML(value) + '</p></div>';
+      });
+      h += '</section>';
+    }
     // เติมมุม Matrix ให้แต่ละหัวข้ออย่างพอดี โดยไม่ใช้ประโยคเดียวซ้ำทุกกล่อง
     var reflectionMatrix = {
       goal: matrixInsights.self,
