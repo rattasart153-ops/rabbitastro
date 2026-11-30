@@ -31,7 +31,7 @@
     });
     if ($("showSystem")) $("showSystem").hidden = !full;
     if ($("showCustomDisciplines")) $("showCustomDisciplines").hidden = !full;
-    ["customCreateNew","customAddInput","customAddRule","customPreview","customSaveDraft","customPublish"].forEach(function(id){var el=$(id);if(el)el.hidden=!full;});
+    ["customCreateNew","customAddInput","customAddRule","customPreview","customSaveDraft","customPublish","customHide"].forEach(function(id){var el=$(id);if(el)el.hidden=!full;});
     if ($("predictionManagerPanel")) $("predictionManagerPanel").hidden = true;
     if ($("systemControlsPanel")) $("systemControlsPanel").hidden = true;
     $("showEngines").classList.remove("active");
