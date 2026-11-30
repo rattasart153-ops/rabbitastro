@@ -47,8 +47,8 @@ document.addEventListener("DOMContentLoaded", function () {
       Array.prototype.slice.call(node.childNodes || []).forEach(function(child) {
         if (child.nodeType === 3) {
           child.nodeValue = child.nodeValue
-            .replace(/\\{1\\}/g, birthText)
-            .replace(/\\{2\\}/g, dailyText);
+            .replace(/\{1\}/g, birthText)
+            .replace(/\{2\}/g, dailyText);
         } else if (child.nodeType === 1 && !/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(child.tagName)) {
           replaceTextNodes(child);
         }
