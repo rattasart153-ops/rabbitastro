@@ -49,7 +49,11 @@ module.exports = async function handler(req, res) {
           category: engine.data.category || "",
           inputs: engine.data.inputs,
           formula: engine.data.formula,
-          rules: engine.data.rules
+          rules: engine.data.rules,
+          display: engine.data.display || {
+            showScore: true, showResultTitle: true, showContent: true,
+            showIcon: true, showDescription: true, showCategory: false, layout: "card"
+          }
         }
       }));
     return res.status(200).json({ ok: true, runtime: { Predictions: predictions, CustomDisciplines: customDisciplines } });
