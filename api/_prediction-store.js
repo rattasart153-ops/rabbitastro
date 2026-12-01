@@ -277,7 +277,7 @@ function cleanRecord(record, old, actor) {
     content: String(record.content || "").slice(0, 40000),
     data: record.data && typeof record.data === "object" && !Array.isArray(record.data) ? record.data : {},
     priority: Number.isFinite(Number(record.priority)) ? Number(record.priority) : 100,
-    status: status === "published" && id.indexOf("custom-") !== 0 ? "draft" : status,
+    status: status === "published" && id.indexOf("custom-") !== 0 && !(id.indexOf("feature-") === 0 && record.data && record.data.kind === "custom-discipline") ? "draft" : status,
     version: old ? Number(old.version || 1) + 1 : 1,
     sortOrder: Number.isFinite(Number(record.sortOrder)) ? Number(record.sortOrder) : 100,
     createdAt: old && old.createdAt || now,
@@ -316,7 +316,7 @@ function validateCustomDefinition(data) {
 function validateRecord(collection, record) {
   if (collection !== "Engines" && !isAllowedEngineId(record.engineId)) throw new Error("INVALID_ENGINE");
   if (collection === "Engines" && !isAllowedEngineId(record.engineId || record.id)) throw new Error("INVALID_ENGINE");
-  if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
+  if (collection === "Features" && String(record.id || "").indexOf("feature-") === 0 && record.data && record.data.kind === "custom-discipline") {\n    validateCustomDefinition(record.data);\n    if (!["engine1","engine2","engine3","engine4"].includes(String(record.engineId || ""))) throw new Error("INVALID_ENGINE");\n  }\n  if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
     if (record.id !== record.engineId) throw new Error("INVALID_CUSTOM_DISCIPLINE");
     const definitions = [record.data || {}];
     if (record.data && record.data.draftDefinition) definitions.push(record.data.draftDefinition);
@@ -557,7 +557,7 @@ async function runtime(includeDrafts) {
     String(item.id || "").indexOf("custom-") === 0 && item.status === "published" &&
     item.data && item.data.kind === "custom-discipline"
   );
-  output.Features = output.Features.filter((item) => item.status === "active");
+  output.Features = output.Features.filter((item) => item.status === "active" || item.status === "published");\n  output.CustomFeatures = output.Features.filter((item) =>\n    String(item.id || "").indexOf("feature-") === 0 && item.status === "published" &&\n    item.data && item.data.kind === "custom-discipline"\n  );
   output.Variables = output.Variables.filter((item) => item.status === "active");
   const activeEngines = new Set(output.Engines.map((item) => item.id));
   const enabledFeatures = {};
