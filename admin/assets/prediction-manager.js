@@ -7,7 +7,7 @@
   var selectedRecord = null;
   var records = [];
   var editing = false;
-  var fields = ["predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField"];
+  var fields = ["predictionNameField","predictionTitleField","predictionDescriptionField","predictionContentField","predictionMainVisibleField"];
   var emotionalWeatherDraft = {};
   var removedRenderPaths = [];
   var weatherModes = [
@@ -143,7 +143,7 @@
         title.textContent = displayName(record);
         var meta = document.createElement("small");
         var hiddenBlockCount = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks.filter(function (block) { return block && block.visible === false; }).length : 0;
-        meta.textContent = statusLabel(record.status) + (hiddenBlockCount ? " · ซ่อนอยู่ " + hiddenBlockCount + " ส่วน" : "");
+        meta.textContent = statusLabel(record.status) + (record.data && record.data.mainVisible === false ? " · ซ่อนจาก Main" : "") + (hiddenBlockCount ? " · ซ่อนอยู่ " + hiddenBlockCount + " ส่วน" : "");
         button.appendChild(title);
         button.appendChild(meta);
         button.disabled = editing;
@@ -532,7 +532,7 @@
     $("predictionTitleField").value = record.title || "";
     $("predictionDescriptionField").value = record.description || "";
     $("predictionContentField").value = record.content && !/^\s*[\[{]/.test(String(record.content)) ? record.content : "";
-    var structured=!!(editorDataForRecord(record).payload&&typeof editorDataForRecord(record).payload==="object");
+    var structured=!!(editorDataForRecord(record).payload&&typeof editorDataForRecord(record).payload==="object");\n    $("predictionMainVisibleField").checked = !(record.data && record.data.mainVisible === false);
     var contentWrap=$("predictionContentField").closest("label");
     if(contentWrap)contentWrap.hidden=structured||blocksForRecord(record).length>0;
     var descriptionWrap=$("predictionDescriptionField").closest("label");
@@ -582,7 +582,7 @@
       status: selectedRecord.status,
       sortOrder: Number(selectedRecord.sortOrder || 100)
     });
-    record.data.renderBlocks = readRenderBlocks(record.data);
+    record.data.mainVisible = $("predictionMainVisibleField").checked;\n    record.data.renderBlocks = readRenderBlocks(record.data);
     record.data.renderBlockRemovedPaths = removedRenderPaths.slice();
     record.data.emotionalWeather = readEmotionalWeather();
     if(record.data.__recordFields&&typeof record.data.__recordFields==="object"){
