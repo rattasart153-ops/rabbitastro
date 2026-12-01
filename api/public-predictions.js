@@ -62,7 +62,7 @@ module.exports = async function handler(req, res) {
           }
         }
       }));
-    return res.status(200).json({ ok: true, runtime: { Predictions: predictions, CustomDisciplines: customDisciplines } });
+    const customFeatures = (runtime.CustomFeatures || []).map((feature) => ({\n      id: feature.id, engineId: feature.engineId, title: feature.title, description: feature.description,\n      status: "published", data: feature.data\n    }));\n    return res.status(200).json({ ok: true, runtime: { Predictions: predictions, CustomDisciplines: customDisciplines, CustomFeatures: customFeatures } });
   } catch (error) {
     if (error.message === "GITHUB_TOKEN_NOT_CONFIGURED") {
       return res.status(503).json({ ok: false, code: error.message, message: "Prediction repository is not configured" });
