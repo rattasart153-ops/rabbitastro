@@ -330,6 +330,11 @@
           publicRuntimeSnapshot = snapshot;
           publicRuntimeLoaded = true;
           window.RABBITASTRO_PREDICTION_RUNTIME = data.runtime;
+          if (changed) {
+            // Clear memoized render blocks so updated text with the same IDs is reactivated.
+            window.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
+            window.RABBITASTRO_HIDDEN_RENDER_BLOCKS = [];
+          }
           window.dispatchEvent(new CustomEvent(changed ? 'rabbitastro:predictions-updated' : 'rabbitastro:predictions-ready', {
             detail: { count: (data.runtime.Predictions || []).length, checkedAt: Date.now() }
           }));
