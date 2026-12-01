@@ -381,20 +381,23 @@
         <div class="prediction-toolbar">
           <label>1. เลือก Engine
             <select id="predictionEngineFilter">
-              <option value="">ทุกระบบคำทำนาย</option>
-              <option value="engine1">ดวงบุคคล</option>
-              <option value="engine2">เทพประจำตัว</option>
-              <option value="engine3">โอเรกุรัม</option>
-              <option value="engine4">ไพ่ทาโรต์และรูน</option>
+              <option value="engine1">Engine 1 · ดวงบุคคล</option>
+              <option value="engine2">Engine 2 · เทพประจำตัว</option>
+              <option value="engine3">Engine 3 · โอเรกุรัม</option>
+              <option value="engine4">Engine 4 · ไพ่ทาโรต์ + รูน</option>
             </select>
           </label>
-          <label>2. เลือกหมวดคำทำนาย
+          <label>2. เลือกส่วนของคำทำนาย
             <select id="predictionCollection">
-              <optgroup label="แก้ไขข้อความคำทำนาย">
-                <option value="Predictions">พื้นดวง · Matrix Destiny · เทพประจำตัว</option>
-                <option value="Engine3Predictions">โอเรกุรัม · คำถามและคำตอบหลัก</option>
-                <option value="Engine3AdminPredictions">โอเรกุรัม · คำทำนายเชิงลึก</option>
-                <option value="Engine4Predictions">ไพ่ทาโรต์ · รูน · คริสตัล</option>
+              <optgroup label="คำทำนาย Engine 1–2">
+                <option value="Predictions" data-engines="engine1,engine2">คำทำนายพื้นดวง · Matrix Destiny · เทพประจำตัว</option>
+              </optgroup>
+              <optgroup label="คำทำนาย Engine 3">
+                <option value="Engine3Predictions" data-engines="engine3">คำถามและคำทำนายหลัก</option>
+                <option value="Engine3AdminPredictions" data-engines="engine3">คำทำนายเชิงลึก</option>
+              </optgroup>
+              <optgroup label="คำทำนาย Engine 4">
+                <option value="Engine4Predictions" data-engines="engine4">ไพ่ทาโรต์ · รูน · คริสตัล</option>
               </optgroup>
             </select>
           </label>
