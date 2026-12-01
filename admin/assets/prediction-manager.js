@@ -203,10 +203,12 @@
   function isMachineCodeText(value) {
     var text=String(value==null?"":value).trim();
     if(!text)return false;
-    // Serialized JSON / legacy JavaScript objects must never appear as editable prediction text.
+    // Never present serialized data, source code, file references or implementation snippets as prediction copy.
     if(/^[\\[{]/.test(text))return true;
     if(/^(?:function\\b|(?:const|let|var)\\s+|return\\b|import\\s|export\\s|class\\s+[A-Za-z_$]|async\\s+function\\b)/i.test(text))return true;
-    if(/^(?:[A-Za-z_$][\\w$]*\\s*:\\s*(?:[\\[{]|["']))/.test(text))return true;
+    if(/(?:^|\\n)\\s*(?:function\\s+[A-Za-z_$]|(?:const|let|var)\\s+[A-Za-z_$]|return\\s+|import\\s+|export\\s+|document\\.|window\\.|fetch\\s*\\(|JSON\\.(?:parse|stringify)|console\\.)/i.test(text))return true;
+    if(/(?:=>|<\\/?script\\b|\\b(?:addEventListener|querySelector|getElementById|localStorage|sessionStorage)\\s*\\()/i.test(text))return true;
+    if(/^[A-Za-z_$][\\w$]*\\s*:\\s*(?:[\\[{]|["'])/.test(text))return true;
     return false;
   }
   function flattenPayload(value,path,output,allowMachineCode) {
@@ -345,9 +347,19 @@
     return blocks;
   }
   function isInternalMetadataBlock(block) {
-    var value=String(block&&block.content!=null?block.content:"").trim();
-    if(!value)return false;
-    return /^(?:assets[/](?:js|css)[/][A-Za-z0-9_./-]+[.](?:js|css)|[A-Z][A-Z0-9_]*(?:[.]\d+)?|engine\d+-central-copy-\d{4}-\d{2}-\d{2})$/.test(value);
+    if(!block)return false;
+    var value=String(block.content==null?"":block.content).trim();
+    var title=String(block.title==null?"":block.title).trim();
+    var path=String(block.sourcePath==null?"":block.sourcePath).trim();
+    function technicalIdentifier(text) {
+      if(!text)return false;
+      return /^(?:assets[/](?:js|css)[/][A-Za-z0-9_./-]+[.](?:js|css)|[A-Z][A-Z0-9_]*(?:[.]\\d+)?|engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2}|__record(?:Content|Fields)(?:Object)?(?:[.]|$)|(?:code|sourceCode|script|javascript|html|css))$/i.test(text) ||
+        /^(?:assets[/]|admin[/]|api[/]|src[/]|public[/]|(?:engine|render|prediction|matrix)[_-]?[a-z0-9_-]*\\.(?:js|css|html))/.test(text);
+    }
+    // Hide from the editor only; source data remains intact for compatibility and rendering.
+    return technicalIdentifier(path) || technicalIdentifier(title) ||
+      isMachineCodeText(value) ||
+      /^(?:[A-Z][A-Z0-9_]*(?:[.]\\d+)?|engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2}|assets[/](?:js|css)[/])/i.test(value);
   }
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
