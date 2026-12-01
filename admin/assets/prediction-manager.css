@@ -174,3 +174,12 @@
   color:#30251f;
 }
 .prediction-editor .render-block-options{display:none!important}
+
+/* Central library: group each Engine's prediction records by the Main-visible section. */
+.prediction-record-list{gap:14px}
+.prediction-record-group{display:grid;gap:7px;padding:10px;border:1px solid #eee5dc;border-radius:11px;background:#fffdfb}
+.prediction-record-group-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 2px 7px;border-bottom:1px solid #eee5dc;color:#40534c}
+.prediction-record-group-heading strong{font-size:13px;line-height:1.5}
+.prediction-record-group-heading span{flex:0 0 auto;color:#8a7a6e;font-size:11px}
+.prediction-record-group .prediction-record-item{background:#fff}
+.prediction-record-group .prediction-record-item:last-child{margin-bottom:0}
