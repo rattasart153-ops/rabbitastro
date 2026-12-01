@@ -353,8 +353,12 @@
     var path=String(block.sourcePath==null?"":block.sourcePath).trim();
     function technicalIdentifier(text) {
       if(!text)return false;
-      return /^(?:assets[/](?:js|css)[/][A-Za-z0-9_./-]+[.](?:js|css)|[A-Z][A-Z0-9_]*(?:[.]\\d+)?|engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2}|__record(?:Content|Fields)(?:Object)?(?:[.]|$)|(?:code|sourceCode|script|javascript|html|css))$/i.test(text) ||
-        /^(?:assets[/]|admin[/]|api[/]|src[/]|public[/]|(?:engine|render|prediction|matrix)[_-]?[a-z0-9_-]*\\.(?:js|css|html))/.test(text);
+      return /^(?:assets[/](?:js|css)[/][A-Za-z0-9_./-]+[.](?:js|css)|(?:engine|render|prediction|matrix)[_-]?[a-z0-9_-]*[.](?:js|css|html))/.test(text) ||
+        /^[A-Z][A-Z0-9_]*(?:[.]\\d+)?$/.test(text) ||
+        /^engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2}$/i.test(text) ||
+        /^__record(?:Content|Fields)(?:Object)?(?:[.]|$)/.test(text) ||
+        /^(?:code|sourceCode|script|javascript|html|css)$/i.test(text) ||
+        /^(?:admin[/]|api[/]|src[/]|public[/])/.test(text);
     }
     // Hide from the editor only; source data remains intact for compatibility and rendering.
     return technicalIdentifier(path) || technicalIdentifier(title) ||
