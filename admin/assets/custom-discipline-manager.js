@@ -185,37 +185,48 @@
     message("สร้างศาสตร์ใหม่ได้เลย เมื่อพร้อมแล้วให้ทดลอง Preview ก่อนบันทึก");
   }
   function selectRecord(item) {
-    selected=item;previewPassed=false;lastPreview=null;
+    selected=item;selectedCollection=item.__collection||selectedCollection||"Engines";previewPassed=false;lastPreview=null;
+    $("customKind").value=selectedCollection==="Features"?"feature":"engine";
+    $("customKind").disabled=true;
+    $("customTargetEngineWrap").hidden=selectedCollection!=="Features";
+    $("customTargetEngine").value=item.engineId||"engine1";
     $("customHide").hidden=item.status!=="published";
-    var d=item.data||{};var editorData=d.draftDefinition||d;
+    var d=item.data||{},editorData=d.draftDefinition||d;
     $("customSlug").value=String(item.id||"").replace(/^(custom-|feature-)/,"");
     $("customSlug").disabled=true;
     $("customTitle").value=item.title||"";
     $("customDescription").value=item.description||"";
-    $("customIcon").value=editorData.icon||d.icon||"🔮";$("customCategory").value=editorData.category||d.category||"";applyDisplay(editorData.display||d.display||{});
+    $("customIcon").value=editorData.icon||d.icon||"🔮";
+    $("customCategory").value=editorData.category||d.category||"";
+    applyDisplay(editorData.display||d.display||{});
     $("customFormula").value=editorData.formula||"";
     $("customInputsList").textContent="";$("customRulesList").textContent="";
     (editorData.inputs||[]).forEach(createInputRow);(editorData.rules||[]).forEach(createRuleRow);
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
-    $("customKind").disabled=true;
-    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?(d.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง"));
+    message("กำลังแก้ไข: "+(item.title||item.id)+" · "+(selectedCollection==="Features"?"Feature ของ "+(engineLabels[item.engineId]||item.engineId):"Engine ใหม่")+" · สถานะ "+(item.status==="published"?(d.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง"));
   }
   async function load() {
     try {
-      var data=await request("predictionList",{collection:"Engines"});
-      var list=(data.records||[]).filter(function(item){return String(item.id||"").indexOf("custom-")===0;});
+      var results=await Promise.all([
+        request("predictionList",{collection:"Engines"}),
+        request("predictionList",{collection:"Features"})
+      ]);
+      var engines=(results[0].records||[]).filter(function(item){return String(item.id||"").indexOf("custom-")===0&&item.data&&item.data.kind==="custom-discipline";}).map(function(item){item.__collection="Engines";return item;});
+      var features=(results[1].records||[]).filter(function(item){return String(item.id||"").indexOf("feature-")===0&&item.data&&item.data.kind==="custom-discipline";}).map(function(item){item.__collection="Features";return item;});
+      var list=engines.concat(features);
       library=list;
       var target=$("customDisciplineList");target.textContent="";
-      if(!list.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="ยังไม่มีศาสตร์ใหม่";target.appendChild(empty);}
+      if(!list.length){var empty=document.createElement("p");empty.className="muted";empty.textContent="ยังไม่มี Engine หรือ Feature ใหม่";target.appendChild(empty);}
       list.forEach(function(item){
         var button=document.createElement("button");button.type="button";button.className="custom-library-item";
         var strong=document.createElement("strong");strong.textContent=item.title||item.id;
-        var small=document.createElement("small");small.textContent=(item.__collection==="Features"?"Feature · ":"Engine · ")+(item.status==="published"?(item.data&&item.data.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง");
+        var small=document.createElement("small");
+        small.textContent=(item.__collection==="Features"?"Feature · "+(engineLabels[item.engineId]||item.engineId)+" · ":"Engine · ")+(item.status==="published"?(item.data&&item.data.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง");
         button.appendChild(strong);button.appendChild(small);button.addEventListener("click",function(){selectRecord(item);});
         target.appendChild(button);
       });
-      message("โหลดรายการศาสตร์แล้ว "+list.length+" รายการ");
+      message("โหลดรายการแล้ว "+list.length+" รายการ · Engine "+engines.length+" · Feature "+features.length);
     }catch(error){message(error.message,true);}
   }
   function preview() {
@@ -261,7 +272,8 @@
   async function save(publish) {
     try {
       if(publish&&!previewPassed)throw new Error("กรุณาทดลอง Preview ให้ได้ผลลัพธ์ตรงกับเงื่อนไขก่อนเผยแพร่");
-      var rec=record();
+      var rec=record(),collection=rec.collection;
+      delete rec.collection;
       if(!rec.title)throw new Error("กรุณากรอกชื่อที่จะแสดงบนหน้า Main");
       if(selected&&selected.status==="published"&&!publish){
         rec.data=Object.assign({},selected.data||{},{draftDefinition:rec.data});
@@ -269,12 +281,12 @@
       }else if(selected&&selected.status==="published"&&publish){
         rec.status="published";
       }
-      var saved=await request("predictionSave",{collection:"Engines",record:rec});
-      selected=saved;
+      var saved=await request("predictionSave",{collection:collection,record:rec});
+      selected=saved;selected.__collection=collection;selectedCollection=collection;
       if(publish){
-        var result=await request("predictionPublish",{collection:"Engines",id:saved.id});
-        selected=result.record;
-        message("เผยแพร่ศาสตร์สำเร็จ — ศาสตร์นี้พร้อมให้หน้า Main โหลดไปแสดงผล");
+        var result=await request("predictionPublish",{collection:collection,id:saved.id});
+        selected=result.record;selected.__collection=collection;
+        message((collection==="Features"?"เผยแพร่ Feature สำเร็จ — จะแสดงภายใน Engine ที่เลือก":"เผยแพร่ Engine สำเร็จ — พร้อมให้หน้า Main ใช้งาน"));
       }else message(selected.status==="published"?"บันทึกฉบับร่างแล้ว — หน้า Main ยังคงใช้เวอร์ชันที่เผยแพร่เดิม":"บันทึกแบบร่างสำเร็จ");
       await load();selectRecord(selected);
     }catch(error){message(error.message,true);}
@@ -293,9 +305,10 @@
     if(!selected||selected.status!=="published")return;
     try{
       var hiddenRecord=Object.assign({},selected,{status:"inactive"});
-      var result=await request("predictionSave",{collection:"Engines",record:hiddenRecord});
-      selected=result;await load();selectRecord(result);
-      message("ซ่อนศาสตร์จากหน้า Main แล้ว — ข้อมูลและสูตรยังอยู่ในคลัง");
+      var result=await request("predictionSave",{collection:selectedCollection,record:hiddenRecord});
+      selected=result;selected.__collection=selectedCollection;
+      await load();selectRecord(result);
+      message("ซ่อนจากหน้า Main แล้ว — ข้อมูลและสูตรยังอยู่ในคลัง Admin");
     }catch(error){message(error.message,true);}
   });
   $("customFormula").addEventListener("input",invalidatePreview);
