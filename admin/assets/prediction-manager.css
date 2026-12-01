@@ -82,3 +82,7 @@
 .prediction-weather-manager>p{margin:8px 0;font-size:12px}
 .prediction-editor-actions{position:sticky;bottom:0;padding:12px 0 4px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 24%)}
 @media(max-width:760px){.prediction-editor{padding:14px}.render-block-editor textarea{min-height:190px}.prediction-editor-actions{position:static}}
+
+
+/* Keep advanced per-block display controls and technical metadata out of the everyday editor UI. */
+.prediction-manager .render-block-options{display:none!important}
