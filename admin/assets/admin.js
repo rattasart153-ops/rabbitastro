@@ -38,6 +38,8 @@
     $("showEngines").classList.add("active");
     if (typeof window.RABBITASTRO_APPLY_SYSTEM_VISIBILITY === "function") window.RABBITASTRO_APPLY_SYSTEM_VISIBILITY();
     if (typeof window.RABBITASTRO_RELOAD_PREDICTIONS === "function") window.RABBITASTRO_RELOAD_PREDICTIONS();
+    window.RABBITASTRO_ADMIN_READY = true;
+    window.dispatchEvent(new Event("rabbitastro:admin-ready"));
   }
 
   function clearSession() {
