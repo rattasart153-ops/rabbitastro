@@ -319,7 +319,8 @@ function validateRecord(collection, record) {
   if (collection === "Features" && String(record.id || "").indexOf("feature-") === 0 && record.data && record.data.kind === "custom-discipline") {
     validateCustomDefinition(record.data);
     if (!["engine1","engine2","engine3","engine4"].includes(String(record.engineId || ""))) throw new Error("INVALID_ENGINE");
-  }\n  if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
+  }
+  if (collection === "Engines" && String(record.engineId || record.id).indexOf("custom-") === 0) {
     if (record.id !== record.engineId) throw new Error("INVALID_CUSTOM_DISCIPLINE");
     const definitions = [record.data || {}];
     if (record.data && record.data.draftDefinition) definitions.push(record.data.draftDefinition);
