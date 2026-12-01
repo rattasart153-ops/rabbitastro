@@ -110,3 +110,67 @@
 .prediction-manager .prediction-weather-manager {
   display:block!important;
 }
+
+
+/* Unified prediction view: match the continuous Main results layout */
+.prediction-editor .render-block-manager{
+  margin:16px 0;
+  padding:18px;
+  border:1px solid #eadfd5;
+  border-radius:14px;
+  background:#fff;
+}
+.prediction-editor .render-block-manager-heading{
+  display:block;
+  margin:0 0 14px;
+}
+.prediction-editor .render-block-manager-heading strong{
+  display:block;
+  color:#59483d;
+  font-size:16px;
+}
+.prediction-editor .render-block-manager>p{display:none}
+.prediction-editor .render-block-list{
+  display:block;
+  margin:0;
+  padding:0;
+}
+.prediction-editor .render-block-editor{
+  display:block;
+  margin:0;
+  padding:16px 0;
+  border:0;
+  border-bottom:1px solid #eee5dd;
+  border-radius:0;
+  background:transparent;
+}
+.prediction-editor .render-block-editor:first-child{padding-top:0}
+.prediction-editor .render-block-editor:last-child{padding-bottom:0;border-bottom:0}
+.prediction-editor .render-block-heading{display:block;margin:0 0 8px}
+.prediction-editor .render-block-heading label{display:grid;gap:6px}
+.prediction-editor .render-block-heading label span{
+  color:#59483d;
+  font-size:15px;
+  font-weight:700;
+}
+.prediction-editor .render-block-editor>textarea{
+  display:block;
+  width:100%;
+  min-height:120px;
+  border:1px solid #e8ded5;
+  border-radius:10px;
+  padding:12px;
+  background:#fffdfb;
+  color:#30251f;
+  font:inherit;
+  font-size:14px;
+  line-height:1.8;
+}
+.prediction-editor .render-block-editor>textarea:disabled{
+  border-color:transparent;
+  background:transparent;
+  padding:0;
+  resize:none;
+  color:#30251f;
+}
+.prediction-editor .render-block-options{display:none!important}
