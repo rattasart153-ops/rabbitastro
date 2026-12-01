@@ -678,6 +678,10 @@
     $("predictionEngineFilter").disabled=shared;
     if(shared)$("predictionEngineFilter").value="";
   });
+  window.addEventListener("rabbitastro:admin-ready", function () {
+    $("showPredictions").click();
+  });
+  if (window.RABBITASTRO_ADMIN_READY) $("showPredictions").click();
   $("predictionCollection").dispatchEvent(new Event("change"));
   setEditing(false);
 })();
