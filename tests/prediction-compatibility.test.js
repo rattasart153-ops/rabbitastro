@@ -176,6 +176,7 @@ test('Main-facing render blocks are shared with Admin while Admin-only blocks st
   }] };
   const previousActive = globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS;
   const previousHidden = globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS;
+  const previousAdminMode = globalThis.RABBITASTRO_ADMIN_MODE;
   try {
     globalThis.RABBITASTRO_ADMIN_MODE = false;
     globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
@@ -195,7 +196,8 @@ test('Main-facing render blocks are shared with Admin while Admin-only blocks st
       ['shared', 'legacy-main', 'private']
     );
   } finally {
-    globalThis.RABBITASTRO_ADMIN_MODE = false;
+    if (previousAdminMode === undefined) delete globalThis.RABBITASTRO_ADMIN_MODE;
+    else globalThis.RABBITASTRO_ADMIN_MODE = previousAdminMode;
     if (previousActive === undefined) delete globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS;
     else globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS = previousActive;
     if (previousHidden === undefined) delete globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS;
