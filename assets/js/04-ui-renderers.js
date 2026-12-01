@@ -2881,6 +2881,14 @@ document.addEventListener("DOMContentLoaded", function () {
   }, true);
 
   var btnCalcTarotRune = document.getElementById("btnCalcTarotRune");
+  window.addEventListener("rabbitastro:predictions-updated", function () {
+    if (!resultsBox || resultsBox.style.display !== "block") return;
+    var active = activeTabId();
+    if (!active) return;
+    try { showResultFor(active, false); }
+    catch (error) { console.warn("Published prediction refresh skipped:", error); }
+  });
+
   if (btnCalcTarotRune) btnCalcTarotRune.addEventListener("click", function(e){
     if(e) e.preventDefault();
     if(resultsBox){ resultsBox.style.display='none'; resultsBox.innerHTML=''; }
