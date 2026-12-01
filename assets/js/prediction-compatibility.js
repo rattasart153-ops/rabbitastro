@@ -318,17 +318,40 @@
   };
 
   if (typeof window !== 'undefined' && window.RABBITASTRO_ADMIN_MODE !== true && typeof window.fetch === 'function') {
-    window.fetch('/api/public-predictions', { method: 'GET', cache: 'no-store', credentials: 'same-origin' })
-      .then(function (response) { if (!response.ok) throw new Error('PUBLIC_PREDICTIONS_UNAVAILABLE'); return response.json(); })
-      .then(function (data) {
-        if (!data || !data.ok || !data.runtime) throw new Error('INVALID_PUBLIC_PREDICTIONS');
-        window.RABBITASTRO_PREDICTION_RUNTIME = data.runtime;
-        window.dispatchEvent(new CustomEvent('rabbitastro:predictions-ready', { detail: { count: (data.runtime.Predictions || []).length } }));
-      })
-      .catch(function (error) {
-        // Legacy JS data remains the fallback; a missing/unpublished central collection is non-fatal.
-        if (window.console && console.info) console.info('Rabbitastro central predictions unavailable; using legacy fallback.', error.message);
+    var publicRuntimeSnapshot = "";
+    var publicRuntimeLoaded = false;
+    function reloadPublicPredictions() {
+      return window.fetch('/api/public-predictions', { method: 'GET', cache: 'no-store', credentials: 'same-origin' })
+        .then(function (response) { if (!response.ok) throw new Error('PUBLIC_PREDICTIONS_UNAVAILABLE'); return response.json(); })
+        .then(function (data) {
+          if (!data || !data.ok || !data.runtime) throw new Error('INVALID_PUBLIC_PREDICTIONS');
+          var snapshot = JSON.stringify(data.runtime);
+          var changed = publicRuntimeLoaded && snapshot !== publicRuntimeSnapshot;
+          publicRuntimeSnapshot = snapshot;
+          publicRuntimeLoaded = true;
+          window.RABBITASTRO_PREDICTION_RUNTIME = data.runtime;
+          window.dispatchEvent(new CustomEvent(changed ? 'rabbitastro:predictions-updated' : 'rabbitastro:predictions-ready', {
+            detail: { count: (data.runtime.Predictions || []).length, checkedAt: Date.now() }
+          }));
+          return data.runtime;
+        })
+        .catch(function (error) {
+          // Keep the last known good runtime; retry on the next scheduled check.
+          if (window.console && console.info) console.info('Rabbitastro central predictions unavailable; keeping the last loaded version.', error.message);
+          throw error;
+        });
+    }
+    window.RABBITASTRO_RELOAD_PREDICTIONS = reloadPublicPredictions;
+    reloadPublicPredictions().catch(function () {});
+    // Poll every 30 seconds so a published change reaches an already-open Main page within 60 seconds.
+    if (!window.__RABBITASTRO_PUBLIC_PREDICTION_REFRESH__) {
+      window.__RABBITASTRO_PUBLIC_PREDICTION_REFRESH__ = window.setInterval(function () {
+        if (!document || document.visibilityState !== 'hidden') reloadPublicPredictions().catch(function () {});
+      }, 30000);
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') reloadPublicPredictions().catch(function () {});
       });
+    }
   }
 
   return adapter;
