@@ -192,7 +192,8 @@
     $("customKind").disabled=true;
     $("customTargetEngineWrap").hidden=selectedCollection!=="Features";
     $("customTargetEngine").value=item.engineId||"engine1";
-    $("customHide").hidden=item.status!=="published";
+    $("customHide").hidden=["published","inactive"].indexOf(item.status)<0;
+    $("customHide").textContent=item.status==="inactive"?"แสดงบนหน้า Main อีกครั้ง":"ซ่อนจากหน้า Main";
     var d=item.data||{},editorData=d.draftDefinition||d;
     $("customSlug").value=String(item.id||"").replace(/^(custom-|feature-)/,"");
     $("customSlug").disabled=true;
@@ -304,13 +305,14 @@
   $("customSaveDraft").addEventListener("click",function(){save(false);});
   $("customPublish").addEventListener("click",function(){save(true);});
   $("customHide").addEventListener("click",async function(){
-    if(!selected||selected.status!=="published")return;
+    if(!selected||["published","inactive"].indexOf(selected.status)<0)return;
     try{
-      var hiddenRecord=Object.assign({},selected,{status:"inactive"});
+      var nextStatus=selected.status==="inactive"?"published":"inactive";
+      var hiddenRecord=Object.assign({},selected,{status:nextStatus});
       var result=await request("predictionSave",{collection:selectedCollection,record:hiddenRecord});
       selected=result;selected.__collection=selectedCollection;
       await load();selectRecord(result);
-      message("ซ่อนจากหน้า Main แล้ว — ข้อมูลและสูตรยังอยู่ในคลัง Admin");
+      message(nextStatus==="inactive"?"ซ่อนจากหน้า Main แล้ว — ข้อมูลและสูตรยังอยู่ในคลัง Admin":"เปิดแสดงบนหน้า Main อีกครั้งแล้ว");
     }catch(error){message(error.message,true);}
   });
   $("customFormula").addEventListener("input",invalidatePreview);
