@@ -37,7 +37,9 @@
     if (!response.ok || !data.ok) throw new Error(data.message || "ไม่สามารถดำเนินการได้");
     return data;
   }
-  function currentCollection() { return $("predictionCollection").value; }
+  function defaultCollection(engine) { return ({engine1:"Predictions",engine2:"Predictions",engine3:"Engine3Predictions",engine4:"Engine4Predictions"})[engine] || "Predictions"; }
+  function collectionsForEngine(engine) { return engine === "engine3" ? ["Engine3Predictions","Engine3AdminPredictions"] : [defaultCollection(engine)]; }
+  function currentCollection() { return selectedRecord && selectedRecord.__sourceCollection || defaultCollection(currentEngine()); }
   function currentEngine() {
     return $("predictionEngineFilter").value || "engine1";
   }
@@ -590,8 +592,11 @@
   async function loadRecords() {
     setMessage("กำลังโหลดคลังคำทำนาย…");
     try {
-      var result = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
-      records = (result.records || []).filter(function(record){return record.engineId===currentEngine();});
+      var sources = collectionsForEngine(currentEngine());
+      var results = await Promise.all(sources.map(function(collection){return request("predictionList", { collection: collection, engineId: currentEngine() });}));
+      records = results.reduce(function(all,result){
+        return all.concat((result.records || []).filter(function(record){return record.engineId===currentEngine();}).map(function(record){return Object.assign({},record,{__sourceCollection:result.collection||sources[results.indexOf(result)]});}));
+      },[]);
       selectedId = "";
       selectedRecord = null;
       fillEditor({});
@@ -625,12 +630,13 @@
     catch (error) { setMessage(error.message, true); return; }
     $("predictionConfirm").disabled = true;
     try {
-      var result = await request("predictionSave", { collection: currentCollection(), record: record });
+      var sourceCollection = currentCollection();
+      var result = await request("predictionSave", { collection: sourceCollection, record: record });
       if (typeof window.RABBITASTRO_RELOAD_PREDICTIONS === "function") await window.RABBITASTRO_RELOAD_PREDICTIONS();
       var resultRecord = result.record || record;
-      var fresh = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
-      records = fresh.records || [];
-      selectedRecord = records.find(function (item) { return item.id === resultRecord.id; }) || resultRecord;
+      var fresh = await request("predictionList", { collection: sourceCollection, engineId: currentEngine() });
+      records = records.filter(function(item){return !(item.id===resultRecord.id && item.__sourceCollection===sourceCollection);}).concat((fresh.records||[]).map(function(item){return Object.assign({},item,{__sourceCollection:sourceCollection});}));
+      selectedRecord = records.find(function (item) { return item.id === resultRecord.id && item.__sourceCollection===sourceCollection; }) || Object.assign({},resultRecord,{__sourceCollection:sourceCollection});
       selectedId = selectedRecord.id;
       fillEditor(selectedRecord);
       setEditing(false);
@@ -688,11 +694,12 @@
     try {
       // Publish the current editor contents: first persist them as Draft, then publish.
       var record = readEditor();
-      await request("predictionSave", { collection: currentCollection(), record: record });
-      var result = await request("predictionPublish", { collection: currentCollection(), id: selectedId });
-      var fresh = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
-      records = fresh.records || [];
-      selectedRecord = records.find(function (item) { return item.id === selectedId; }) || result.record;
+      var sourceCollection = currentCollection();
+      await request("predictionSave", { collection: sourceCollection, record: record });
+      var result = await request("predictionPublish", { collection: sourceCollection, id: selectedId });
+      var fresh = await request("predictionList", { collection: sourceCollection, engineId: currentEngine() });
+      records = records.filter(function(item){return !(item.id===selectedId && item.__sourceCollection===sourceCollection);}).concat((fresh.records||[]).map(function(item){return Object.assign({},item,{__sourceCollection:sourceCollection});}));
+      selectedRecord = records.find(function (item) { return item.id === selectedId && item.__sourceCollection===sourceCollection; }) || Object.assign({},result.record,{__sourceCollection:sourceCollection});
       fillEditor(selectedRecord);
       setEditing(false);
       renderList();
