@@ -165,10 +165,15 @@
     def.icon=$("customIcon").value.trim()||"🔮";
     def.category=$("customCategory").value.trim();
     core.validateDefinition(def);
-    var kind=$("customKind").value;\n    var collection=kind==="feature"?"Features":"Engines";\n    var targetEngine=kind==="feature"?$("customTargetEngine").value:id;\n    def.kind="custom-discipline";\n    return {collection:collection,id:id,engineId:targetEngine,parentId:kind==="feature"?"CUSTOM_FEATURE":"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
+    var kind=$("customKind").value;
+    var collection=kind==="feature"?"Features":"Engines";
+    var targetEngine=kind==="feature"?$("customTargetEngine").value:id;
+    def.kind="custom-discipline";
+    return {collection:collection,id:id,engineId:targetEngine,parentId:kind==="feature"?"CUSTOM_FEATURE":"",name:slug,title:$("customTitle").value.trim(),description:$("customDescription").value.trim(),content:"",data:def,priority:100,status:"draft",sortOrder:100};
   }
   function resetEditor() {
-    selected=null;selectedCollection="Engines";inputs=[];rules=[];previewPassed=false;lastPreview=null;$("customHide").hidden=true;$("customKind").disabled=false;\n    $("customKind").value="engine";$("customTargetEngineWrap").hidden=true;
+    selected=null;selectedCollection="Engines";inputs=[];rules=[];previewPassed=false;lastPreview=null;$("customHide").hidden=true;$("customKind").disabled=false;
+    $("customKind").value="engine";$("customTargetEngineWrap").hidden=true;
     $("customSlug").disabled=false;
     ["customSlug","customTitle","customDescription","customCategory"].forEach(function(id){$(id).value="";});$("customFormula").value="birth_day * 3 + birth_month";$("customIcon").value="🔮";applyDisplay({});
     $("customInputsList").textContent="";$("customRulesList").textContent="";
@@ -193,7 +198,8 @@
     (editorData.inputs||[]).forEach(createInputRow);(editorData.rules||[]).forEach(createRuleRow);
     $("customEmptyState").hidden=true;$("customEditorForm").hidden=false;
     $("customPreviewInputs").textContent="";$("customPreviewResult").textContent="";
-    $("customKind").disabled=true;\n    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?(d.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง"));
+    $("customKind").disabled=true;
+    message("กำลังแก้ไข: "+(item.title||item.id)+" · สถานะ "+(item.status==="published"?(d.draftDefinition?"เผยแพร่แล้ว · มีฉบับร่าง":"เผยแพร่แล้ว"):item.status==="inactive"?"ซ่อนอยู่":"ฉบับร่าง"));
   }
   async function load() {
     try {
@@ -276,7 +282,8 @@
 
   $("showCustomDisciplines").addEventListener("click",showPanel);
   ["showEngines","showPredictions","showSystem"].forEach(function(id){var el=$(id);if(el)el.addEventListener("click",function(){panel.hidden=true;$("showCustomDisciplines").classList.remove("active");});});
-  $("customCreateNew").addEventListener("click",resetEditor);\n  $("customKind").addEventListener("change",function(){$("customTargetEngineWrap").hidden=this.value!=="feature";if(selected){selected=null;$("customSlug").disabled=false;}invalidatePreview();});
+  $("customCreateNew").addEventListener("click",resetEditor);
+  $("customKind").addEventListener("change",function(){$("customTargetEngineWrap").hidden=this.value!=="feature";if(selected){selected=null;$("customSlug").disabled=false;}invalidatePreview();});
   $("customAddInput").addEventListener("click",function(){createInputRow({type:"number",required:false});});
   $("customAddRule").addEventListener("click",function(){createRuleRow({operator:"gte",value:0,priority:100});});
   $("customPreview").addEventListener("click",preview);
