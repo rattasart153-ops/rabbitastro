@@ -61,9 +61,26 @@ async function readCollection(collection) {
   const path = pathFor(collection);
   const cfg = config();
   const data = await github("/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(cfg.branch));
-  if (data.type !== "file" || !data.content) throw new Error("INVALID_JSON_STORE");
-  const decoded = Buffer.from(data.content.replace(/\n/g, ""), "base64").toString("utf8");
-  const parsed = JSON.parse(decoded);
+  if (data.type !== "file" || !data.sha) throw new Error("INVALID_JSON_STORE");
+
+  // GitHub Contents API may omit file content for files larger than 1 MB.
+  // Fetch the same immutable blob by SHA instead of treating that response as an empty store.
+  let encoded = typeof data.content === "string" ? data.content : "";
+  if (!encoded.trim()) {
+    const blob = await github("/git/blobs/" + encodeURIComponent(data.sha));
+    if (!blob || blob.encoding !== "base64" || typeof blob.content !== "string" || !blob.content.trim()) {
+      throw new Error("INVALID_JSON_STORE");
+    }
+    encoded = blob.content;
+  }
+
+  let parsed;
+  try {
+    const decoded = Buffer.from(encoded.replace(/\s/g, ""), "base64").toString("utf8");
+    parsed = JSON.parse(decoded);
+  } catch (_) {
+    throw new Error("INVALID_JSON_STORE");
+  }
   if (!parsed || parsed.schemaVersion !== 1 || parsed.collection !== collection || !Array.isArray(parsed.records)) {
     throw new Error("INVALID_JSON_STORE");
   }
