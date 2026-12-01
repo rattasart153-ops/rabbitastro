@@ -52,6 +52,10 @@
       option.disabled=!visible;
       if(visible&&!firstAvailable)firstAvailable=option.value;
     });
+    Array.prototype.forEach.call(select.querySelectorAll("optgroup"),function(group){
+      var hasVisible=Array.prototype.some.call(group.querySelectorAll("option"),function(option){return !option.hidden;});
+      group.hidden=!hasVisible;
+    });
     var selected=select.options[select.selectedIndex];
     if(!selected||selected.disabled)select.value=firstAvailable;
   }
