@@ -159,6 +159,50 @@ test('Engine 3 Admin preview can read Draft records while Main and Engine 2 rema
   assert.equal(engine2Draft.getDeity(1), null, 'Engine 2 remains published-only even in Admin mode');
 });
 
+test('Main-facing render blocks are shared with Admin while Admin-only blocks stay private', () => {
+  const runtime = { Predictions: [{
+    id: 'engine1:prediction:matrix-arcana:1',
+    engineId: 'engine1',
+    parentId: 'MATRIX_ARCANA',
+    status: 'published',
+    data: {
+      payload: { arcana: 1, arcanaName: 'The Magician' },
+      renderBlocks: [
+        { id: 'shared', displayOn: 'both', title: 'Shared', content: 'Shared text' },
+        { id: 'legacy-main', displayOn: 'main', title: 'Main', content: 'Main text' },
+        { id: 'private', displayOn: 'admin', title: 'Private', content: 'Admin text' }
+      ]
+    }
+  }] };
+  const previousActive = globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS;
+  const previousHidden = globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS;
+  try {
+    globalThis.RABBITASTRO_ADMIN_MODE = false;
+    globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
+    globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS = [];
+    adapterModule.create(runtime, false).getMatrixArcana(1);
+    assert.deepEqual(
+      globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS.map(block => block.id),
+      ['shared', 'legacy-main']
+    );
+
+    globalThis.RABBITASTRO_ADMIN_MODE = true;
+    globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS = [];
+    globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS = [];
+    adapterModule.create(runtime, true).getMatrixArcana(1);
+    assert.deepEqual(
+      globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS.map(block => block.id),
+      ['shared', 'legacy-main', 'private']
+    );
+  } finally {
+    globalThis.RABBITASTRO_ADMIN_MODE = false;
+    if (previousActive === undefined) delete globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS;
+    else globalThis.RABBITASTRO_ACTIVE_RENDER_BLOCKS = previousActive;
+    if (previousHidden === undefined) delete globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS;
+    else globalThis.RABBITASTRO_HIDDEN_RENDER_BLOCKS = previousHidden;
+  }
+});
+
 test('returns null when central records are unavailable so legacy fallback can run', () => {
   const adapter = adapterModule.create({ Predictions: [] });
   assert.equal(adapter.getMatrixArcana(1), null);
