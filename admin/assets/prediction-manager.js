@@ -347,7 +347,7 @@
   function isInternalMetadataBlock(block) {
     var value=String(block&&block.content!=null?block.content:"").trim();
     if(!value)return false;
-    return /^(?:assets\\/(?:js|css)\\/[A-Za-z0-9_./-]+\\.(?:js|css)|[A-Z][A-Z0-9_]*(?:\\.\\d+)?|engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2})$/.test(value);
+    return /^(?:assets[/](?:js|css)[/][A-Za-z0-9_./-]+[.](?:js|css)|[A-Z][A-Z0-9_]*(?:[.]\d+)?|engine\d+-central-copy-\d{4}-\d{2}-\d{2})$/.test(value);
   }
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
