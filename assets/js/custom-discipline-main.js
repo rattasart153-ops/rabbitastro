@@ -4,6 +4,7 @@
   var mounted={};
   var legacyTabs=["tabPerson","tabGod","tabOreguram","tabTarotRune"];
   var legacyPanels=["enginePerson","engineGod","engineOreguram","engineTarotRune"];
+  var enginePanels={engine1:"enginePerson",engine2:"engineGod",engine3:"engineOreguram",engine4:"engineTarotRune"};
   var labels={};
   function node(tag,className,text){
     var el=document.createElement(tag);
@@ -23,7 +24,11 @@
   }
   legacyTabs.forEach(function(id){
     var btn=document.getElementById(id);
-    if(btn)btn.addEventListener("click",hideCustomForLegacy);
+    if(btn)btn.addEventListener("click",function(){
+      hideCustomForLegacy();
+      document.querySelectorAll(".custom-feature-panel").forEach(function(el){el.hidden=true;});
+      document.querySelectorAll(".custom-feature-launcher").forEach(function(el){el.classList.remove("active");el.setAttribute("aria-expanded","false");});
+    });
   });
   function buildInput(input,host){
     var label=node("label","custom-discipline-field",input.label||input.key);
@@ -127,9 +132,51 @@
     }
     mounted[def.id]=true;
   }
+  function mountFeature(def){
+    if(!def||!def.id||mounted[def.id])return;
+    var data=def.data||{},engineId=String(def.engineId||"");
+    if(data.kind!=="custom-discipline"||!enginePanels[engineId])return;
+    var enginePanel=document.getElementById(enginePanels[engineId]);
+    if(!enginePanel)return;
+    var launchers=enginePanel.querySelector(".custom-feature-launchers");
+    if(!launchers){
+      launchers=node("section","custom-feature-launchers");
+      launchers.appendChild(node("h3","custom-feature-launcher-heading","ฟีเจอร์เพิ่มเติม"));
+      enginePanel.appendChild(launchers);
+    }
+    var title=String(def.title||"ฟีเจอร์ใหม่"),icon=String(data.icon||"✨");
+    var button=node("button","secondary custom-feature-launcher",icon+" "+title);
+    button.type="button";
+    button.setAttribute("aria-expanded","false");
+    var section=node("section","card custom-feature-panel");
+    section.hidden=true;
+    section.appendChild(node("h3","custom-discipline-heading",title));
+    if(def.description)section.appendChild(node("p","custom-discipline-description",def.description));
+    var form=node("div","custom-discipline-form");
+    (data.inputs||[]).forEach(function(input){buildInput(input,form);});
+    var calculateButton=node("button","btn-submit","คำนวณคำทำนาย");
+    calculateButton.type="button";
+    var result=node("div","custom-discipline-result");
+    result.hidden=true;
+    calculateButton.addEventListener("click",function(){calculate(data,def,form,result);});
+    form.appendChild(calculateButton);
+    section.appendChild(form);
+    section.appendChild(result);
+    button.addEventListener("click",function(){
+      var willOpen=section.hidden;
+      enginePanel.querySelectorAll(".custom-feature-panel").forEach(function(el){el.hidden=true;});
+      enginePanel.querySelectorAll(".custom-feature-launcher").forEach(function(el){el.classList.remove("active");el.setAttribute("aria-expanded","false");});
+      section.hidden=!willOpen;
+      if(willOpen){button.classList.add("active");button.setAttribute("aria-expanded","true");}
+    });
+    launchers.appendChild(button);
+    enginePanel.appendChild(section);
+    mounted[def.id]=true;
+  }
   function mount(runtime){
     if(!runtime)return;
     (runtime.CustomDisciplines||[]).forEach(mountOne);
+    (runtime.CustomFeatures||[]).forEach(mountFeature);
   }
   window.addEventListener("rabbitastro:predictions-ready",function(event){mount(event.detail&&event.detail.runtime||window.RABBITASTRO_PREDICTION_RUNTIME);});
   if(window.RABBITASTRO_PREDICTION_RUNTIME)mount(window.RABBITASTRO_PREDICTION_RUNTIME);
