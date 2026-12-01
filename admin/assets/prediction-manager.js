@@ -344,6 +344,11 @@
     });
     return blocks;
   }
+  function isInternalMetadataBlock(block) {
+    var value=String(block&&block.content!=null?block.content:"").trim();
+    if(!value)return false;
+    return /^(?:assets\\/(?:js|css)\\/[A-Za-z0-9_./-]+\\.(?:js|css)|[A-Z][A-Z0-9_]*(?:\\.\\d+)?|engine\\d+-central-copy-\\d{4}-\\d{2}-\\d{2})$/.test(value);
+  }
   function renderBlockEditor(blocks) {
     renderBlocks=JSON.parse(JSON.stringify(Array.isArray(blocks)?blocks:[]));
     var host=$("predictionRenderBlocks"); if(!host)return; host.textContent="";
@@ -353,6 +358,8 @@
       host.appendChild(empty);
     }
     renderBlocks.forEach(function(block,index){
+      // Keep technical source identifiers in the underlying record, but omit them from the editor UI.
+      if(isInternalMetadataBlock(block))return;
       var card=document.createElement("section"); card.className="render-block-editor";
       var headingRow=document.createElement("div"); headingRow.className="render-block-heading";
       var titleLabel=document.createElement("label");titleLabel.className="prediction-block-title";
