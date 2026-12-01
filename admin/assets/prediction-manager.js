@@ -427,45 +427,55 @@
       host.appendChild(empty);
     }
     renderBlocks.forEach(function(block,index){
-      // Keep technical source identifiers in the underlying record, but omit them from the editor UI.
       if(isInternalMetadataBlock(block))return;
-      var card=document.createElement("section"); card.className="render-block-editor";
-      var headingRow=document.createElement("div"); headingRow.className="render-block-heading";
-      var titleLabel=document.createElement("label");titleLabel.className="prediction-block-title";
-      var titleCaption=document.createElement("span");titleCaption.textContent="หัวข้อ";
-      var title=document.createElement("input"); title.type="text"; title.maxLength=200;
-      title.value=block.title||labelForPath(block.sourcePath); title.disabled=!editing;
-      title.placeholder="เช่น ภาพรวมคำทำนาย";
-      title.addEventListener("input",function(){block.title=title.value;});
-      titleLabel.append(titleCaption,title);headingRow.appendChild(titleLabel);
-      var input=document.createElement("textarea");
-      input.value=block.content==null?"":String(block.content);
-      input.disabled=!editing; input.placeholder="พิมพ์หรือแก้ไขคำทำนายตรงนี้…";
-      input.setAttribute("aria-label","เนื้อหา "+(block.title||labelForPath(block.sourcePath)));
-      input.addEventListener("input",function(){block.content=input.value;});
+      // Use the same result-card structure as Main, with inline editing for Full Admin.
+      var card=document.createElement("section"); card.className="pred-block prediction-main-live-block";
+      card.style.backgroundColor=block.styleCustomized===true?block.background:"#fffaf5";
+      card.style.color=block.styleCustomized===true?block.textColor:"#30251f";
+      card.style.borderColor=block.styleCustomized===true?block.borderColor:"#f0e3d8";
+      var heading=document.createElement("h4");
+      heading.className="prediction-main-live-title";
+      heading.textContent=block.title||labelForPath(block.sourcePath)||"คำทำนาย";
+      heading.contentEditable=editing?"true":"false";
+      heading.setAttribute("role","textbox");
+      heading.setAttribute("aria-label","หัวข้อคำทำนาย");
+      heading.setAttribute("aria-multiline","false");
+      heading.spellcheck=false;
+      heading.addEventListener("input",function(){block.title=heading.innerText||heading.textContent||"";});
+      heading.addEventListener("paste",function(event){event.preventDefault();var value=(event.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,value);});
+      var body=document.createElement("div");
+      body.className="pred-section-item prediction-main-live-content";
+      body.textContent=block.content==null?"":String(block.content);
+      body.style.whiteSpace="pre-wrap";
+      body.contentEditable=editing?"true":"false";
+      body.setAttribute("role","textbox");
+      body.setAttribute("aria-label","เนื้อหาคำทำนาย "+(block.title||index+1));
+      body.setAttribute("aria-multiline","true");
+      body.spellcheck=true;
+      body.addEventListener("input",function(){block.content=String(body.innerText||body.textContent||"").replace(/\\r\\n?/g,"\\n");});
+      body.addEventListener("paste",function(event){event.preventDefault();var value=(event.clipboardData||window.clipboardData).getData("text/plain");document.execCommand("insertText",false,value);});
       var options=document.createElement("details");options.className="render-block-options";
       var summary=document.createElement("summary");summary.textContent="ตั้งค่าการแสดงผลและจัดการส่วนนี้";
       var optionBody=document.createElement("div");optionBody.className="render-block-options-body";
-      var target=document.createElement("label"); target.className="render-block-target";
-      var targetTitle=document.createElement("strong"); targetTitle.textContent="แสดงที่ไหน";
-      var targetSelect=document.createElement("select"); targetSelect.disabled=!editing;
+      var target=document.createElement("label");target.className="render-block-target";
+      var targetTitle=document.createElement("strong");targetTitle.textContent="แสดงที่ไหน";
+      var targetSelect=document.createElement("select");targetSelect.disabled=!editing;
       [["both","แสดงทั้งหน้า Main และ Admin"],["admin","แสดงเฉพาะหน้า Admin"]].forEach(function(option){
         var node=document.createElement("option");node.value=option[0];node.textContent=option[1];targetSelect.appendChild(node);
       });
-      // Main-facing content is shared with Admin; only explicitly Admin-only blocks stay private.
       targetSelect.value=block.displayOn==="admin"?"admin":"both";
       targetSelect.addEventListener("change",function(){block.displayOn=targetSelect.value;});
       target.append(targetTitle,targetSelect);
-      var visibility=document.createElement("label"); visibility.className="render-block-visibility";
-      var visible=document.createElement("input"); visible.type="checkbox"; visible.checked=block.visible!==false; visible.disabled=!editing;
+      var visibility=document.createElement("label");visibility.className="render-block-visibility";
+      var visible=document.createElement("input");visible.type="checkbox";visible.checked=block.visible!==false;visible.disabled=!editing;
       visible.addEventListener("change",function(){block.visible=visible.checked;});
-      var visibilityText=document.createElement("span"); visibilityText.textContent="แสดงส่วนนี้ในหน้า Main";
+      var visibilityText=document.createElement("span");visibilityText.textContent="แสดงส่วนนี้ในหน้า Main";
       visibility.append(visible,visibilityText);
-      var remove=document.createElement("button"); remove.type="button"; remove.className="danger render-block-delete";
-      remove.textContent="ลบส่วนคำทำนายนี้"; remove.hidden=!editing; remove.disabled=!editing;
+      var remove=document.createElement("button");remove.type="button";remove.className="danger render-block-delete";
+      remove.textContent="ลบส่วนคำทำนายนี้";remove.hidden=!editing;remove.disabled=!editing;
       remove.addEventListener("click",function(){var removed=renderBlocks[index];if(removed&&removed.sourcePath&&removedRenderPaths.indexOf(removed.sourcePath)<0)removedRenderPaths.push(removed.sourcePath);renderBlocks.splice(index,1);renderBlockEditor(renderBlocks);});
       optionBody.append(target,visibility,remove);options.append(summary,optionBody);
-      card.append(headingRow,input,options); host.appendChild(card);
+      card.append(heading,body,options);host.appendChild(card);
     });
   }
   function renderEmotionalWeatherEditor(value) {
