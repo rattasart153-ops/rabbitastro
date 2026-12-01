@@ -4,6 +4,8 @@
   var panel = $("customDisciplinePanel");
   if (!panel) return;
   var selected = null;
+  var selectedCollection = "Engines";
+  var engineLabels = {engine1:"Engine 1 · ดวงบุคคล",engine2:"Engine 2 · เทพประจำตัว",engine3:"Engine 3 · โอเรกุรัม",engine4:"Engine 4 · ไพ่ทาโรต์ + รูน"};
   var library = [];
   var inputs = [];
   var rules = [];
