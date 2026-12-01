@@ -19,7 +19,8 @@ test('public prediction endpoint exposes only published allowlisted records acro
       ],
       secret: 'hidden'
     }, history: [{ version: 1 }] },
-    { id: 'e1-draft', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },\n    { id: 'e1-main-hidden', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Hidden from Main', content: '', data: { mainVisible: false, payload: { arcana: 2 } } },
+    { id: 'e1-draft', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
+    { id: 'e1-main-hidden', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Hidden from Main', content: '', data: { mainVisible: false, payload: { arcana: 2 } } },
     { id: 'e2-deity', engineId: 'engine2', parentId: 'GOD_DATA', status: 'published', title: 'Deity', content: '', data: { payload: { rabbitNumber: 1, godInfo: { name: 'Deity' }, godRitual: {} }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e2-wrong-parent', engineId: 'engine2', parentId: 'OTHER', status: 'published', title: 'Wrong', content: '', data: { payload: {} } },
     { id: 'e3-question', engineId: 'engine3', parentId: 'OREGURAM_QUESTIONS', status: 'published', title: 'Question', content: '', data: { payload: { id: 1, text: 'Question' }, secret: 'hidden' }, history: [{ version: 1 }] },
