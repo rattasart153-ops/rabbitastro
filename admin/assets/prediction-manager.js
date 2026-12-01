@@ -449,10 +449,11 @@
       var target=document.createElement("label"); target.className="render-block-target";
       var targetTitle=document.createElement("strong"); targetTitle.textContent="แสดงที่ไหน";
       var targetSelect=document.createElement("select"); targetSelect.disabled=!editing;
-      [["both","แสดงทั้งหน้า Main และ Admin"],["main","แสดงเฉพาะหน้า Main"],["admin","แสดงเฉพาะหน้า Admin"]].forEach(function(option){
+      [["both","แสดงทั้งหน้า Main และ Admin"],["admin","แสดงเฉพาะหน้า Admin"]].forEach(function(option){
         var node=document.createElement("option");node.value=option[0];node.textContent=option[1];targetSelect.appendChild(node);
       });
-      targetSelect.value=["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both";
+      // Main-facing content is shared with Admin; only explicitly Admin-only blocks stay private.
+      targetSelect.value=block.displayOn==="admin"?"admin":"both";
       targetSelect.addEventListener("change",function(){block.displayOn=targetSelect.value;});
       target.append(targetTitle,targetSelect);
       var visibility=document.createElement("label"); visibility.className="render-block-visibility";
@@ -507,16 +508,20 @@
     return renderBlocks.map(function(block,index){
       if(!String(block.title||"").trim()&&!String(block.content||"").trim())throw new Error("กล่อง Render ที่ "+(index+1)+" ต้องมีหัวข้อหรือเนื้อหา");
       function color(value,fallback){return /^#[0-9a-f]{6}$/i.test(value||"")?value:fallback;}
-      var displayOn=["main","admin","both"].indexOf(block.displayOn)>=0?block.displayOn:"both";
+      var displayOn=block.displayOn==="admin"?"admin":"both";
       var clean={id:String(block.id||"render-"+(index+1)).slice(0,120),sourcePath:String(block.sourcePath||""),sourceType:String(block.sourceType||"string"),title:String(block.title||"").slice(0,200),content:String(block.content||"").slice(0,12000),background:color(block.background,"#fffaf0"),textColor:color(block.textColor,"#3b3028"),borderColor:color(block.borderColor,"#ead7bd"),styleCustomized:!!block.styleCustomized,visible:block.visible!==false,displayOn:displayOn};
-      if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
-      else if(clean.sourcePath.indexOf("__recordContentObject.")===0)setPayloadPath(data.__recordContentObject,clean.sourcePath.slice("__recordContentObject.".length),clean.content,clean.sourceType);
-      else if(clean.sourcePath.indexOf("__recordFields.")===0){
-        data.__recordFields=data.__recordFields||{};
-        setPayloadPath(data.__recordFields,clean.sourcePath.slice("__recordFields.".length),clean.content,clean.sourceType);
+      // Admin-only edits are stored in their render block and must not overwrite
+      // the shared payload consumed by the public Main page.
+      if(displayOn!=="admin"){
+        if(clean.sourcePath==="__recordContent")data.__recordContent=clean.content;
+        else if(clean.sourcePath.indexOf("__recordContentObject.")===0)setPayloadPath(data.__recordContentObject,clean.sourcePath.slice("__recordContentObject.".length),clean.content,clean.sourceType);
+        else if(clean.sourcePath.indexOf("__recordFields.")===0){
+          data.__recordFields=data.__recordFields||{};
+          setPayloadPath(data.__recordFields,clean.sourcePath.slice("__recordFields.".length),clean.content,clean.sourceType);
+        }
+        else if(clean.sourcePath.indexOf("data.")===0)setPayloadPath(data,clean.sourcePath.slice(5),clean.content,clean.sourceType);
+        else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
       }
-      else if(clean.sourcePath.indexOf("data.")===0)setPayloadPath(data,clean.sourcePath.slice(5),clean.content,clean.sourceType);
-      else if(clean.sourcePath&&data.payload)setPayloadPath(data.payload,clean.sourcePath,clean.content,clean.sourceType);
       return clean;
     });
   }
