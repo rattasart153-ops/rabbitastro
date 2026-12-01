@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     const allowedEngine4Parents = new Set(["TAROT_MAJOR", "TAROT_MINOR", "TAROT_SELF_REFLECTION", "TAROT_SUIT_SELF", "TAROT_RANK_SELF", "RUNE_DATA", "RUNE_SELF_REFLECTION", "CRYSTAL_DATA"]);
     const predictions = (runtime.Predictions || [])
       .filter((record) =>
-        record.status === "published" && (
+        record.status === "published" && !(record.data && record.data.mainVisible === false) && (
           (record.engineId === "engine1" && allowedEngine1Parents.has(record.parentId)) ||
           (record.engineId === "engine2" && record.parentId === "GOD_DATA") ||
           (record.engineId === "engine3" && allowedEngine3Parents.has(record.parentId)) ||
