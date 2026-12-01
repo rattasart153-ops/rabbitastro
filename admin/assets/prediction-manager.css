@@ -86,3 +86,17 @@
 
 /* Keep advanced per-block display controls and technical metadata out of the everyday editor UI. */
 .prediction-manager .render-block-options{display:none!important}
+
+
+/* Minimal central prediction editor: retain prediction title/content and save actions.
+   Hidden fields and optional managers remain in the DOM/data model for compatibility. */
+.prediction-manager .prediction-fields>label:has(#predictionNameField),
+.prediction-manager .prediction-fields>label:has(#predictionDescriptionField),
+.prediction-manager .editor-simple-hint,
+.prediction-manager .prediction-help,
+.prediction-manager .prediction-weather-manager,
+.prediction-manager .render-block-manager>p,
+.prediction-manager .render-block-options,
+.prediction-manager .prediction-empty-blocks {
+  display:none!important;
+}
