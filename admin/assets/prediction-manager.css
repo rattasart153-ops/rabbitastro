@@ -100,3 +100,13 @@
 .prediction-manager .prediction-empty-blocks {
   display:none!important;
 }
+
+
+/* Restore all prediction content and every Emotional Weather text field.
+   Keep only the internal library label hidden; advanced display controls stay tucked away. */
+.prediction-manager .prediction-fields>label:has(#predictionDescriptionField) {
+  display:grid!important;
+}
+.prediction-manager .prediction-weather-manager {
+  display:block!important;
+}
