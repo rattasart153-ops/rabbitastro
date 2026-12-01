@@ -10,7 +10,15 @@ const source = fs.readFileSync(path.join(__dirname, '..', 'api', 'public-predict
 
 test('public prediction endpoint exposes only published allowlisted records across all four Engines', async () => {
   const store = { async runtime() { return { Predictions: [
-    { id: 'e1-matrix', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Arcana', content: '', data: { payload: { arcana: 1 }, secret: 'hidden' }, history: [{ version: 1 }] },
+    { id: 'e1-matrix', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Arcana', content: '', data: {
+      payload: { arcana: 1 },
+      renderBlocks: [
+        { id: 'shared', displayOn: 'both', content: 'Shared text' },
+        { id: 'legacy-main', displayOn: 'main', content: 'Legacy Main text' },
+        { id: 'private', displayOn: 'admin', content: 'Private Admin text' }
+      ],
+      secret: 'hidden'
+    }, history: [{ version: 1 }] },
     { id: 'e1-draft', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
     { id: 'e2-deity', engineId: 'engine2', parentId: 'GOD_DATA', status: 'published', title: 'Deity', content: '', data: { payload: { rabbitNumber: 1, godInfo: { name: 'Deity' }, godRitual: {} }, secret: 'hidden' }, history: [{ version: 1 }] },
     { id: 'e2-wrong-parent', engineId: 'engine2', parentId: 'OTHER', status: 'published', title: 'Wrong', content: '', data: { payload: {} } },
@@ -32,6 +40,11 @@ test('public prediction endpoint exposes only published allowlisted records acro
   await handler({ method: 'GET' }, res);
   assert.equal(res.statusCode, 200);
   assert.deepEqual(JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(x => x.id))), ['e1-matrix', 'e2-deity', 'e3-question', 'e3-category', 'e4-tarot']);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(res.payload.runtime.Predictions[0].data.renderBlocks.map(block => block.id))),
+    ['shared', 'legacy-main'],
+    'Main API must include shared/Main blocks but never Admin-only blocks'
+  );
   assert.equal(res.payload.runtime.Predictions[1].data.payload.godInfo.name, 'Deity');
   assert.equal(res.payload.runtime.Predictions[1].data.secret, undefined);
   assert.equal(res.payload.runtime.Predictions[1].history, undefined);
