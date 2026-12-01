@@ -183,3 +183,41 @@
 .prediction-record-group-heading span{flex:0 0 auto;color:#8a7a6e;font-size:11px}
 .prediction-record-group .prediction-record-item{background:#fff}
 .prediction-record-group .prediction-record-item:last-child{margin-bottom:0}
+
+/* Live prediction editor mirrors the Main result-card presentation while allowing inline edits. */
+.prediction-editor .prediction-main-live-block{
+  display:block;
+  margin:12px 0;
+  padding:14px 16px;
+  border:1px solid #eadfd5;
+  border-left:4px solid #d3a47b;
+  border-radius:12px;
+  background:#fffaf5;
+  color:#30251f;
+  box-shadow:0 2px 8px rgba(66,48,34,.045);
+}
+.prediction-editor .prediction-main-live-title{
+  margin:0 0 9px;
+  color:#59483d;
+  font-size:15px;
+  line-height:1.55;
+  font-weight:700;
+}
+.prediction-editor .prediction-main-live-content{
+  margin:0;
+  color:inherit;
+  font-size:14px;
+  line-height:1.85;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.prediction-editor .prediction-main-live-title[contenteditable="true"],
+.prediction-editor .prediction-main-live-content[contenteditable="true"]{cursor:text}
+.prediction-editor .prediction-main-live-title[contenteditable="true"]:focus,
+.prediction-editor .prediction-main-live-content[contenteditable="true"]:focus{
+  outline:2px solid #d9b58f;
+  outline-offset:4px;
+  border-radius:4px;
+}
+.prediction-editor .prediction-main-live-title[contenteditable="false"],
+.prediction-editor .prediction-main-live-content[contenteditable="false"]{user-select:text}
