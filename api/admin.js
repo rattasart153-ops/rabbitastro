@@ -41,6 +41,7 @@ module.exports=async function handler(req,res){
   try{
    let records=await store.list(body.collection,typeof body.engineId==="string"?body.engineId:"");
    if(session.role!=="full"&&body.collection==="Engines")records=records.filter((record)=>String(record.id||"").indexOf("custom-")!==0);
+   if(session.role!=="full"&&body.collection==="Features")records=records.filter((record)=>String(record.id||"").indexOf("feature-")!==0);
    return res.status(200).json({ok:true,collection:body.collection,records});
   }
   catch(error){return sendError(res,error);}
