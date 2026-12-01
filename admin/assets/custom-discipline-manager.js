@@ -188,7 +188,7 @@
     selected=item;previewPassed=false;lastPreview=null;
     $("customHide").hidden=item.status!=="published";
     var d=item.data||{};var editorData=d.draftDefinition||d;
-    $("customSlug").value=String(item.id||"").replace(/^custom-/,"");
+    $("customSlug").value=String(item.id||"").replace(/^(custom-|feature-)/,"");
     $("customSlug").disabled=true;
     $("customTitle").value=item.title||"";
     $("customDescription").value=item.description||"";
