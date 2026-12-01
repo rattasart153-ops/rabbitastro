@@ -10,6 +10,8 @@
   function showLogin(message) {
     dashboard.hidden = true;
     loginPanel.hidden = false;
+    $("logoutButton").hidden = true;
+    dashboard.classList.remove("readonly-dashboard");
     if (message) $("loginMessage").textContent = message;
   }
 
@@ -20,10 +22,13 @@
     sessionStorage.setItem("rabbitastro_admin_role", role);
     loginPanel.hidden = true;
     dashboard.hidden = false;
+    $("logoutButton").hidden = false;
     $("enginesPanel").hidden = false;
-    $("showEngines").classList.add("active");
     var full = role === "full";
-    if ($("showPredictions")) $("showPredictions").hidden = false;
+    dashboard.classList.toggle("readonly-dashboard", !full);
+    if ($("adminNav")) $("adminNav").hidden = !full;
+    $("showEngines").classList.add("active");
+    if ($("showPredictions")) $("showPredictions").hidden = !full;
     if ($("predictionInitialize")) $("predictionInitialize").hidden = !full;
     ["predictionEdit","predictionConfirm","predictionPublish","predictionCancel"].forEach(function (id) {
       var control = $(id);
@@ -34,6 +39,7 @@
     ["customCreateNew","customAddInput","customAddRule","customPreview","customSaveDraft","customPublish","customHide"].forEach(function(id){var el=$(id);if(el)el.hidden=!full;});
     if ($("predictionManagerPanel")) $("predictionManagerPanel").hidden = true;
     if ($("systemControlsPanel")) $("systemControlsPanel").hidden = true;
+    if ($("customDisciplinePanel")) $("customDisciplinePanel").hidden = true;
     $("showEngines").classList.remove("active");
     $("showEngines").classList.add("active");
     if (typeof window.RABBITASTRO_APPLY_SYSTEM_VISIBILITY === "function") window.RABBITASTRO_APPLY_SYSTEM_VISIBILITY();
