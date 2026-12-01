@@ -39,8 +39,21 @@
   }
   function currentCollection() { return $("predictionCollection").value; }
   function currentEngine() {
-    var collection=currentCollection();
-    return $("predictionEngineFilter").value;
+    return $("predictionEngineFilter").value || "engine1";
+  }
+  function syncCollectionOptions() {
+    var engine=currentEngine(), select=$("predictionCollection");
+    var firstAvailable="";
+    Array.prototype.forEach.call(select.options,function(option){
+      if(!option.value)return;
+      var allowed=String(option.getAttribute("data-engines")||"").split(",");
+      var visible=allowed.indexOf(engine)>=0;
+      option.hidden=!visible;
+      option.disabled=!visible;
+      if(visible&&!firstAvailable)firstAvailable=option.value;
+    });
+    var selected=select.options[select.selectedIndex];
+    if(!selected||selected.disabled)select.value=firstAvailable;
   }
   function displayName(record) { return record.title || record.name || "รายการไม่มีชื่อ"; }
   function engineLabel(id) { return ({engine1:"ดวงบุคคล",engine2:"เทพประจำตัว",engine3:"โอเรกุรัม",engine4:"ไพ่ทาโรต์และรูน"})[id]||"ระบบทำนาย"; }
@@ -76,28 +89,62 @@
   function renderList() {
     var list = $("predictionRecordList");
     list.textContent = "";
-    $("predictionCount").textContent = records.length + " รายการ";
-    if (!records.length) {
+    var engine=currentEngine();
+    var profile=engineEditorProfiles[engine]||engineEditorProfiles.engine1;
+    var visibleRecords=records.filter(function(record){return record.engineId===engine;});
+    $("predictionCount").textContent = visibleRecords.length + " รายการ";
+    if (!visibleRecords.length) {
       var empty = document.createElement("p");
       empty.className = "muted";
-      empty.textContent = "ยังไม่มีข้อมูลในคลังนี้";
+      empty.textContent = "ยังไม่มีคำทำนายในส่วนนี้";
       list.appendChild(empty);
       return;
     }
-    records.forEach(function (record) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "prediction-record-item" + (record.id === selectedId ? " active" : "");
-      var title = document.createElement("strong");
-      title.textContent = displayName(record);
-      var meta = document.createElement("small");
-      var hiddenBlockCount = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks.filter(function (block) { return block && block.visible === false; }).length : 0;
-      meta.textContent = engineLabel(record.engineId) + " · " + statusLabel(record.status) + (hiddenBlockCount ? " · ซ่อนอยู่ " + hiddenBlockCount + " ส่วน" : "");
-      button.appendChild(title);
-      button.appendChild(meta);
-      button.disabled = editing;
-      button.addEventListener("click", function () { selectRecord(record); });
-      list.appendChild(button);
+    var groups=[];
+    var groupMap=Object.create(null);
+    visibleRecords.forEach(function(record){
+      var parent=String(record.parentId||"");
+      var key=parent||"__other__";
+      if(!groupMap[key]){
+        groupMap[key]={key:key,label:profile.parents[parent]||"คำทำนายส่วนอื่น",records:[]};
+        groups.push(groupMap[key]);
+      }
+      groupMap[key].records.push(record);
+    });
+    var parentOrder=Object.keys(profile.parents||{});
+    groups.sort(function(a,b){
+      var ai=parentOrder.indexOf(a.key),bi=parentOrder.indexOf(b.key);
+      if(ai<0)ai=999;
+      if(bi<0)bi=999;
+      return ai-bi;
+    });
+    groups.forEach(function(group){
+      var section=document.createElement("section");
+      section.className="prediction-record-group";
+      var heading=document.createElement("div");
+      heading.className="prediction-record-group-heading";
+      var label=document.createElement("strong");
+      label.textContent=group.label;
+      var count=document.createElement("span");
+      count.textContent=group.records.length+" รายการ";
+      heading.append(label,count);
+      section.appendChild(heading);
+      group.records.forEach(function(record){
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "prediction-record-item" + (record.id === selectedId ? " active" : "");
+        var title = document.createElement("strong");
+        title.textContent = displayName(record);
+        var meta = document.createElement("small");
+        var hiddenBlockCount = record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks.filter(function (block) { return block && block.visible === false; }).length : 0;
+        meta.textContent = statusLabel(record.status) + (hiddenBlockCount ? " · ซ่อนอยู่ " + hiddenBlockCount + " ส่วน" : "");
+        button.appendChild(title);
+        button.appendChild(meta);
+        button.disabled = editing;
+        button.addEventListener("click", function () { selectRecord(record); });
+        section.appendChild(button);
+      });
+      list.appendChild(section);
     });
   }
 
@@ -540,7 +587,7 @@
     setMessage("กำลังโหลดคลังคำทำนาย…");
     try {
       var result = await request("predictionList", { collection: currentCollection(), engineId: currentEngine() });
-      records = result.records || [];
+      records = (result.records || []).filter(function(record){return record.engineId===currentEngine();});
       selectedId = "";
       selectedRecord = null;
       fillEditor({});
@@ -671,17 +718,14 @@
   });
   $("predictionEngineFilter").addEventListener("change", function () {
     if (editing) cancelEdit();
+    syncCollectionOptions();
     loadRecords();
-  });
-  $("predictionCollection").addEventListener("change", function () {
-    var shared=["Engines","Features","Categories","Topics","Variables","Rules","Mappings"].indexOf(currentCollection())>=0;
-    $("predictionEngineFilter").disabled=shared;
-    if(shared)$("predictionEngineFilter").value="";
   });
   window.addEventListener("rabbitastro:admin-ready", function () {
     if (window.RABBITASTRO_ADMIN_ROLE === "full") $("showPredictions").click();
   });
   if (window.RABBITASTRO_ADMIN_READY && window.RABBITASTRO_ADMIN_ROLE === "full") $("showPredictions").click();
+  syncCollectionOptions();
   $("predictionCollection").dispatchEvent(new Event("change"));
   setEditing(false);
 })();
