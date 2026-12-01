@@ -586,6 +586,7 @@
     }
     if (record.data.__recordContent != null) { record.content = record.data.__recordContent; delete record.data.__recordContent; }
     if (record.data.__recordContentObject && typeof record.data.__recordContentObject === "object") { record.content = JSON.stringify(record.data.__recordContentObject); delete record.data.__recordContentObject; }
+    delete record.__sourceCollection;
     if (!record.name && !record.title) throw new Error("กรุณากรอกชื่ออ้างอิงหรือชื่อหัวข้อ");
     return record;
   }
