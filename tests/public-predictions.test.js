@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'api', 'public-predictions.js'), 'utf8');
 
 test('public prediction endpoint exposes only published allowlisted records across all four Engines', async () => {
-  const store = { async runtime() { return { Predictions: [
+  const store = { async runtime() { return { CustomFeatures: [{ id: "feature-matrix-love", engineId: "engine1", title: "ฟีเจอร์ความรัก", description: "คำอ่านความรัก", data: { kind: "custom-discipline", inputs: [{ key: "birth_day", label: "วันเกิด", type: "number", required: true }], formula: "birth_day * 2", rules: [{ operator: "between", value: 1, max: 62, title: "พลังความรัก", content: "คำทำนายตัวอย่าง" }] } }], Predictions: [
     { id: 'e1-matrix', engineId: 'engine1', parentId: 'MATRIX_ARCANA', status: 'published', title: 'Arcana', content: '', data: {
       payload: { arcana: 1 },
       renderBlocks: [
@@ -53,6 +53,9 @@ test('public prediction endpoint exposes only published allowlisted records acro
   assert.equal(res.payload.runtime.Predictions[3].data.payload.name, 'love');
   assert.equal(res.payload.runtime.Predictions[4].data.payload.card, 'The Fool');
   assert.equal(res.payload.runtime.Predictions[4].data.secret, undefined);
+  assert.equal(res.payload.runtime.CustomFeatures.length, 1);
+  assert.equal(res.payload.runtime.CustomFeatures[0].engineId, 'engine1');
+  assert.equal(res.payload.runtime.CustomFeatures[0].data.formula, 'birth_day * 2');
   assert.equal(res.payload.runtime.Predictions[4].history, undefined);
   assert.equal(headers['Cache-Control'], 'no-store, max-age=0, must-revalidate');
   
