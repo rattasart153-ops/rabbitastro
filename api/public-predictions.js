@@ -27,7 +27,13 @@ module.exports = async function handler(req, res) {
         title: record.title,
         content: record.content,
         status: record.status,
-        data: { payload: record.data && record.data.payload ? record.data.payload : {}, renderBlocks: record.data && Array.isArray(record.data.renderBlocks) ? record.data.renderBlocks : [] }
+        data: {
+          payload: record.data && record.data.payload ? record.data.payload : {},
+          // Admin-only text must never be shipped to the public Main client.
+          renderBlocks: record.data && Array.isArray(record.data.renderBlocks)
+            ? record.data.renderBlocks.filter((block) => block && block.displayOn !== "admin")
+            : []
+        }
       }));
     res.setHeader("Cache-Control", "no-store, max-age=0, must-revalidate");
     res.setHeader("X-Content-Type-Options", "nosniff");
