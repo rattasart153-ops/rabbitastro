@@ -159,13 +159,13 @@
   function record() {
     var slug=slugify($("customSlug").value);
     if(!slug)throw new Error("กรุณากำหนดรหัสศาสตร์ภาษาอังกฤษ");
-    var id="custom-"+slug;
-    if(!selected&&library.some(function(item){return item.id===id;}))throw new Error("รหัสศาสตร์นี้มีอยู่แล้ว กรุณาใช้รหัสอื่น");
+    var kind=$("customKind").value;
+    var id=(kind==="feature"?"feature-":"custom-")+slug;
+    if(!selected&&library.some(function(item){return item.id===id;}))throw new Error("รหัสนี้มีอยู่แล้ว กรุณาใช้รหัสอื่น");
     var def=definition();
     def.icon=$("customIcon").value.trim()||"🔮";
     def.category=$("customCategory").value.trim();
     core.validateDefinition(def);
-    var kind=$("customKind").value;
     var collection=kind==="feature"?"Features":"Engines";
     var targetEngine=kind==="feature"?$("customTargetEngine").value:id;
     def.kind="custom-discipline";
