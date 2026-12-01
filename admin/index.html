@@ -15,6 +15,7 @@
     <header class="brand">
       <div class="bunny" aria-hidden="true">🐇</div>
       <div class="brand-copy"><h1>Rabbitastro</h1><p>เครื่องมือวิเคราะห์และระบบทำนาย</p></div>
+      <button type="button" id="logoutButton" class="brand-logout" hidden>ออกจากระบบ</button>
     </header>
 
     <section id="loginPanel" class="panel login-panel">
@@ -31,13 +32,12 @@
     </section>
 
     <section id="dashboard" class="dashboard-layout" hidden>
-      <nav class="admin-nav" aria-label="เมนูผู้ดูแล">
+      <nav id="adminNav" class="admin-nav" aria-label="เมนูผู้ดูแล">
         <div class="nav-heading">เมนูผู้ดูแล</div>
         <button type="button" id="showEngines" class="nav-button active">🔮 ระบบทำนาย · Engines 1–4</button>
         <button type="button" id="showPredictions" class="nav-button">🗂️ คลังคำทำนายส่วนกลาง</button>
         <button type="button" id="showCustomDisciplines" class="nav-button">🧪 สร้างศาสตร์ดูดวงใหม่</button>
         <button type="button" id="showSystem" class="nav-button" hidden>⚙️ จัดการ Engine / Features</button>
-        <button type="button" id="logoutButton" class="nav-button logout">ออกจากระบบ</button>
       </nav>
       <div class="admin-content">
 <section id="enginesPanel">
