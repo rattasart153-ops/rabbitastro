@@ -22,6 +22,32 @@
       <h1>ทำนายดวงกระต่าย 9</h1>
       <p>คำนวณดวงชะตา ตำราโอเรกุรัม และมูเทพเสริมดวง</p>
     </header>
+    <section class="mobile-engine-menu" aria-label="เลือกศาสตร์ดูดวง">
+      <div class="mobile-engine-menu-heading">
+        <span>เลือกศาสตร์ที่อยากสำรวจ</span>
+        <small>เลือกเมนูเพื่อเริ่มต้นคำทำนาย</small>
+      </div>
+      <div class="mobile-engine-grid">
+        <button class="mobile-engine-tile tile-person" type="button" data-mobile-engine="tabPerson" data-mobile-view="natal">
+          <span class="mobile-engine-icon">🐇</span><strong>พื้นดวงกำเนิด</strong><small>ตัวตน · พรสวรรค์ · เส้นทางชีวิต</small><span class="mobile-engine-engine">ENGINE 1 · ดวงบุคคล</span>
+        </button>
+        <button class="mobile-engine-tile tile-person" type="button" data-mobile-engine="tabPerson" data-mobile-view="asc">
+          <span class="mobile-engine-icon">🌅</span><strong>ลัคนาราศี</strong><small>บุคลิก · แรงขับภายใน · มุมมองชีวิต</small><span class="mobile-engine-engine">ENGINE 1 · ดวงบุคคล</span>
+        </button>
+        <button class="mobile-engine-tile tile-person" type="button" data-mobile-engine="tabPerson" data-mobile-view="matrix">
+          <span class="mobile-engine-icon">🔮</span><strong>Matrix Destiny</strong><small>ตัวตนลึก ๆ และวัฏจักรชีวิต</small><span class="mobile-engine-engine">ENGINE 1 · ดวงบุคคล</span>
+        </button>
+        <button class="mobile-engine-tile tile-god" type="button" data-mobile-engine="tabGod">
+          <span class="mobile-engine-icon">⛩️</span><strong>เทพประจำตัว</strong><small>องค์เทพตามพื้นดวงกำเนิด</small><span class="mobile-engine-engine">ENGINE 2</span>
+        </button>
+        <button class="mobile-engine-tile tile-oreguram" type="button" data-mobile-engine="tabOreguram">
+          <span class="mobile-engine-icon">✨</span><strong>โอเรกุรัม</strong><small>เลือกคำถามที่อยากรู้</small><span class="mobile-engine-engine">ENGINE 3</span>
+        </button>
+        <button class="mobile-engine-tile tile-tarot" type="button" data-mobile-engine="tabTarotRune">
+          <span class="mobile-engine-icon">🃏</span><strong>ไพ่ทาโรต์ + รูน</strong><small>อ่านสัญลักษณ์และแนวโน้ม</small><span class="mobile-engine-engine">ENGINE 4</span>
+        </button>
+      </div>
+    </section>
 
 
     <section class="line-cta home" aria-label="แอดไลน์ดูดวง">
@@ -242,18 +268,12 @@
 
 
     <nav class="mobile-bottom-nav" aria-label="เมนูหลัก">
-      <button class="mobile-nav-item active" type="button" data-engine-target="tabPerson" aria-current="page">
-        <span class="mobile-nav-icon" aria-hidden="true">☯</span><span>ดวงบุคคล</span>
-      </button>
-      <button class="mobile-nav-item" type="button" data-engine-target="tabGod">
-        <span class="mobile-nav-icon" aria-hidden="true">⛩</span><span>เทพประจำตัว</span>
-      </button>
-      <button class="mobile-nav-item" type="button" data-engine-target="tabOreguram">
-        <span class="mobile-nav-icon" aria-hidden="true">🔮</span><span>โอเรกุรัม</span>
-      </button>
-      <button class="mobile-nav-item" type="button" data-engine-target="tabTarotRune">
-        <span class="mobile-nav-icon" aria-hidden="true">🃏</span><span>ไพ่ + รูน</span>
-      </button>
+      <a class="mobile-nav-cta personal-cta" href="#sharedForm" data-bottom-cta="personal">
+        <span class="mobile-nav-icon" aria-hidden="true">☯</span><span>ดูดวงส่วนตัว</span>
+      </a>
+      <a class="mobile-nav-cta line-cta-nav" href="https://lin.ee/6Jwz5RD" target="_blank" rel="noopener noreferrer">
+        <span class="mobile-nav-icon" aria-hidden="true">💚</span><span>แอดไลน์</span>
+      </a>
     </nav>
 
     <footer>🐇 คำทำนายตามโหรกระต่าย พร้อมไพ่ทาโรต์และรูนเป็นข้อมูลประกอบการอ่าน เพื่อให้เห็นแนวโน้ม จุดที่ควรใส่ใจ และแนวทางรับมือ</footer>
@@ -273,32 +293,34 @@
   <script src="assets/js/custom-discipline-main.js"></script>
   <script>
     (function () {
-      var nav = document.querySelector('.mobile-bottom-nav');
-      if (!nav) return;
-      var items = Array.prototype.slice.call(nav.querySelectorAll('[data-engine-target]'));
-      function syncActiveTab() {
-        items.forEach(function (item) {
-          var target = document.getElementById(item.getAttribute('data-engine-target'));
-          var active = !!(target && target.classList.contains('active'));
-          item.classList.toggle('active', active);
-          if (active) item.setAttribute('aria-current', 'page');
-          else item.removeAttribute('aria-current');
+      var menu = document.querySelector('.mobile-engine-grid');
+      if (menu) {
+        menu.querySelectorAll('[data-mobile-engine]').forEach(function (item) {
+          item.addEventListener('click', function () {
+            var tab = document.getElementById(item.getAttribute('data-mobile-engine'));
+            if (tab) tab.click();
+            var view = item.getAttribute('data-mobile-view');
+            if (view) {
+              window.setTimeout(function () {
+                var option = document.querySelector('#baseViewGroup [data-view="' + view + '"]');
+                if (option && option.getAttribute('aria-disabled') !== 'true') option.click();
+                var form = document.getElementById('sharedForm');
+                if (form) form.scrollIntoView({behavior:'smooth', block:'start'});
+              }, 80);
+            }
+          });
         });
       }
-      items.forEach(function (item) {
-        item.addEventListener('click', function () {
-          var target = document.getElementById(item.getAttribute('data-engine-target'));
-          if (target) target.click();
-          window.setTimeout(syncActiveTab, 0);
-        });
+      var personalCta = document.querySelector('[data-bottom-cta="personal"]');
+      if (personalCta) personalCta.addEventListener('click', function (event) {
+        event.preventDefault();
+        var tab = document.getElementById('tabPerson');
+        if (tab) tab.click();
+        window.setTimeout(function () {
+          var form = document.getElementById('sharedForm');
+          if (form) form.scrollIntoView({behavior:'smooth', block:'start'});
+        }, 60);
       });
-      var tabBar = document.querySelector('.engine-tabs');
-      if (tabBar && window.MutationObserver) {
-        new MutationObserver(syncActiveTab).observe(tabBar, {
-          subtree: true, attributes: true, attributeFilter: ['class']
-        });
-      }
-      syncActiveTab();
     })();
   </script>
 
