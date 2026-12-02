@@ -60,7 +60,7 @@
     var requestBody = Object.assign({}, payload);
     if (payload.action !== "adminLogin") requestBody.token = token;
 
-    var response = await fetch("/api/admin", {
+    var response = await fetch(typeof window.rabbitastroApiUrl === "function" ? window.rabbitastroApiUrl("/api/admin") : "/api/admin", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(requestBody)
