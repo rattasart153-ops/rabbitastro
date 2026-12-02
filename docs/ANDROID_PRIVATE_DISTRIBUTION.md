@@ -1,17 +1,27 @@
-# Rabbitastro — private Android APK distribution
+# Rabbitastro — Android APK distribution
 
-This guide is for distributing Rabbitastro directly as a signed APK, without Google Play. All app-source changes and release builds stay on the `android-hybrid-apk` branch. This workflow does not publish the website or create a GitHub Release.
+This setup distributes Rabbitastro as a public Android APK download from the Rabbitastro website, without Google Play. App and workflow changes stay on `android-hybrid-apk`; this workflow does not deploy the website or modify `main` or `Admin`.
 
-## Distribution path
+## Public download route
 
-Because the app is intended for a closed/private group, first evaluate an **Android Developer Console Limited Distribution** account. Google describes this as a no-fee option without government-ID verification for a limited set of trusted devices. Google's currently published pages are inconsistent about the exact device cap: the Android Developers overview and FAQ updated 30 November 2026 say up to 50 devices, while a Help Center article says up to 20. Treat the limit displayed in the signed-in Android Developer Console as authoritative before inviting users.
+- Website landing page: `/download/` (intended URL: https://rabbitastro.vercel.app/download/)
+- The page links to the latest signed APK and release notes.
+- The APK binary is stored as a public GitHub Release asset because the repository is public. Visitors start from the Rabbitastro website; GitHub serves the binary file.
+- Stable asset URL: https://github.com/rattasart153-ops/rabbitastro/releases/latest/download/rabbitastro.apk
+- SHA-256 sidecar: https://github.com/rattasart153-ops/rabbitastro/releases/latest/download/rabbitastro.apk.sha256
 
-Official information:
+The website page is committed to this branch but is not live until the website is separately deployed. No deployment is performed by the Android release workflow.
+
+## Android developer verification
+
+A public download link does not remove Android's developer-verification requirements. Android's current sideloading / Advanced Flow may require each user to complete additional device-side steps, including a waiting period, depending on device and rollout status. Do not promise one-tap installation or that Play Protect will show no warning.
+
+Google's published pages have shown conflicting Limited Distribution device limits (20 vs 50). Limited Distribution is intended for a small known set of devices, not unrestricted public distribution. Since this project targets unrestricted public downloads, do not rely on Limited Distribution as the distribution model. Check the current Android Developer Console requirements and official Android guidance before public launch:
 - https://developer.android.com/developer-verification
 - https://developer.android.com/developer-verification/guides/faq
 - https://support.google.com/android-developer-console/answer/16561738
 
-If the intended audience exceeds the Limited Distribution cap, use a Full Distribution account instead. Google currently lists a US$25 registration fee for Full Distribution. Do not create a Google Play Console account for this private-only route.
+A Full Distribution account currently has a US$25 registration fee according to Google's published Help Center. If remaining at zero registration cost is mandatory, the public sideload route may still involve user friction and future policy changes; re-check official requirements before launch.
 
 ## App identity — do not change casually
 
@@ -19,11 +29,11 @@ If the intended audience exceeds the Limited Distribution cap, use a Full Distri
 - Display name: `Rabbitastro`
 - Android branch: `android-hybrid-apk`
 
-The package name and signing certificate must remain stable for future updates. Changing either can prevent Android from installing an update over the existing app or break developer-verification registration.
+Keep the package name and signing certificate stable. Changing either can prevent Android from installing updates over the existing app.
 
 ## Signing key: owner-controlled and never committed
 
-A signed release APK is required for normal private distribution and for associating the package with its developer registration. Create one long-lived upload/release keystore on a trusted computer using a secure JDK installation. Keep at least two encrypted backups in separate secure locations.
+Create one long-lived release keystore locally on a trusted computer using a secure JDK installation. Keep at least two encrypted backups in separate secure locations.
 
 Example command (run locally, not in GitHub Actions):
 
@@ -34,59 +44,42 @@ keytool -genkeypair -v \
   -keyalg RSA -keysize 3072 -validity 10000
 ```
 
-Keep the keystore file, store password, key alias, and key password private. Never paste them into chat, commit them to Git, place them in public artifacts, or print them in CI logs.
+Keep the keystore file, store password, key alias, and key password private. Never paste them into chat, commit them to Git, or place them in public artifacts.
 
-For the GitHub Actions release workflow, add these four repository Actions secrets on the `android-hybrid-apk` repository:
-- `ANDROID_KEYSTORE_BASE64`: base64-encoded contents of the keystore file
+Add these four repository Actions secrets:
+- `ANDROID_KEYSTORE_BASE64`: base64-encoded keystore file
 - `ANDROID_KEYSTORE_PASSWORD`: keystore password
 - `ANDROID_KEY_ALIAS`: key alias
 - `ANDROID_KEY_PASSWORD`: key password
 
-The keystore must be encoded locally, for example with `base64 -w 0 rabbitastro-upload.jks` on Linux/macOS. On Windows PowerShell, use a base64 conversion command and ensure it encodes the file bytes, not the filename. Do not send the encoded value in chat. GitHub Actions secrets are required before the manual release workflow can run.
+Encode the keystore locally (Linux/macOS example: `base64 -w 0 rabbitastro-upload.jks`). Do not send the encoded value in chat.
 
-## Build the signed APK
+## Build and publish a website-downloadable APK
 
-1. Add the four secrets above in GitHub repository Settings → Secrets and variables → Actions.
-2. Open Actions → **Build Rabbitastro Private Release APK**.
-3. Run workflow on `android-hybrid-apk`.
-4. Confirm the job verifies the APK signature.
-5. Download the short-lived `rabbitastro-private-release-apk` artifact.
+1. Add the four signing secrets in GitHub repository Settings → Secrets and variables → Actions.
+2. Open Actions → **Build and publish Rabbitastro Android APK**.
+3. Run the workflow on `android-hybrid-apk` and enter a version such as `1.0.0`.
+4. The workflow runs the Android pre-build test, builds the signed APK, verifies its signature, and creates a public GitHub Release containing `rabbitastro.apk` and its SHA-256 checksum.
+5. The website's stable download link automatically points to the latest release asset.
 
-This workflow builds and uploads an artifact only. It does not deploy the website, publish to Google Play, or create a public GitHub Release. Artifact retention is 3 days.
+The workflow does not deploy the website or publish to Google Play. It intentionally fails until all four signing secrets exist. Never reuse a version tag for a different build unless intentionally replacing that release asset.
 
-## Android Developer Console registration
+## Safety checks before wider distribution
 
-After creating the first signed APK:
-
-1. Sign in to Android Developer Console: https://android.google.com/
-2. Choose the Limited Distribution account if the actual device count fits its displayed cap.
-3. Complete the account setup and any invitation/device-registration steps shown by Google.
-4. Register/claim package name `com.rabbitastro.app` using the signed app and its signing certificate as requested by the console.
-5. Keep the same signing key for every subsequent build and update.
-
-If the console requires a different account type, identity step, or package-claim evidence, stop and review the displayed requirements before proceeding. Do not switch to Play Console or change the package ID automatically.
-
-## Play Protect and safety checks
-
-Developer verification is not the same as a Play Protect malware verdict. A registered developer identity helps Android associate the app with its publisher; Play Protect can still scan the APK and block or warn about harmful behavior.
-
-Before wider distribution:
 - Build from the reviewed feature branch and keep dependencies updated.
 - Request only permissions Rabbitastro actually needs.
 - Keep API traffic HTTPS-only; never disable TLS validation or use cleartext HTTP.
 - Keep Admin authentication server-side; do not embed Admin credentials, API secrets, or signing credentials in the APK.
-- Verify session/token handling and logout behavior.
-- Test installation, first launch, app update over the previous signed version, API access, Admin login, and all four Engines on physical Android devices.
-- Publish a privacy policy and accurately describe data collection/processing wherever users receive the APK.
-- Check the installed APK with Google Play Protect and investigate any warning; do not tell users to bypass a warning as a routine installation step.
+- Test installation, first launch, update over the previous signed version, API access, Admin login, and all four Engines on physical Android devices.
+- Publish a privacy policy and accurately describe data collection and processing.
+- Check the installed APK with Google Play Protect. Investigate warnings; do not instruct users to bypass security warnings.
 
 Google's direct-distribution guidance: https://developer.android.com/studio/publish
 
-## Current state and remaining owner action
+## Current owner actions
 
-- The existing GitHub Actions workflow produces a debug APK only.
-- A separate manual signed-release workflow is provided at `.github/workflows/android-private-release.yml`.
-- The signed-release workflow intentionally fails closed until all four signing secrets are configured.
-- No keystore or passwords are stored in this repository.
-- The developer-console account and package registration must be completed by the account owner.
-- A successful CI build is not proof that Google Play Protect will classify the app as safe; that must be checked on real devices.
+- Create and securely back up the signing keystore.
+- Add the four GitHub Actions secrets.
+- Confirm current Android developer-verification / sideloading requirements.
+- Deploy the website branch separately when explicitly approved.
+- Run the signed release workflow and test the resulting APK on physical Android devices.
