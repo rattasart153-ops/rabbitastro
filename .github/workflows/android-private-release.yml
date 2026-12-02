@@ -1,10 +1,15 @@
-name: Build Rabbitastro Private Release APK
+name: Build and publish Rabbitastro Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Version number, for example 1.0.0 (without the v prefix)"
+        required: true
+        type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: rabbitastro-private-release
@@ -12,7 +17,7 @@ concurrency:
 
 jobs:
   build-private-release:
-    name: Build signed private APK
+    name: Build and publish signed APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -20,6 +25,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: android-hybrid-apk
+
+      - name: Validate release version
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
+        run: |
+          if ! [[ "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.-]+)?$ ]]; then
+            echo "Version must look like 1.0.0 or 1.0.0-rc.1"
+            exit 1
+          fi
 
       - name: Validate signing secrets
         env:
@@ -88,19 +102,31 @@ jobs:
             --keystorealias "$ANDROID_KEY_ALIAS" \
             --keystorealiaspass "$ANDROID_KEY_PASSWORD"
 
-      - name: Verify release APK signature
+      - name: Verify signature and prepare public release assets
+        env:
+          RELEASE_VERSION: ${{ inputs.release_version }}
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$APK"
+          mkdir -p release-assets
+          cp "$APK" release-assets/rabbitastro.apk
+          cd release-assets
+          sha256sum rabbitastro.apk > rabbitastro.apk.sha256
 
-      - name: Upload signed private APK
-        uses: actions/upload-artifact@v4
+      - name: Publish APK for the website download page
+        uses: softprops/action-gh-release@v2
         with:
-          name: rabbitastro-private-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
-          if-no-files-found: error
-          retention-days: 3
+          tag_name: rabbitastro-android-v${{ inputs.release_version }}
+          name: Rabbitastro Android v${{ inputs.release_version }}
+          target_commitish: android-hybrid-apk
+          make_latest: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          files: |
+            release-assets/rabbitastro.apk
+            release-assets/rabbitastro.apk.sha256
 
       - name: Remove temporary signing key
         if: always()
