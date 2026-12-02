@@ -1,0 +1,85 @@
+name: Build Rabbitastro Android APK
+
+on:
+  push:
+    branches:
+      - test-matrix-of-destiny-rhd
+    paths:
+      - ".github/workflows/android-apk.yml"
+      - "package.json"
+      - "capacitor.config.json"
+      - "scripts/**"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "service-worker.js"
+      - "assets/**"
+      - "admin/**"
+      - "api/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rabbitastro-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-debug-apk:
+    name: Build unsigned debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 37
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run project tests
+        run: npm test
+
+      - name: Build bundled web application
+        run: npm run build:web
+
+      - name: Generate Capacitor Android project
+        run: npx cap add android
+
+      - name: Sync bundled web assets
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Verify APK exists
+        run: test -s android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rabbitastro-android-debug
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
