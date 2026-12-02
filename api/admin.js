@@ -1,4 +1,5 @@
 const store = require("./_prediction-store");
+const applyCors = require("./_cors");
 const PREDICTION_ACTIONS = new Set(["predictionInitialize","predictionList","predictionSave","predictionDelete","predictionPublish","predictionHistory","predictionRollback"]);
 const AUTH_ACTIONS = new Set(["adminLogin","adminValidateSession","adminLogout","adminSetCredentials"]);
 async function gasRequest(url,payload){const upstream=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload),redirect:"follow"});return {upstream,data:await upstream.json()};}
@@ -11,6 +12,7 @@ function sendError(res,error){
  return res.status(500).json({ok:false,message:"เกิดข้อผิดพลาดในการจัดการคลังคำทำนาย"});
 }
 module.exports=async function handler(req,res){
+ if(applyCors(req,res))return res.status(204).end();
  if(req.method!=="POST")return res.status(405).json({ok:false,message:"Method not allowed"});
  const body=req.body&&typeof req.body==="object"?req.body:{},action=body.action;
  if(!AUTH_ACTIONS.has(action)&&!PREDICTION_ACTIONS.has(action))return res.status(400).json({ok:false,message:"คำสั่งไม่ถูกต้อง"});
