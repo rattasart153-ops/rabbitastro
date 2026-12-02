@@ -2,7 +2,7 @@
   "name": "rabbitastro",
   "version": "1.0.0",
   "private": true,
-  "description": "Rabbitastro PWA and Capacitor app",
+  "description": "Rabbitastro PWA and Capacitor Hybrid Android app",
   "engines": {
     "node": ">=24"
   },
