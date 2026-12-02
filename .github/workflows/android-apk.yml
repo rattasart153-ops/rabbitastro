@@ -55,8 +55,8 @@ jobs:
       - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
 
-      - name: Run project tests
-        run: npm test
+      - name: Run Android pre-build validation
+        run: npm run test:android
 
       - name: Build bundled web application
         run: npm run build:web
