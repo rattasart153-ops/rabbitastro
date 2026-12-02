@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "Rabbitastro · โหรกระต่าย",
+  "short_name": "Rabbitastro",
+  "description": "ระบบอ่านดวงตามโหรกระต่าย",
+  "lang": "th",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f5ef",
+  "theme_color": "#f8f5ef",
+  "icons": [
+    {
+      "src": "/assets/icons/rabbitastro.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
