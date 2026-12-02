@@ -1,6 +1,8 @@
 const store = require("./_prediction-store");
+const applyCors = require("./_cors");
 
 module.exports = async function handler(req, res) {
+  if (applyCors(req, res)) return res.status(204).end();
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ ok: false, message: "Method not allowed" });
