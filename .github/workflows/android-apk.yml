@@ -44,13 +44,13 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Install Android SDK 37 from the hosted runner
+      - name: Install Android SDK 36 from the hosted runner
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           test -x "$SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null
-          "$SDKMANAGER" --list --channel=3 | grep -E "platforms;android-(36|37)|build-tools;3[67]" || true
-          "$SDKMANAGER" --install --channel=3 "platform-tools" "platforms;android-37" "build-tools;37.0.0"
+          "$SDKMANAGER" --list --channel=3 | grep -E "platforms;android-36|build-tools;36" || true
+          "$SDKMANAGER" --install --channel=3 "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install JavaScript dependencies
         run: npm install --no-audit --no-fund
