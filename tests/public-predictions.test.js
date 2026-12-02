@@ -85,7 +85,7 @@ test('public prediction endpoint includes all published Engine 1 groups consumed
     { id: 'engine1:hidden', engineId: 'engine1', parentId: 'BASE_DEEP', status: 'published', title: 'Hidden', content: '', data: { mainVisible: false, payload: {} } },
     { id: 'engine1:draft', engineId: 'engine1', parentId: 'BASE_DEEP', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
     { id: 'engine3:admin', engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', title: 'Admin only', content: '', data: { payload: {} } }
-  )] }; } };
+  ]) }; } };
   const module = { exports: {} };
   const handler = vm.runInNewContext('(function(require, module) { ' + source + '\n; return module.exports; })', {})(
     id => { if (id === './_prediction-store') return store; throw new Error('Unexpected module: ' + id); }, module
