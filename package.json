@@ -11,7 +11,8 @@
     "cap:sync": "npm run build:web && cap sync",
     "cap:android": "cap open android",
     "cap:doctor": "cap doctor",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "test:android": "node --test tests/api-cors.test.js"
   },
   "dependencies": {
     "@capacitor/core": "^9.0.0"
