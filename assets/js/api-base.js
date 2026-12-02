@@ -4,6 +4,7 @@
   try {
     nativePlatform = root.location.protocol === "capacitor:" ||
       root.location.protocol === "ionic:" ||
+      root.location.hostname === "localhost" ||
       !!(root.Capacitor && typeof root.Capacitor.isNativePlatform === "function" && root.Capacitor.isNativePlatform());
   } catch (_) {}
   var configuredOrigin = String(root.RABBITASTRO_API_ORIGIN || "").trim();
