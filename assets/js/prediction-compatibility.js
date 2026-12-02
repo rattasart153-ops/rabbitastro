@@ -321,7 +321,7 @@
     var publicRuntimeSnapshot = "";
     var publicRuntimeLoaded = false;
     function reloadPublicPredictions() {
-      return window.fetch('/api/public-predictions', { method: 'GET', cache: 'no-store', credentials: 'same-origin' })
+      return window.fetch(typeof window.rabbitastroApiUrl === 'function' ? window.rabbitastroApiUrl('/api/public-predictions') : '/api/public-predictions', { method: 'GET', cache: 'no-store', credentials: 'same-origin' })
         .then(function (response) { if (!response.ok) throw new Error('PUBLIC_PREDICTIONS_UNAVAILABLE'); return response.json(); })
         .then(function (data) {
           if (!data || !data.ok || !data.runtime) throw new Error('INVALID_PUBLIC_PREDICTIONS');
