@@ -36,6 +36,21 @@ npx cap build android
 
 The first `npx cap add android` creates the native `android/` project. That generated project should be committed on this feature branch after it has been reviewed. It is intentionally not generated as part of the static-web build.
 
+
+## Cloud APK build from the feature branch
+
+A GitHub Actions workflow at `.github/workflows/android-apk.yml` builds an **unsigned debug APK** when relevant files are pushed to `test-matrix-of-destiny-rhd`. It does not deploy the website, publish a release, or modify `main`.
+
+The workflow installs Node 24, Java 21, and Android SDK 37; runs `npm test`; builds the local web bundle; generates the Android project in the temporary runner; syncs Capacitor; and uploads `app-debug.apk` as the `rabbitastro-android-debug` artifact for 7 days.
+
+To retrieve it on Android:
+1. Open the repository on GitHub and select the Actions tab.
+2. Open the latest **Build Rabbitastro Android APK** run for `test-matrix-of-destiny-rhd`.
+3. Wait until the run is complete and successful.
+4. Download the `rabbitastro-android-debug` artifact ZIP and extract the APK.
+
+This is a debug build for testing, not a signed Play Store release. Installing it will connect native API requests to the configured API origin in `assets/js/api-base.js`; verify that backend target before using Admin or making changes to published data.
+
 ## API origin
 
 - PWA: uses same-origin `/api/*` routes.
