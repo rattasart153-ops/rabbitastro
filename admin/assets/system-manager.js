@@ -12,7 +12,7 @@
   }
   async function request(action, extra) {
     if (!isFull()) throw new Error("บัญชีนี้ไม่มีสิทธิ์จัดการระบบ");
-    var response = await fetch("/api/admin", {
+    var response = await fetch(typeof window.rabbitastroApiUrl === "function" ? window.rabbitastroApiUrl("/api/admin") : "/api/admin", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(Object.assign({ action: action, token: token() }, extra || {}))
     });
