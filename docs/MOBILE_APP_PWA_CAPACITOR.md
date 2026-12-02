@@ -39,13 +39,13 @@ The first `npx cap add android` creates the native `android/` project. That gene
 
 ## Cloud APK build from the feature branch
 
-A GitHub Actions workflow at `.github/workflows/android-apk.yml` builds an **unsigned debug APK** when relevant files are pushed to `test-matrix-of-destiny-rhd`. It does not deploy the website, publish a release, or modify `main`.
+A GitHub Actions workflow at `.github/workflows/android-apk.yml` builds an **unsigned debug APK** when relevant files are pushed to `android-hybrid-apk`. It does not deploy the website, publish a release, or modify `main`.
 
 The workflow installs Node 24, Java 21, and Android SDK 37; runs `npm test`; builds the local web bundle; generates the Android project in the temporary runner; syncs Capacitor; and uploads `app-debug.apk` as the `rabbitastro-android-debug` artifact for 7 days.
 
 To retrieve it on Android:
 1. Open the repository on GitHub and select the Actions tab.
-2. Open the latest **Build Rabbitastro Android APK** run for `test-matrix-of-destiny-rhd`.
+2. Open the latest **Build Rabbitastro Android APK** run for `android-hybrid-apk`.
 3. Wait until the run is complete and successful.
 4. Download the `rabbitastro-android-debug` artifact ZIP and extract the APK.
 
