@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f8f5ef" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/assets/icons/rabbitastro.svg" type="image/svg+xml" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -58,6 +60,7 @@
       </div>
      </div>
 
+    <script src="assets/js/api-base.js"></script>
     <script src="assets/js/01-daily-r9.js"></script>
 
     <!-- ===== ฟอร์มกรอกข้อมูลครั้งเดียว ใช้ร่วมกันทุกแท็บ (อยู่นอกแท็บ ข้อมูลจึงคงอยู่เมื่อสลับ) ===== -->
@@ -299,5 +302,14 @@
     })();
   </script>
 
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function (error) {
+          if (window.console && console.info) console.info("Rabbitastro offline shell is unavailable.", error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
