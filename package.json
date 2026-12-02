@@ -10,7 +10,8 @@
     "build:web": "node scripts/build-web.js",
     "cap:sync": "npm run build:web && cap sync",
     "cap:android": "cap open android",
-    "cap:doctor": "cap doctor"
+    "cap:doctor": "cap doctor",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@capacitor/core": "^9.0.0"
