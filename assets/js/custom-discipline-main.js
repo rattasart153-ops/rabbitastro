@@ -98,7 +98,7 @@
     if(data.kind!=="custom-discipline")return;
     var tabs=document.getElementById("customEngineTabs");
     var panelHost=document.getElementById("customEnginePanels");
-    var mobile=document.querySelector(".mobile-bottom-nav");
+    var mobile=document.querySelector(".mobile-bottom-nav[data-engine-nav=\"true\"]");
     if(!tabs||!panelHost)return;
     var tabId="customTab-"+def.id,panelId="customPanel-"+def.id;
     var icon=String(data.icon||"🔮"),title=String(def.title||"ศาสตร์ใหม่");
