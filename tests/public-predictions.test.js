@@ -73,3 +73,29 @@ test('public prediction endpoint remains GET-only', async () => {
   assert.equal(res.statusCode, 405);
   assert.equal(headers.Allow, 'GET');
 });
+
+
+test('public prediction endpoint includes all published Engine 1 groups consumed by Main', async () => {
+  const parents = ['BASE_DEEP', 'ASC_DEEP', 'ASC_INNER', 'ASC_FACE', 'NAME_PREDICTIONS', 'RABBIT_EXTRA_DEEP'];
+  const store = { async runtime() { return { Predictions: parents.map((parentId, index) => ({
+    id: 'engine1:prediction:' + parentId.toLowerCase() + ':' + (index + 1),
+    engineId: 'engine1', parentId, status: 'published', title: parentId, content: '',
+    data: { payload: { result: index + 1 }, mainVisible: true }
+  })).concat([
+    { id: 'engine1:hidden', engineId: 'engine1', parentId: 'BASE_DEEP', status: 'published', title: 'Hidden', content: '', data: { mainVisible: false, payload: {} } },
+    { id: 'engine1:draft', engineId: 'engine1', parentId: 'BASE_DEEP', status: 'draft', title: 'Draft', content: '', data: { payload: {} } },
+    { id: 'engine3:admin', engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', title: 'Admin only', content: '', data: { payload: {} } }
+  )] }; } };
+  const module = { exports: {} };
+  const handler = vm.runInNewContext('(function(require, module) { ' + source + '\\n; return module.exports; })', {})(
+    id => { if (id === './_prediction-store') return store; throw new Error('Unexpected module: ' + id); }, module
+  );
+  const res = { statusCode: 200, headers: {}, setHeader(k,v){this.headers[k]=v;}, status(c){this.statusCode=c;return this;}, json(v){this.payload=v;return this;} };
+  await handler({ method: 'GET' }, res);
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify(res.payload.runtime.Predictions.map(record => record.parentId))),
+    parents,
+    'Main should receive published Engine 1 groups that its compatibility adapter can read, but not hidden, draft, or Engine 3 admin-only records'
+  );
+});
