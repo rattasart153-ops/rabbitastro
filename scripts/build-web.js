@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "www");
-const entries = ["index.html", "manifest.webmanifest", "service-worker.js", "assets", "admin"];
+const entries = ["index.html", "manifest.webmanifest", "service-worker.js", "assets", "admin", "download"];
 fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 function copyEntry(relative) {
