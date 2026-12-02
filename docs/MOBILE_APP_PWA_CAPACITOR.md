@@ -40,6 +40,7 @@ The first `npx cap add android` creates the native `android/` project. That gene
 
 - PWA: uses same-origin `/api/*` routes.
 - Capacitor: uses `window.RABBITASTRO_API_ORIGIN` when supplied, otherwise the configured Rabbitastro Vercel origin in `assets/js/api-base.js`.
+- Native WebView requests are accepted only from the Capacitor localhost origins (`https://localhost`, `capacitor://localhost`, and `http://localhost`) by the API CORS helper; arbitrary website origins are not allowed.
 - Before producing a distributable APK, confirm that the selected HTTPS API deployment is running this branch's API code and has the correct `GITHUB_TOKEN`, `PREDICTION_BRANCH`, and `GAS_WEB_APP_URL` environment variables.
 - Do not use production credentials or publish a build until the API origin and environment have been explicitly verified.
 
