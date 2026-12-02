@@ -3,7 +3,7 @@ name: Build Rabbitastro Android APK
 on:
   push:
     branches:
-      - test-matrix-of-destiny-rhd
+      - android-hybrid-apk
     paths:
       - ".github/workflows/android-apk.yml"
       - "package.json"
