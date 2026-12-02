@@ -87,7 +87,7 @@ test('public prediction endpoint includes all published Engine 1 groups consumed
     { id: 'engine3:admin', engineId: 'engine3', parentId: 'OREGU_DEEP', status: 'published', title: 'Admin only', content: '', data: { payload: {} } }
   )] }; } };
   const module = { exports: {} };
-  const handler = vm.runInNewContext('(function(require, module) { ' + source + '\\n; return module.exports; })', {})(
+  const handler = vm.runInNewContext('(function(require, module) { ' + source + '\n; return module.exports; })', {})(
     id => { if (id === './_prediction-store') return store; throw new Error('Unexpected module: ' + id); }, module
   );
   const res = { statusCode: 200, headers: {}, setHeader(k,v){this.headers[k]=v;}, status(c){this.statusCode=c;return this;}, json(v){this.payload=v;return this;} };
