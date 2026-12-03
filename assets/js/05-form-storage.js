@@ -1,71 +1,116 @@
+// ---------- Main local-only user data: Local Storage + Cache Storage + Cookie ---------- 
+(function () {
+  'use strict';
 
-  // ---------- Local Storage: บันทึกข้อมูลแบบฟอร์มในเครื่องผู้ใช้ ----------
-  (function () {
-    'use strict';
-    var STORAGE_KEY = 'horakratai_form_state_v1';
-    var FIELD_SELECTOR = '#sharedForm input, #sharedForm select, #sharedForm textarea, #oreguramQuestion';
+  var STORAGE_KEY = 'rabbitastro_main_form_v2';
+  var CACHE_NAME = 'rabbitastro-main-local-v1';
+  var CACHE_URL = '/__rabbitastro_local__/main-form-v2';
+  var COOKIE_NAME = 'rabbitastro_main_storage';
+  var FIELD_SELECTOR = '#sharedForm input, #sharedForm select, #sharedForm textarea, #oreguramQuestion';
 
-    function getFields() {
-      return Array.prototype.slice.call(document.querySelectorAll(FIELD_SELECTOR));
-    }
+  function getFields() {
+    return Array.prototype.slice.call(document.querySelectorAll(FIELD_SELECTOR));
+  }
 
-    function saveFormState() {
-      try {
-        var state = {};
-        getFields().forEach(function (field) {
-          if (!field.id) return;
-          if (field.type === 'checkbox' || field.type === 'radio') {
-            state[field.id] = { type: field.type, checked: field.checked };
-          } else {
-            state[field.id] = { type: field.tagName.toLowerCase(), value: field.value };
-          }
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        // Storage อาจถูกปิดหรือเต็ม ให้แอปหลักทำงานต่อได้ตามปกติ
-        console.warn('ไม่สามารถบันทึกข้อมูลลง Local Storage ได้', err);
+  function readFormState() {
+    var state = { version: 2, savedAt: new Date().toISOString(), fields: {} };
+    getFields().forEach(function (field) {
+      if (!field.id) return;
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        state.fields[field.id] = { type: field.type, checked: field.checked };
+      } else {
+        state.fields[field.id] = { type: field.tagName.toLowerCase(), value: field.value };
       }
-    }
+    });
+    return state;
+  }
 
-    function restoreFormState() {
-      try {
-        var raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        var state = JSON.parse(raw);
-        getFields().forEach(function (field) {
-          if (!field.id || !Object.prototype.hasOwnProperty.call(state, field.id)) return;
-          var saved = state[field.id];
-          if (!saved) return;
-          if (field.type === 'checkbox' || field.type === 'radio') {
-            if (saved.type === field.type) field.checked = !!saved.checked;
-          } else if (typeof saved.value === 'string') {
-            // เลือกค่าได้เฉพาะเมื่อยังมี option รองรับ ป้องกัน select กลายเป็นค่าว่าง
-            if (field.tagName !== 'SELECT' || Array.prototype.some.call(field.options, function (o) { return o.value === saved.value; })) {
-              field.value = saved.value;
-            }
-          }
-        });
-      } catch (err) {
-        console.warn('ไม่สามารถกู้คืนข้อมูลจาก Local Storage ได้', err);
+  function setLocalCookie() {
+    // Cookie stores only a local-storage schema marker, never names or birth details.
+    document.cookie = COOKIE_NAME + '=v2; Path=/; Max-Age=31536000; SameSite=Lax' +
+      (window.location.protocol === 'https:' ? '; Secure' : '');
+  }
+
+  function saveCache(state) {
+    if (!('caches' in window) || typeof Response === 'undefined') return Promise.resolve();
+    return caches.open(CACHE_NAME).then(function (cache) {
+      return cache.put(CACHE_URL, new Response(JSON.stringify(state), {
+        headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      }));
+    }).catch(function (error) {
+      console.warn('ไม่สามารถบันทึกสำเนาข้อมูลลง Cache Storage ได้', error);
+    });
+  }
+
+  function saveFormState() {
+    try {
+      var state = readFormState();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setLocalCookie();
+      saveCache(state);
+    } catch (error) {
+      console.warn('ไม่สามารถบันทึกข้อมูลลง Local Storage ได้', error);
+    }
+  }
+
+  function applyFormState(state) {
+    if (!state || typeof state !== 'object') return false;
+    var fields = state.fields && typeof state.fields === 'object' ? state.fields : state;
+    getFields().forEach(function (field) {
+      if (!field.id || !Object.prototype.hasOwnProperty.call(fields, field.id)) return;
+      var saved = fields[field.id];
+      if (!saved) return;
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        if (saved.type === field.type) field.checked = !!saved.checked;
+      } else if (typeof saved.value === 'string') {
+        if (field.tagName !== 'SELECT' || Array.prototype.some.call(field.options, function (option) {
+          return option.value === saved.value;
+        })) field.value = saved.value;
       }
-    }
+    });
+    return true;
+  }
 
-    function initLocalStorage() {
-      restoreFormState();
-      document.addEventListener('input', function (event) {
-        if (event.target && event.target.matches(FIELD_SELECTOR)) saveFormState();
-      });
-      document.addEventListener('change', function (event) {
-        if (event.target && event.target.matches(FIELD_SELECTOR)) saveFormState();
-      });
-      // เผื่อมีการสร้างหรือเติมตัวเลือกคำถามภายหลังจากเริ่มหน้าเว็บ
-      saveFormState();
-    }
+  function restoreFromCache() {
+    if (!('caches' in window)) return Promise.resolve(false);
+    return caches.open(CACHE_NAME).then(function (cache) {
+      return cache.match(CACHE_URL);
+    }).then(function (response) {
+      if (!response) return false;
+      return response.json().then(applyFormState);
+    }).catch(function () { return false; });
+  }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initLocalStorage);
-    } else {
-      initLocalStorage();
+  function restoreFormState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        applyFormState(JSON.parse(raw));
+        setLocalCookie();
+        return;
+      }
+    } catch (error) {
+      console.warn('ไม่สามารถกู้คืนข้อมูลจาก Local Storage ได้', error);
     }
-  })();
-  
+    restoreFromCache().then(function (restored) {
+      if (restored) saveFormState();
+    });
+  }
+
+  function initLocalStorage() {
+    restoreFormState();
+    document.addEventListener('input', function (event) {
+      if (event.target && event.target.matches(FIELD_SELECTOR)) saveFormState();
+    });
+    document.addEventListener('change', function (event) {
+      if (event.target && event.target.matches(FIELD_SELECTOR)) saveFormState();
+    });
+    saveFormState();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLocalStorage);
+  } else {
+    initLocalStorage();
+  }
+})();
