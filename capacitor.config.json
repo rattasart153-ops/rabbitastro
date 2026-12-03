@@ -1,9 +1,0 @@
-{
-  "appId": "com.rabbitastro.app",
-  "appName": "Rabbitastro",
-  "webDir": "www",
-  "bundledWebRuntime": false,
-  "server": {
-    "cleartext": false
-  }
-}
