@@ -8,6 +8,9 @@
   var COOKIE_NAME = 'rabbitastro_main_storage';
   var FIELD_SELECTOR = '#sharedForm input, #sharedForm select, #sharedForm textarea, #oreguramQuestion';
 
+  // This store belongs to Main only; Admin's central prediction library is separate.
+  if (/^\\/admin(?:\\/|$)/.test(window.location.pathname)) return;
+
   function getFields() {
     return Array.prototype.slice.call(document.querySelectorAll(FIELD_SELECTOR));
   }
