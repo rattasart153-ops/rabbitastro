@@ -17,7 +17,7 @@ class _AppShellState extends State<AppShell> {
     final id=await repo.activeId(); final rows=await repo.all();
     if(!mounted)return;
     final found=rows.where((r)=>r['profile_id']==id);
-    setState(()=>{profileName=found.isEmpty?'ยังไม่มีโปรไฟล์':found.first['display_name'] as String,loading=false});
+    setState(() { profileName = found.isEmpty ? 'ยังไม่มีโปรไฟล์' : found.first['display_name'] as String; loading = false; });
   }
   @override Widget build(BuildContext context){
     if(loading)return const Scaffold(body:Center(child:CircularProgressIndicator()));
