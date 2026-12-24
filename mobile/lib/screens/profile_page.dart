@@ -4,7 +4,7 @@ class ProfilePage extends StatefulWidget { const ProfilePage({super.key}); @over
 class _ProfilePageState extends State<ProfilePage>{
   final repo=ProfileRepository();List<Map<String,Object?>> profiles=[];String? active;bool busy=true;
   @override void initState(){super.initState();refresh();}
-  Future<void> refresh()async{final p=await repo.all();final a=await repo.activeId();if(!mounted)return;setState(()=>{profiles=p,active=a,busy=false});}
+  Future<void> refresh()async{final p=await repo.all();final a=await repo.activeId();if(!mounted)return;setState(() { profiles = p; active = a; busy = false; });}
   Future<void> edit({String? id,String? initial})async{
     final c=TextEditingController(text:initial??'');
     final name=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:Text(id==null?'สร้างโปรไฟล์':'แก้ไขชื่อโปรไฟล์'),content:TextField(controller:c,autofocus:true,maxLength:40,decoration:const InputDecoration(labelText:'ชื่อโปรไฟล์')),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('ยกเลิก')),FilledButton(onPressed:()=>Navigator.pop(ctx,c.text),child:const Text('บันทึก'))]));
