@@ -1430,12 +1430,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var runeMeaning=(Engine&&typeof Engine.runeSelfMeaning==='function'?Engine.runeSelfMeaning(rune):'')||(rune[2]||'');
     var dailyMeaning=(Engine&&typeof Engine.runeSelfMeaning==='function'?Engine.runeSelfMeaning(dailyRune):'')||(dailyRune[2]||'');
     var personalCrystal=res.personalCrystal||{}, dailyCrystal=res.dailyCrystalDate||res.dailyElement&&res.dailyElement.crystal||{};
-    var personalPrediction=personalRabbit.desc||personalRabbit.short||'พื้นฐานของคุณมีทั้งจุดแข็งและจังหวะที่ควรค่อย ๆ เรียนรู้ ใช้ประสบการณ์ที่ผ่านมาเป็นแนวทางและเลือกสิ่งที่เหมาะกับตัวเอง';
-    var dailyPrediction=dailyRabbit.desc||dailyRabbit.short||'สถานการณ์ในช่วงนี้ยังเปลี่ยนแปลงได้ ลองดูข้อเท็จจริงและค่อย ๆ เลือกก้าวที่เหมาะสม';
-    var personalStrength=element.good||'คุณมีความสามารถในการเรียนรู้และปรับตัวจากประสบการณ์';
-    var personalCaution=element.bad||'ระวังการกดดันตัวเองหรือรีบตัดสินใจในช่วงที่ข้อมูลยังไม่ครบ';
-    var todayStrength=dailyElement.element&&dailyElement.element.good||'ค่อย ๆ จัดลำดับเรื่องสำคัญและใช้จุดแข็งของตัวเองให้เหมาะกับสถานการณ์';
-    var todayCaution=dailyElement.element&&dailyElement.element.bad||'อย่ารับภาระมากเกินไป และตรวจสอบรายละเอียดก่อนตัดสินใจ';
+    var personalPrediction='ไพ่และรูนประจำตัวชวนให้คุณสำรวจว่า '+birthMeaning+' '+(runeMeaning||'ลองฟังความต้องการของตัวเองควบคู่กับข้อเท็จจริง')+' สิ่งเหล่านี้เป็นมุมมองให้ทบทวน ไม่ใช่คำตัดสินว่าคุณเป็นใคร';
+    var dailyPrediction='สัญลักษณ์ประจำวันชวนให้สังเกตว่าคุณกำลังตอบสนองต่อเรื่องตรงหน้าอย่างไร '+dailyCardMeaning+' '+(dailyMeaning||'ลองตรวจสอบสิ่งที่เกิดขึ้นจริงก่อนเลือกก้าวต่อไป');
+    var personalStrength='ลองสังเกตว่าความสามารถใดช่วยให้คุณรับมือกับเรื่องนี้ได้ โดยไม่จำเป็นต้องใช้จุดแข็งเดิมในทุกสถานการณ์';
+    var personalCaution='ลองดูว่ามีความเคยชิน ความกลัว หรือความคาดหวังใดกำลังจำกัดทางเลือกของคุณอยู่หรือไม่';
+    var todayStrength='วันนี้คุณอาจเลือกใช้จุดแข็งที่เหมาะกับสถานการณ์ โดยไม่ต้องเร่งทำทุกอย่างให้เสร็จในครั้งเดียว';
+    var todayCaution='ลองแยกสิ่งที่ควบคุมได้ออกจากสิ่งที่ยังไม่แน่นอน และอย่ารับภาระเกินขอบเขตของตัวเอง';
     var esc=typeof escapeHTML==='function'?escapeHTML:function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
     var h='';
     h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;border-left:5px solid #ea580c;">';
@@ -1521,19 +1521,19 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderLoveEntrantSection(res) {
-    var h='<span class="card-title">👤 ลักษณะคนที่จะเข้ามา · วิเคราะห์ตามโหรกระต่าย</span>';
+    var h='<span class="card-title">🪞 รูปแบบความสัมพันธ์ที่คุณอาจกำลังมองหา</span>';
     if (window.RABBITASTRO_ADMIN_MODE === true) {
-      h+='<div class="pred-block"><h4>🎯 สรุปให้เข้าใจทันที</h4><div class="pred-section-item">'+res.highlight+'</div></div>';
+      h+='<div class="pred-block"><h4>🪞 สิ่งที่คำอ่านชวนให้สำรวจ</h4><div class="pred-section-item">'+res.highlight+'</div></div>';
     } else {
-      h+='<div class="pred-block"><h4>🎯 สรุปให้เข้าใจทันที</h4><div class="pred-section-item"><b>'+res.rabbit.name+'</b> · '+res.rabbit.short+'<br/>'+res.highlight+'</div></div>';
+      h+='<div class="pred-block"><h4>🪞 สิ่งที่คำอ่านชวนให้สำรวจ</h4><div class="pred-section-item"><b>'+res.rabbit.name+'</b> · '+res.rabbit.short+'<br/>'+res.highlight+'</div></div>';
     }
-    h+='<div class="pred-block"><h4>👤 ลักษณะคนที่จะเข้ามา</h4><div class="mth3">';
-    h+='<div class="mth"><b>🎂 อายุ</b><br/>'+res.age+'</div>';
-    h+='<div class="mth"><b>🧠 ลักษณะนิสัย</b><br/>'+res.personality+'</div>';
-    h+='<div class="mth"><b>💼 การงาน / ฐานชีวิต</b><br/>'+res.work+'</div>';
-    h+='<div class="mth"><b>👔 บุคลิก / ภาพลักษณ์</b><br/>'+res.image+'</div>';
-    h+='<div class="mth"><b>📍 ช่องทางหรือจังหวะที่พบ</b><br/>'+res.meeting+'</div>';
-    h+='<div class="mth"><b>❤️ รูปแบบความสัมพันธ์</b><br/>'+res.relationship+'</div>';
+    h+='<div class="pred-block"><h4>🪞 สิ่งที่คุณอาจให้ความสำคัญในความสัมพันธ์</h4><div class="mth3">';
+    h+='<div class="mth"><b>🧭 ช่วงวัยและประสบการณ์</b><br/>'+res.age+'</div>';
+    h+='<div class="mth"><b>💬 คุณค่าด้านนิสัยและการสื่อสาร</b><br/>'+res.personality+'</div>';
+    h+='<div class="mth"><b>🧱 ความรับผิดชอบและฐานชีวิต</b><br/>'+res.work+'</div>';
+    h+='<div class="mth"><b>🪞 ภาพที่ดึงดูดใจและสิ่งที่ควรมองให้ลึกกว่า</b><br/>'+res.image+'</div>';
+    h+='<div class="mth"><b>🌱 พื้นที่ที่อาจเปิดโอกาสให้รู้จักกัน</b><br/>'+res.meeting+'</div>';
+    h+='<div class="mth"><b>🤝 ความสัมพันธ์ที่คุณอาจต้องการ</b><br/>'+res.relationship+'</div>';
     h+='</div></div>';
     if (window.RABBITASTRO_ADMIN_MODE === true) {
       h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;"><h4>⚠️ ดูแลเรื่องนี้อย่างอ่อนโยน</h4><div class="pred-section-item">'+res.caution+'</div></div>';
@@ -2503,7 +2503,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!qId || !activeQuestionBank.some(function (x) { return x.id === qId; })) qId = 1;
     var res = Engine.calcOreguram({ questionId: qId, adminMode: !!window.RABBITASTRO_ADMIN_MODE, bDay: data.bDay, bMonth: data.bMonth, bYear: data.bYear, bHour: data.bHour, bMin: data.bMin, noBirthTime: !!data.noBirthTime, fName: data.fName || '', fLast: data.fLast || '', nowDate: calculationTime instanceof Date ? calculationTime : new Date() });
     var bi = res.bucketInfo || { chip: '', cls: '', emoji: '', label: 'ผลการอ่าน' };
-    var h = '<span class="card-title">🔮 คำทำนายโอเรกุรัม</span>';
+    var h = '<span class="card-title">🔮 โอเรกุรัม · อ่านสถานการณ์และโลกภายใน</span>';
     // ไม่แสดงกล่องอ่านจากข้อมูลเฉพาะตัวใน UI
     h += '<div class="topic-line" style="margin-top:0;">❓ <b>คำถาม:</b> ' + warmOreguramText(res.questionText || '-') + '</div>';
     if (res.loveEntrant) {
@@ -2515,8 +2515,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({ behavior: 'smooth' });
       return true;
     }
-    h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🎯 ผลคำทำนาย</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
-    h += '<div class="pred-block" style="background:#fffaf0;border-color:#fed7aa;border-left:5px solid #ea580c;"><h4 style="color:#9a3412;">🔮 รายละเอียดเพิ่มเติมของผลนี้</h4>';
+    h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🪞 คำอ่านจากสัญลักษณ์</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
+    h += '<div class="pred-block" style="background:#fffaf0;border-color:#fed7aa;border-left:5px solid #ea580c;"><h4 style="color:#9a3412;">🌊 สิ่งที่อาจกำลังเคลื่อนไหวอยู่ใต้ผิวน้ำ</h4>';
     // ใช้ข้อความสั้นแบบภาษาพูดเหมือน Engine อื่น โดยยังอิงเลขพฤติกรรมกระต่าย
     var detail = res.detail || {};
     h += '<div class="pred-section-item" style="line-height:1.8;">' + warmOreguramText(detail.summary || '') + '</div>';
