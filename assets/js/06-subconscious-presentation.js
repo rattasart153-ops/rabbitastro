@@ -10,8 +10,17 @@
     var processing = false;
 
     function isEngineTwo() {
+      // ตรวจจากแท็บที่กำลังใช้งานเป็นหลัก เพราะหัวข้อผลลัพธ์ของ Engine 2
+      // ไม่ได้ใช้คำว่า "คำทำนายมูเทพ" อย่างสม่ำเสมอในทุกเวอร์ชัน
+      var godTab = document.getElementById('tabGod');
+      var godPanel = document.getElementById('engineGod');
       var title = box.querySelector('.card-title');
-      return !!(title && /คำทำนายมูเทพ/.test(title.textContent || ''));
+      var titleText = title ? (title.textContent || '') : '';
+      return !!(
+        (godTab && godTab.classList.contains('active')) ||
+        (godPanel && godPanel.style.display === 'block') ||
+        /เทพประจำตัว|องค์เทพ/.test(titleText)
+      );
     }
 
     function isEngineOneNonRHD() {
