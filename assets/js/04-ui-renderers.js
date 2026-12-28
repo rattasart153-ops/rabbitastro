@@ -2503,7 +2503,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!qId || !activeQuestionBank.some(function (x) { return x.id === qId; })) qId = 1;
     var res = Engine.calcOreguram({ questionId: qId, adminMode: !!window.RABBITASTRO_ADMIN_MODE, bDay: data.bDay, bMonth: data.bMonth, bYear: data.bYear, bHour: data.bHour, bMin: data.bMin, noBirthTime: !!data.noBirthTime, fName: data.fName || '', fLast: data.fLast || '', nowDate: calculationTime instanceof Date ? calculationTime : new Date() });
     var bi = res.bucketInfo || { chip: '', cls: '', emoji: '', label: 'ผลการอ่าน' };
-    var h = '<span class="card-title">🔮 คำทำนายโอเรกุรัม</span>';
+    var h = '<span class="card-title">🔮 โอเรกุรัม · อ่านสถานการณ์และโลกภายใน</span>';
     // ไม่แสดงกล่องอ่านจากข้อมูลเฉพาะตัวใน UI
     h += '<div class="topic-line" style="margin-top:0;">❓ <b>คำถาม:</b> ' + warmOreguramText(res.questionText || '-') + '</div>';
     if (res.loveEntrant) {
@@ -2515,8 +2515,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (fromButton && typeof resultsBox.scrollIntoView === 'function') resultsBox.scrollIntoView({ behavior: 'smooth' });
       return true;
     }
-    h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🎯 ผลคำทำนาย</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
-    h += '<div class="pred-block" style="background:#fffaf0;border-color:#fed7aa;border-left:5px solid #ea580c;"><h4 style="color:#9a3412;">🔮 รายละเอียดเพิ่มเติมของผลนี้</h4>';
+    h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🪞 คำอ่านจากสัญลักษณ์</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
+    h += '<div class="pred-block" style="background:#fffaf0;border-color:#fed7aa;border-left:5px solid #ea580c;"><h4 style="color:#9a3412;">🌊 สิ่งที่อาจกำลังเคลื่อนไหวอยู่ใต้ผิวน้ำ</h4>';
     // ใช้ข้อความสั้นแบบภาษาพูดเหมือน Engine อื่น โดยยังอิงเลขพฤติกรรมกระต่าย
     var detail = res.detail || {};
     h += '<div class="pred-section-item" style="line-height:1.8;">' + warmOreguramText(detail.summary || '') + '</div>';
