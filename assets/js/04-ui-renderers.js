@@ -1430,12 +1430,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var runeMeaning=(Engine&&typeof Engine.runeSelfMeaning==='function'?Engine.runeSelfMeaning(rune):'')||(rune[2]||'');
     var dailyMeaning=(Engine&&typeof Engine.runeSelfMeaning==='function'?Engine.runeSelfMeaning(dailyRune):'')||(dailyRune[2]||'');
     var personalCrystal=res.personalCrystal||{}, dailyCrystal=res.dailyCrystalDate||res.dailyElement&&res.dailyElement.crystal||{};
-    var personalPrediction=personalRabbit.desc||personalRabbit.short||'พื้นฐานของคุณมีทั้งจุดแข็งและจังหวะที่ควรค่อย ๆ เรียนรู้ ใช้ประสบการณ์ที่ผ่านมาเป็นแนวทางและเลือกสิ่งที่เหมาะกับตัวเอง';
-    var dailyPrediction=dailyRabbit.desc||dailyRabbit.short||'สถานการณ์ในช่วงนี้ยังเปลี่ยนแปลงได้ ลองดูข้อเท็จจริงและค่อย ๆ เลือกก้าวที่เหมาะสม';
-    var personalStrength=element.good||'คุณมีความสามารถในการเรียนรู้และปรับตัวจากประสบการณ์';
-    var personalCaution=element.bad||'ระวังการกดดันตัวเองหรือรีบตัดสินใจในช่วงที่ข้อมูลยังไม่ครบ';
-    var todayStrength=dailyElement.element&&dailyElement.element.good||'ค่อย ๆ จัดลำดับเรื่องสำคัญและใช้จุดแข็งของตัวเองให้เหมาะกับสถานการณ์';
-    var todayCaution=dailyElement.element&&dailyElement.element.bad||'อย่ารับภาระมากเกินไป และตรวจสอบรายละเอียดก่อนตัดสินใจ';
+    var personalPrediction='ไพ่และรูนประจำตัวชวนให้คุณสำรวจว่า '+birthMeaning+' '+(runeMeaning||'ลองฟังความต้องการของตัวเองควบคู่กับข้อเท็จจริง')+' สิ่งเหล่านี้เป็นมุมมองให้ทบทวน ไม่ใช่คำตัดสินว่าคุณเป็นใคร';
+    var dailyPrediction='สัญลักษณ์ประจำวันชวนให้สังเกตว่าคุณกำลังตอบสนองต่อเรื่องตรงหน้าอย่างไร '+dailyCardMeaning+' '+(dailyMeaning||'ลองตรวจสอบสิ่งที่เกิดขึ้นจริงก่อนเลือกก้าวต่อไป');
+    var personalStrength='ลองสังเกตว่าความสามารถใดช่วยให้คุณรับมือกับเรื่องนี้ได้ โดยไม่จำเป็นต้องใช้จุดแข็งเดิมในทุกสถานการณ์';
+    var personalCaution='ลองดูว่ามีความเคยชิน ความกลัว หรือความคาดหวังใดกำลังจำกัดทางเลือกของคุณอยู่หรือไม่';
+    var todayStrength='วันนี้คุณอาจเลือกใช้จุดแข็งที่เหมาะกับสถานการณ์ โดยไม่ต้องเร่งทำทุกอย่างให้เสร็จในครั้งเดียว';
+    var todayCaution='ลองแยกสิ่งที่ควบคุมได้ออกจากสิ่งที่ยังไม่แน่นอน และอย่ารับภาระเกินขอบเขตของตัวเอง';
     var esc=typeof escapeHTML==='function'?escapeHTML:function(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');};
     var h='';
     h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;border-left:5px solid #ea580c;">';
