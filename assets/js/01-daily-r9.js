@@ -3,6 +3,9 @@
     (function(){
       function r9(n){n=Math.abs(parseInt(n,10)||0);if(!n)return 9;while(n>=10){var s=0;String(n).split("").forEach(function(c){s+=parseInt(c,10)||0});n=s}return n||9}
       function run(){
+        // เมื่อ Engine หลักพร้อมแล้ว ให้ 03-daily-element.js เป็นผู้แสดงผลเพียงจุดเดียว
+        // สคริปต์นี้ทำหน้าที่ fallback เฉพาะกรณี Engine หลักโหลดไม่สำเร็จเท่านั้น
+        if (window.Horakratai && typeof window.Horakratai.calcDailyElement === "function") return;
         var b=document.getElementById("dailyElementBox");if(!b)return;
         var n=new Date(),d=n.getDate(),m=n.getMonth()+1,y=n.getFullYear(),w=n.getDay(),h=n.getHours();
         var pw={0:6,1:15,2:8,4:19,5:21,6:10};var power=w===3?(h<18?17:12):(pw[w]||0);var dateSum=d+m+y;var dayProduct=dateSum*power;var final=r9(dayProduct);
