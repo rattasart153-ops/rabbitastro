@@ -144,8 +144,8 @@
       if (old) old.remove();
       var text = target.textContent || '';
       var fingerprint = text.slice(0, 12000);
-      if (target.getAttribute('data-river-source') === fingerprint) {
-        if (old) target.appendChild(old);
+      if (target.getAttribute('data-river-source') === fingerprint && old) {
+        target.appendChild(old);
         return;
       }
       var theme = detectTheme(text);
