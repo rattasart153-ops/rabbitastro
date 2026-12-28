@@ -426,8 +426,37 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
+  function sharedInputError(d) {
+    if (!d || !d.fName || !d.fLast || !d.bDay || !d.bMonth || !d.bYear) {
+      return "กรุณากรอกชื่อ นามสกุล วัน เดือน และปีเกิดให้ครบก่อนคำนวณ";
+    }
+    var day = Number(d.bDay), month = Number(d.bMonth), year = Number(d.bYear);
+    if (!Number.isInteger(day) || !Number.isInteger(month) || !Number.isInteger(year) ||
+        year < 1 || year > 9999 || month < 1 || month > 12 || day < 1) {
+      return "วันเดือนปีเกิดไม่ถูกต้อง กรุณาตรวจสอบวัน เดือน และปี ค.ศ. อีกครั้ง";
+    }
+    var leapYear = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    var daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (day > daysInMonth[month - 1]) {
+      return "วันที่นี้ไม่มีอยู่ในปฏิทิน กรุณาตรวจสอบวันเดือนปีเกิดอีกครั้ง";
+    }
+    if (!d.noBirthTime) {
+      var hasHour = d.bHour !== "";
+      var hasMinute = d.bMin !== "";
+      if (hasHour !== hasMinute) return "กรุณากรอกชั่วโมงและนาทีให้ครบ หรือเลือกไม่ทราบเวลาเกิด";
+      if (hasHour) {
+        var hour = Number(d.bHour), minute = Number(d.bMin);
+        if (!Number.isInteger(hour) || !Number.isInteger(minute) ||
+            hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+          return "เวลาเกิดไม่ถูกต้อง ชั่วโมงต้องอยู่ระหว่าง 0–23 และนาทีระหว่าง 0–59";
+        }
+      }
+    }
+    return "";
+  }
+
   function isSharedComplete(d) {
-    return !!(d.fName && d.fLast && d.bDay && d.bMonth && d.bYear);
+    return sharedInputError(d) === "";
   }
 
   // แสดงผลของแท็บที่กำลังเปิดอยู่ โดยดึงข้อมูลจากฟอร์มร่วม (ไม่ต้องกรอกซ้ำ)
@@ -442,7 +471,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function showResultFor(activeId, fromButton) {
     var data = readSharedInputs();
     if (!isSharedComplete(data)) {
-      if (fromButton) alert("กรุณากรอกชื่อ-นามสกุล และวัน เดือน ปีเกิด ให้ครบก่อนคำนวณค่ะ");
+      if (fromButton) alert(sharedInputError(data));
       return false;
     }
     if (activeId === "tabPerson") return renderPersonResult(data, fromButton);
@@ -2279,7 +2308,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!isSharedComplete(data)) {
         if (resultsBox) {
           resultsBox.style.display = "block";
-          setSafeHTML(resultsBox, '<div class="god-detail-box warn"><b>⚠️ กรุณากรอกข้อมูลให้ครบ</b><br/>กรอกชื่อ นามสกุล วัน เดือน และปีเกิด ก่อนกดคำนวณ</div>');
+          setSafeHTML(resultsBox, '<div class="god-detail-box warn"><b>⚠️ ตรวจสอบข้อมูลก่อนคำนวณ</b><br/>' + escapeHTML(sharedInputError(data)) + '</div>');
           resultsBox.scrollIntoView({behavior:"smooth"});
         }
         return;
@@ -2539,7 +2568,7 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       var data = readSharedInputs();
       if (!isSharedComplete(data)) {
-        alert("กรุณากรอกชื่อ-นามสกุล และวัน เดือน ปีเกิด ให้ครบก่อนคำนวณค่ะ");
+        alert(sharedInputError(data));
         return;
       }
       var selectedOreguramQuestion = document.getElementById("oreguramQuestion");
