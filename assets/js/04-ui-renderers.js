@@ -443,6 +443,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!d.noBirthTime) {
       var hasHour = d.bHour !== "";
       var hasMinute = d.bMin !== "";
+      if (!hasHour && !hasMinute) return "กรุณากรอกเวลาเกิด หรือเลือก “ไม่ทราบเวลาเกิด” เพื่อไม่ให้ระบบตีความเวลาเป็น 00:00";
       if (hasHour !== hasMinute) return "กรุณากรอกชั่วโมงและนาทีให้ครบ หรือเลือกไม่ทราบเวลาเกิด";
       if (hasHour) {
         var hour = Number(d.bHour), minute = Number(d.bMin);
