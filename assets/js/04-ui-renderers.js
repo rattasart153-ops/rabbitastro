@@ -1521,19 +1521,19 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function renderLoveEntrantSection(res) {
-    var h='<span class="card-title">👤 ลักษณะคนที่จะเข้ามา · วิเคราะห์ตามโหรกระต่าย</span>';
+    var h='<span class="card-title">🪞 รูปแบบความสัมพันธ์ที่คุณอาจกำลังมองหา</span>';
     if (window.RABBITASTRO_ADMIN_MODE === true) {
-      h+='<div class="pred-block"><h4>🎯 สรุปให้เข้าใจทันที</h4><div class="pred-section-item">'+res.highlight+'</div></div>';
+      h+='<div class="pred-block"><h4>🪞 สิ่งที่คำอ่านชวนให้สำรวจ</h4><div class="pred-section-item">'+res.highlight+'</div></div>';
     } else {
-      h+='<div class="pred-block"><h4>🎯 สรุปให้เข้าใจทันที</h4><div class="pred-section-item"><b>'+res.rabbit.name+'</b> · '+res.rabbit.short+'<br/>'+res.highlight+'</div></div>';
+      h+='<div class="pred-block"><h4>🪞 สิ่งที่คำอ่านชวนให้สำรวจ</h4><div class="pred-section-item"><b>'+res.rabbit.name+'</b> · '+res.rabbit.short+'<br/>'+res.highlight+'</div></div>';
     }
-    h+='<div class="pred-block"><h4>👤 ลักษณะคนที่จะเข้ามา</h4><div class="mth3">';
-    h+='<div class="mth"><b>🎂 อายุ</b><br/>'+res.age+'</div>';
-    h+='<div class="mth"><b>🧠 ลักษณะนิสัย</b><br/>'+res.personality+'</div>';
-    h+='<div class="mth"><b>💼 การงาน / ฐานชีวิต</b><br/>'+res.work+'</div>';
-    h+='<div class="mth"><b>👔 บุคลิก / ภาพลักษณ์</b><br/>'+res.image+'</div>';
-    h+='<div class="mth"><b>📍 ช่องทางหรือจังหวะที่พบ</b><br/>'+res.meeting+'</div>';
-    h+='<div class="mth"><b>❤️ รูปแบบความสัมพันธ์</b><br/>'+res.relationship+'</div>';
+    h+='<div class="pred-block"><h4>🪞 สิ่งที่คุณอาจให้ความสำคัญในความสัมพันธ์</h4><div class="mth3">';
+    h+='<div class="mth"><b>🧭 ช่วงวัยและประสบการณ์</b><br/>'+res.age+'</div>';
+    h+='<div class="mth"><b>💬 คุณค่าด้านนิสัยและการสื่อสาร</b><br/>'+res.personality+'</div>';
+    h+='<div class="mth"><b>🧱 ความรับผิดชอบและฐานชีวิต</b><br/>'+res.work+'</div>';
+    h+='<div class="mth"><b>🪞 ภาพที่ดึงดูดใจและสิ่งที่ควรมองให้ลึกกว่า</b><br/>'+res.image+'</div>';
+    h+='<div class="mth"><b>🌱 พื้นที่ที่อาจเปิดโอกาสให้รู้จักกัน</b><br/>'+res.meeting+'</div>';
+    h+='<div class="mth"><b>🤝 ความสัมพันธ์ที่คุณอาจต้องการ</b><br/>'+res.relationship+'</div>';
     h+='</div></div>';
     if (window.RABBITASTRO_ADMIN_MODE === true) {
       h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;"><h4>⚠️ ดูแลเรื่องนี้อย่างอ่อนโยน</h4><div class="pred-section-item">'+res.caution+'</div></div>';
