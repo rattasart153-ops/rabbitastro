@@ -1159,7 +1159,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function renderBaseSection(res) {
     var b = res.baseDeep || {};
     var weekday = res.birthWeekday || {};
-    var compactMain = window.RABBITASTRO_ADMIN_MODE !== true;
+    var compactMain = false;
     var rel = Engine.calcElementRelation(res.ownerElement && res.ownerElement.name, res.baseElement && res.baseElement.name);
     var h = sectionTilesHtml(res, res.baseCode, res.baseRabbit, res.baseElement, rel, '🐇 ภาพรวมพื้นดวง');
 
@@ -1322,7 +1322,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var inn = res.ascInnerDeep;
     var face = res.ascFaceDeep;
     var weekday = res.birthWeekday || {};
-    var compactMain = window.RABBITASTRO_ADMIN_MODE !== true;
+    var compactMain = false;
     var weekdayCore = weekday.core ? ' พลังของคนเกิดวัน' + weekday.name + ' ช่วยเสริมให้คุณ' + weekday.core : '';
     var weekdayStrength = weekday.strength ? ' จุดแข็งจากวันเกิดคือ' + weekday.strength : '';
     var weekdayShadow = weekday.shadow ? ' อีกด้านที่ควรระวังคือ' + weekday.shadow : '';
@@ -1502,7 +1502,7 @@ document.addEventListener("DOMContentLoaded", function () {
     h+='<div class="pred-section-item" style="font-size:12px;color:var(--text-muted);">ใช้คำแนะนำนี้เป็นพื้นที่ทบทวนใจ เลือกเก็บเฉพาะสิ่งที่สอดคล้องกับความรู้สึกและประสบการณ์จริงของคุณ</div>';
     h+='</div>';
 
-    if (window.RABBITASTRO_ADMIN_MODE === true) {
+    {
       h+='<div class="pred-block" style="background:#fdf4ff;border-color:#e9d5ff;border-left:5px solid #a855f7;">';
       h+='<h4 style="color:#7e22ce;">🪞 อ่านสภาพใจเชิงลึกจากไพ่และรูน</h4>';
       h+='<div class="pred-section-item"><b>1. ภาพที่ใจแสดงออกในช่วงนี้</b><br/>ไพ่ประจำตัว '+esc(birthName)+' และรูนประจำตัว '+esc(rune[0]||'')+' ชวนให้สังเกตว่าคุณมักแสดงความรู้สึกออกมาตรง ๆ เก็บไว้ก่อน หรือเลือกจัดการทุกอย่างด้วยตัวเอง</div>';
@@ -1520,7 +1520,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     // Admin-only Deep Talk: แยกแต่ละคำถามเป็น Render ของตัวเอง
     // ข้อความทั้งหมดมาจากผลคำนวณใน Engine โดยใช้รหัสโหรกระต่ายเดิม
-    if (window.RABBITASTRO_ADMIN_MODE === true) {
+    {
       var deepTalkReadings = Array.isArray(res.deepTalkReadings) ? res.deepTalkReadings : [];
       var deepTalkTitles = {
         shadow: '🌑 ด้านมืดและความกลัวที่ซ่อนอยู่',
@@ -1569,7 +1569,7 @@ document.addEventListener("DOMContentLoaded", function () {
     h+='<div class="mth"><b>📍 ช่องทางหรือจังหวะที่พบ</b><br/>'+res.meeting+'</div>';
     h+='<div class="mth"><b>❤️ รูปแบบความสัมพันธ์</b><br/>'+res.relationship+'</div>';
     h+='</div></div>';
-    if (window.RABBITASTRO_ADMIN_MODE === true) {
+    {
       h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;"><h4>⚠️ ดูแลเรื่องนี้อย่างอ่อนโยน</h4><div class="pred-section-item">'+res.caution+'</div></div>';
     } else {
       h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;"><h4>🐇 โหรกระต่ายเป็นแกนกลาง</h4><div class="pred-section-item">ใช้พฤติกรรมของกระต่าย '+((res.rabbitJoint.rabbit && res.rabbitJoint.rabbit.name) || 'ตามพื้นดวง')+' เป็นแกนอ่านบุคลิกและจังหวะของคนที่มีแนวโน้มเข้ามา โดยควรนำพฤติกรรมจริงและการสื่อสารมาเทียบร่วมด้วย</div><div class="pred-section-item"><b>⚠️ ดูแลเรื่องนี้อย่างอ่อนโยน:</b><br/>'+res.caution+'</div></div>';
@@ -1653,7 +1653,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // กระจายบทสะท้อนจิตใต้สำนึกเข้าไปใน Engine ที่เกี่ยวข้อง โดยไม่สร้างแถบ Deep Self แยก
   function renderAdminInnerReflection(inputData, engineKey) {
-    if (!window.RABBITASTRO_ADMIN_MODE || !Engine || !inputData) return '';
+    if (!Engine || !inputData) return '';
     var base = Engine.calcPerson(Object.assign({}, inputData, {feature:'base'})) || {};
     var asc = inputData.noBirthTime ? null : (Engine.calcPerson(Object.assign({}, inputData, {feature:'asc'})) || {});
     var d = base.baseDeep || {};
@@ -1838,9 +1838,9 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     };
     var reflection = rhdReflection[habit] || rhdReflection[1];
-    if (window.RABBITASTRO_ADMIN_MODE === true) h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#f8f4ff;color:#5b4b7a;font-weight:700;">💜 มุมต่าง ๆ ที่อยากชวนให้คุณรู้จักตัวเอง</div>';
+    h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#f8f4ff;color:#5b4b7a;font-weight:700;">💜 มุมต่าง ๆ ที่อยากชวนให้คุณรู้จักตัวเอง</div>';
     h += '<div class="rhd-section rhd-reflection" style="margin:9px 0;padding:13px;border:1px solid #eee5f5;border-left:4px solid #b9a2d2;border-radius:12px;background:#fff;"><b>🧩 สิ่งที่ใจคุณกำลังบอก</b><br/>“'+reflection.goal+'”</div>';
-    if (window.RABBITASTRO_ADMIN_MODE === true) h += '<div class="rhd-admin-reflection-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px;">';
+    h += '<div class="rhd-admin-reflection-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px;">';
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>🍃 เรื่องที่ไม่จำเป็นต้องแบกไว้</b><br/>“'+reflection.overlook+'”</div>';
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>👀 คนรอบข้างอาจมองเห็นคุณอย่างไร</b><br/>“'+reflection.outside+'”</div>';
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>✨ จุดแข็งที่คุณมีอยู่</b><br/>“'+reflection.gift+'”</div>';
@@ -1848,8 +1848,8 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>🤍 สิ่งที่อนุญาตให้ตัวเองเป็นได้</b><br/>“'+reflection.accept+'”</div>';
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>🪞 ความรู้สึกที่ไม่ต้องเก็บไว้คนเดียว</b><br/>“'+reflection.deny+'”</div>';
     h += '<div class="rhd-section rhd-reflection" style="margin:0;padding:12px;border:1px solid #eee5f5;border-radius:12px;background:#fff;"><b>🧸 ถ้าได้เจอตัวเองในวัยเด็ก อยากบอกอะไรเด็กคนนั้น</b><br/>“'+reflection.child+'”</div>';
-    if (window.RABBITASTRO_ADMIN_MODE === true) h += '</div>';
-    if (window.RABBITASTRO_ADMIN_MODE === true) h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#fff5eb;color:#8a5b36;font-weight:700;">🤍 พื้นที่พักใจและคำปลอบโยน</div>';
+    h += '</div>';
+    h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#fff5eb;color:#8a5b36;font-weight:700;">🤍 พื้นที่พักใจและคำปลอบโยน</div>';
     var rhdComfort = {
       1:'คุณไม่จำเป็นต้องเป็นคนที่เข้มแข็งหรือเริ่มต้นทุกอย่างด้วยตัวเองเสมอไป การเหนื่อยไม่ได้ทำให้คุณมีค่าน้อยลง คุณพัก ขอความช่วยเหลือ และค่อย ๆ ไปต่อในจังหวะของตัวเองได้',
       2:'คุณไม่จำเป็นต้องทำให้ทุกคนพอใจเพื่อให้ตัวเองเป็นคนที่มีความหมาย ความรู้สึกและขอบเขตของคุณสำคัญเหมือนกัน คุณสามารถใจดีกับคนอื่น พร้อมกับใจดีกับตัวเองไปด้วยได้',
@@ -1862,7 +1862,7 @@ document.addEventListener("DOMContentLoaded", function () {
       9:'คุณไม่จำเป็นต้องเป็นคนแก้ปัญหาหรือเข้าใจทุกฝ่ายเสมอไป เลือกดูแลสิ่งที่สำคัญกับคุณก่อนก็ได้ คุณมีสิทธิ์วางภาระบางอย่างลงและใช้ชีวิตที่เบาขึ้น'
     };
     h += '<div class="rhd-section rhd-comfort" style="background:#fff7ed;border:1px solid #fed7aa;border-left:4px solid #ea580c;border-radius:10px;padding:11px;margin-top:10px;"><b>🤍 ประโยคปลอบใจที่อยากฝากไว้กับคุณ</b><br/><span style="font-style:italic;">“'+(rhdComfort[habit] || rhdComfort[1])+' '+(data.overall || 'คุณค่อย ๆ ไปต่อในจังหวะของตัวเองได้')+'”</span><div style="font-size:12px;color:#7c5b4b;margin-top:6px;">อ่านเท่าที่ตรงกับใจคุณก็พอ คุณไม่จำเป็นต้องเชื่อทุกคำหรือเร่งเปลี่ยนแปลงตัวเองในทันที</div></div>';
-    if (window.RABBITASTRO_ADMIN_MODE === true) h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#eff8f2;color:#41664d;font-weight:700;">🌱 ชวนตัวเองสำรวจและทำความเข้าใจต่อ</div>';
+    h += '<div style="margin:16px 0 9px;padding:9px 12px;border-radius:11px;background:#eff8f2;color:#41664d;font-weight:700;">🌱 ชวนตัวเองสำรวจและทำความเข้าใจต่อ</div>';
     var questionBank = (window.RHD_SELF_QUESTIONS && typeof window.RHD_SELF_QUESTIONS === 'object' && !Array.isArray(window.RHD_SELF_QUESTIONS)) ? window.RHD_SELF_QUESTIONS : {};
     var candidateQuestions = Object.prototype.hasOwnProperty.call(questionBank, habit) ? questionBank[habit] : questionBank[1];
     var selfQuestions = Array.isArray(candidateQuestions)
@@ -1887,7 +1887,7 @@ document.addEventListener("DOMContentLoaded", function () {
       'หากไม่ต้องทำให้ใครยอมรับ ชีวิตที่คุณต้องการอาจเป็นชีวิตที่มีพื้นที่ให้เลือกตามความรู้สึกและคุณค่าของตัวเองมากขึ้น สำหรับสถานการณ์ตอนนี้ ลองถามว่า “ถ้าไม่ต้องรีบพิสูจน์อะไร ฉันอยากรับมือกับเรื่องนี้อย่างไร?” วิธี “'+rhdCopingText+'” อาจเป็นจุดแข็งของคุณ แต่คุณก็อนุญาตให้ตัวเองเลือกวิธีใหม่ที่เบาสบายกว่าได้',
       'สิ่งที่ดูดพลังอาจไม่ใช่แค่ตัวเหตุการณ์ แต่อาจเป็นการต้องรับมือกับมันซ้ำ ๆ ด้วยวิธี “'+rhdCopingText+'” หรือการพยายามควบคุมสิ่งที่ยังไม่แน่นอน คุณอาจยังปล่อยไม่ได้เพราะเรื่องนี้มีความหมายหรือมีบางอย่างที่ยังค้างใจ ลองเริ่มจากแยกสิ่งที่คุณดูแลได้กับสิ่งที่อยู่นอกเหนือการควบคุม แล้วใช้คำแนะนำนี้เป็นหลัก: '+rhdDecisionText
     ];
-    if (window.RABBITASTRO_ADMIN_MODE) {
+    {
       var adminRhdPrompts=[
         'ฉันกำลังหลีกเลี่ยงอะไรบางอย่างอยู่หรือเปล่า',
         'ความกลัวหรือความกังวลที่ใหญ่ที่สุดที่เรากำลังแบกไว้อยู่ตอนนี้ คือเรื่องอะไรกันแน่',
@@ -2520,6 +2520,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function oreguramSelfReflection(category) {
     var prompts = {
       work: 'เรื่องงานอาจแตะทั้งความมั่นคง ความสามารถ และความรู้สึกว่าตัวเองมีคุณค่า ลองถามใจตัวเองว่า งานแบบไหนที่ทำให้คุณเติบโต โดยไม่ต้องฝืนจนหมดแรง?',
+      mentalHealth: 'เรื่องสุขภาพใจอาจเกี่ยวข้องกับสิ่งที่คุณอดทนมานาน ความคาดหวังที่กดไว้ หรือความต้องการพื้นที่ปลอดภัย ลองสังเกตว่าอะไรทำให้ใจตึงขึ้น อะไรช่วยให้ผ่อนลง และคุณต้องการความช่วยเหลือแบบไหน โดยไม่ต้องวินิจฉัยหรือตัดสินตัวเอง',
       money: 'เรื่องเงินอาจทำให้ใจไม่มั่นคงได้ง่ายนะ ลองมองตัวเลขตามจริงโดยไม่ตำหนิตัวเอง แล้วถามว่า ตอนนี้สิ่งไหนจะช่วยให้คุณรู้สึกปลอดภัยขึ้นได้ทีละนิด?',
       love: 'ความรักไม่จำเป็นต้องให้คุณเดาใจอีกฝ่ายอยู่คนเดียว ลองสังเกตทั้งคำพูดและการกระทำ พร้อมถามตัวเองว่า ความสัมพันธ์แบบไหนที่ทำให้คุณรู้สึกได้รับความใส่ใจและเป็นตัวเองได้?',
       health: 'ขอให้คุณใจดีกับตัวเองเป็นพิเศษนะ ลองฟังสัญญาณจากร่างกายและให้ความสำคัญกับการดูแลที่เหมาะสม คุณไม่จำเป็นต้องเข้มแข็งหรือรับมือทุกอย่างเพียงลำพัง',
