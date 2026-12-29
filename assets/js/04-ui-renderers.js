@@ -295,6 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var oreguramQuestionBank = window.RABBITASTRO_ADMIN_MODE && Array.isArray(Engine.OREGURAM_ADMIN_QUESTIONS)
       ? Engine.OREGURAM_ADMIN_QUESTIONS : Engine.OREGURAM_QUESTIONS;
     var OREGURAM_UI_GROUPS = [
+      { key: "mentalHealth", label: "🧠 สุขภาพจิต" },
       { key: "work", label: "💼 การงาน" },
       { key: "money", label: "💰 การเงิน" },
       { key: "love", label: "❤️ ความรัก" },
