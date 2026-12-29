@@ -306,6 +306,10 @@ document.addEventListener("DOMContentLoaded", function () {
     function clearOreguramPreviousResult() {
       if (resultsBox) { resultsBox.style.display = "none"; resultsBox.innerHTML = ""; }
     }
+    function displayOreguramQuestionText(text) {
+      // ซ่อนเลขลำดับที่อาจติดมากับข้อความคำถาม โดยคง question.id ไว้ใช้ภายในสำหรับคำนวณ
+      return String(text || "").replace(/^\\s*(?:ข้อ\\s*)?\\d+\\s*[.、):：-]\\s*/, "");
+    }
     function addOreguramOption(select, value, label) {
       var option = document.createElement("option");
       option.value = String(value); option.textContent = label; select.appendChild(option);
@@ -342,11 +346,11 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!questions.length) return;
       ogQuestionSlider.innerHTML = "";
       questions.forEach(function (question) {
-        addOreguramOption(ogSelect, question.id, question.text);
+        addOreguramOption(ogSelect, question.id, displayOreguramQuestionText(question.text));
         var button = document.createElement("button");
         button.type = "button"; button.className = "oreguram-slide-option";
         button.setAttribute("data-value", String(question.id)); button.setAttribute("aria-pressed", "false");
-        button.textContent = question.text;
+        button.textContent = displayOreguramQuestionText(question.text);
         button.addEventListener("click", function () { chooseOreguramQuestion(question); });
         ogQuestionSlider.appendChild(button);
       });
