@@ -4720,7 +4720,7 @@
       other: 6
     };
     var questionMultiplier = categoryMultipliers[qObj.cat] || 6;
-    var multipliedSum = finalSum * questionMultiplier;
+    var multipliedSum = (finalSum * questionMultiplier) + questionId;
     var R4 = reduce1(multipliedSum);
 
     // ผลคำทำนายใช้รหัสและเกณฑ์ของโหรกระต่ายเท่านั้น
