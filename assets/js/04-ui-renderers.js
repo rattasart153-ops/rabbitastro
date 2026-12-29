@@ -1202,6 +1202,25 @@ document.addEventListener("DOMContentLoaded", function () {
       h += '<div class="pred-section-item"><b>⏳ จังหวะชีวิต:</b><br/>' + (b.timing || '-') + '</div>';
       h += '</div>';
     }
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f7fcf8;border-color:#bbf7d0;border-left:5px solid #15803d;">';
+      h += '<h4>🔎 รายละเอียดพื้นดวงเพิ่มเติมสำหรับ Admin</h4>';
+      if (b.gift) h += '<div class="pred-section-item"><b>🎁 พรสวรรค์ที่นำไปใช้ได้จริง</b><br/>' + b.gift + '</div>';
+      if (b.social) h += '<div class="pred-section-item"><b>👥 บทบาทและผลต่อคนรอบข้าง</b><br/>' + b.social + '</div>';
+      h += '<div class="mini-h">ภาพพื้นดวงในแต่ละด้านของชีวิต</div><div class="mth3">';
+      if (b.work) h += '<div class="mth"><b>💼 การงาน</b>' + b.work + '</div>';
+      if (b.money) h += '<div class="mth"><b>💰 การเงิน</b>' + b.money + '</div>';
+      if (b.love) h += '<div class="mth"><b>❤️ ความสัมพันธ์</b>' + b.love + '</div>';
+      if (b.health) h += '<div class="mth"><b>🌿 สุขภาวะ</b>' + b.health + '</div>';
+      h += '</div>';
+      if (b.do && b.do.length || b.dont && b.dont.length) {
+        h += '<div class="mini-h">แนวทางใช้จุดแข็งและสิ่งที่ควรระวัง</div>' + doDontHtml(b.do || [], b.dont || []);
+      }
+      if (b.plan && b.plan.length) h += '<div class="mini-h">แผนลงมือที่สอดคล้องกับพื้นดวง</div>' + stepsHtml(b.plan, '#15803d');
+      if (b.affirmation) h += '<div class="role-box"><b>💬 ประโยคยืนยันตัวเอง</b><br/>' + b.affirmation + '</div>';
+      if (b.questions && b.questions.length) h += '<div class="mini-h">คำถามสำรวจพื้นดวงเพิ่มเติม</div><div class="pred-section-item">' + listHtml(b.questions) + '</div>';
+      h += '</div>';
+    }
     var nameCode = res.nameRes && res.nameRes.num;
     var baseCode = parseInt(res.baseCode, 10) || 9;
     var baseName = (res.baseRabbit && res.baseRabbit.name) || (Engine.RABBITS[baseCode] && Engine.RABBITS[baseCode].name) || 'พื้นดวงกระต่าย';
@@ -1248,6 +1267,31 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="pred-section-item"><b>🔔 สิ่งที่อยากชวนให้สังเกต:</b><br/>' + lookText + ' ลองสังเกตทั้งเหตุการณ์จริงและความรู้สึกของคุณ โดยไม่ต้องรีบตัดสินตัวเอง</div>';
     h += '<div class="pred-section-item"><b>🧭 ก้าวเล็ก ๆ ที่ดูแลใจตัวเองได้:</b><br/>' + voice.need + ' ' + voice.step + '</div>';
     h += '</div>';
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      var deep = res.deepPrediction || {};
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f8f7ff;border-color:#ddd6fe;border-left:5px solid #7c3aed;">';
+      h += '<h4>🧭 วิเคราะห์เรื่องที่เลือกในระดับลึก</h4>';
+      if (deep.focus) h += '<div class="pred-section-item"><b>🎯 แก่นของสถานการณ์</b><br/>' + deep.focus + '</div>';
+      if (deep.timing) h += '<div class="pred-section-item"><b>⏳ จังหวะและเงื่อนไขของเรื่องนี้</b><br/>' + deep.timing + '</div>';
+      if (deep.sign) h += '<div class="pred-section-item"><b>🔔 สัญญาณที่ควรสังเกต</b><br/>' + deep.sign + '</div>';
+      if (deep.caution) h += '<div class="pred-section-item"><b>🌘 จุดเสี่ยงหรือมุมที่อาจมองข้าม</b><br/>' + deep.caution + '</div>';
+      if (deep.action) h += '<div class="pred-section-item"><b>🪜 แนวทางลงมืออย่างเป็นขั้นตอน</b><br/>' + deep.action + '</div>';
+      h += '</div>';
+      var week = Array.isArray(res.sevenDayPredictions) ? res.sevenDayPredictions : [];
+      if (week.length) {
+        h += '<div class="pred-block"><h4>📆 รายละเอียดแนวโน้ม 7 วัน</h4><div class="month-grid">';
+        week.forEach(function(day) {
+          if (!day) return;
+          h += '<div class="month-card"><div class="month-header"><span class="month-name">' + (day.dateText || day.dayName || 'รายวัน') + '</span></div>';
+          if (day.rabbit && day.rabbit.name) h += '<div style="font-size:12px;font-weight:700;margin-bottom:5px;">🐇 ' + day.rabbit.name + '</div>';
+          if (day.prediction) h += '<div class="pred-section-item"><b>ภาพรวม:</b> ' + day.prediction + '</div>';
+          if (day.advice) h += '<div class="pred-section-item"><b>แนวทาง:</b> ' + day.advice + '</div>';
+          if (day.dailyElementStory) h += '<div class="pred-section-item"><b>พลังแวดล้อมของวัน:</b> ' + day.dailyElementStory + '</div>';
+          h += '</div>';
+        });
+        h += '</div></div>';
+      }
+    }
     return h;
   }
 
@@ -1255,6 +1299,18 @@ document.addEventListener("DOMContentLoaded", function () {
     var topicLabel = 'เรื่อง' + res.categoryName + (res.subTopicName ? ' (' + res.subTopicName + ')' : '');
     var h = sectionTilesHtml(res, res.R4, res.rabbit, res.element, res.relation, '🐇 ภาพรวมคำทำนาย');
     h += monthTrendHtml(res.monthPredictions, '#eef2ff', '#c7d2fe', '#3730a3', '📅 ' + topicLabel + ' · 3 เดือน', '');
+    if (window.RABBITASTRO_ADMIN_MODE === true && Array.isArray(res.monthPredictions) && res.monthPredictions.length) {
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f8f7ff;border-color:#ddd6fe;border-left:5px solid #7c3aed;"><h4>🔍 รายละเอียดเชิงลึกแยกตามเดือน</h4>';
+      res.monthPredictions.forEach(function(month) {
+        if (!month) return;
+        h += '<div class="pred-section-item"><b>📅 ' + (month.monthName || 'เดือนถัดไป') + '</b>';
+        if (month.detail && month.detail !== month.prediction) h += '<br/><b>รายละเอียด:</b> ' + month.detail;
+        if (month.keyword) h += '<br/><b>ประเด็นหลัก:</b> ' + month.keyword;
+        if (month.rabbitTiming) h += '<br/><b>จังหวะที่ควรจับตา:</b> ' + month.rabbitTiming;
+        h += '</div>';
+      });
+      h += '</div>';
+    }
     return h;
   }
 
@@ -1428,6 +1484,21 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f4faff;border-color:#bae6fd;border-left:5px solid #0369a1;">';
+      h += '<h4>🪞 มิติที่คนอื่นรับรู้และรากของตัวตน</h4>';
+      if (face) {
+        if (face.impression) h += '<div class="pred-section-item"><b>👁️ ภาพแรกที่คนอื่นรับรู้</b><br/>' + face.impression + '</div>';
+        if (face.magnet) h += '<div class="pred-section-item"><b>✨ สิ่งที่ดึงดูดผู้คน</b><br/>' + face.magnet + '</div>';
+        if (face.misread) h += '<div class="pred-section-item"><b>🌘 สิ่งที่คนอื่นอาจเข้าใจคลาดเคลื่อน</b><br/>' + face.misread + '</div>';
+        if (face.role) h += '<div class="pred-section-item"><b>🤝 บทบาทในความสัมพันธ์และสังคม</b><br/>' + face.role + '</div>';
+        if (face.meeting) h += '<div class="pred-section-item"><b>🗣️ รูปแบบการเริ่มต้นความสัมพันธ์</b><br/>' + face.meeting + '</div>';
+      }
+      if (d && d.childhood) h += '<div class="pred-section-item"><b>🧸 รากประสบการณ์ที่อาจหล่อหลอมวิธีรับมือ</b><br/>' + d.childhood + '</div>';
+      if (d && d.careerFit) h += '<div class="pred-section-item"><b>🧭 สภาพแวดล้อมการทำงานที่ส่งเสริมศักยภาพ</b><br/>' + d.careerFit + '</div>';
+      if (d && d.moneyMethod) h += '<div class="pred-section-item"><b>💰 วิธีสร้างความมั่นคงที่สอดคล้องกับตัวตน</b><br/>' + d.moneyMethod + '</div>';
+      h += '</div>';
+    }
     var ascRabbitName = rabbit && rabbit.name ? rabbit.name : 'พื้นดวงกระต่าย';
     return h + '</div>';
   }
@@ -1516,6 +1587,9 @@ document.addEventListener("DOMContentLoaded", function () {
         h += '<h4 style="color:#6d28d9;">' + esc(title) + '</h4>';
         h += '<div class="pred-section-item"><b>❓ คำถาม</b><br/>' + esc(item.question || '') + '</div>';
         h += '<div class="pred-section-item"><b>🔮 คำทำนายเฉพาะบุคคลจากโหรกระต่าย</b><br/>' + esc(item.prediction || 'ยังไม่มีคำอ่านสำหรับข้อมูลชุดนี้') + '</div>';
+        if (window.RABBITASTRO_ADMIN_MODE === true && item.rabbitCore && item.rabbitCore !== item.prediction) {
+          h += '<div class="pred-section-item"><b>🧬 รากของคำอ่านจากพื้นดวง</b><br/>' + esc(item.rabbitCore) + '</div>';
+        }
         h += '<div class="pred-section-item" style="background:#faf5ff;border-radius:10px;padding:10px;"><b>🤍 ลองถามใจตัวเองต่อ</b><br/>' + (
           item.key === 'shadow' ? 'ความกลัวนี้มักปรากฏขึ้นในสถานการณ์แบบไหน และมีหลักฐานอะไรในปัจจุบันที่ช่วยให้คุณรับมือกับมันได้อย่างปลอดภัย?' :
           item.key === 'mirror' ? 'พฤติกรรมที่คุณเห็นในคนอื่นมีส่วนไหนที่คุณเคยทำเช่นกัน และคุณอยากเลือกตอบสนองต่อมันต่างจากเดิมอย่างไร?' :
@@ -2352,6 +2426,18 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="answer-box good god-message-box"><b>⛩️ ' + (god.name || 'เทพประจำตัว') + ' พูดกับคุณว่า...</b><br/>' + godConversationText + '</div>';
     if (window.RABBITASTRO_ADMIN_MODE) h += '<div class="pred-section-item" style="margin-top:8px;"><b>🌱 แก่นที่องค์เทพชวนให้สำรวจ:</b> ความกลัวที่ซ่อนอยู่ ความต้องการที่ไม่กล้าพูด และความเชื่อที่ใช้ตัดสินคุณค่าตัวเอง ลองเลือกเพียงประเด็นที่ตรงกับชีวิตจริง ไม่จำเป็นต้องยอมรับทุกข้อความในครั้งเดียว</div>';
     h += '<div class="pred-section-item" style="margin-top:10px;">ลองอ่านช้า ๆ แล้วสังเกตว่าประโยคไหนทำให้คุณหยุดคิดหรือรู้สึกบางอย่าง ไม่จำเป็นต้องเชื่อทุกคำ เลือกเก็บไว้เฉพาะสิ่งที่ช่วยให้เข้าใจตัวเองและดูแลชีวิตได้ดีขึ้น</div>';
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      var godBase = rabbitRes.baseDeep || {};
+      h += '<div class="pred-block admin-expanded-reading" style="background:#fffbeb;border-color:#fde68a;border-left:5px solid #d97706;">';
+      h += '<h4>🧩 ความเชื่อมโยงระหว่างองค์เทพกับพื้นดวง</h4>';
+      if (god.bless) h += '<div class="pred-section-item"><b>✨ ธีมพรที่องค์เทพเป็นตัวแทน</b><br/>' + god.bless + '</div>';
+      if (godBase.gift) h += '<div class="pred-section-item"><b>🎁 ศักยภาพจากพื้นดวงที่ช่วยขับเคลื่อนธีมนี้</b><br/>' + godBase.gift + '</div>';
+      if (godBase.blind) h += '<div class="pred-section-item"><b>🌘 จุดบอดที่อาจทำให้ใช้พลังนี้ได้ไม่เต็มที่</b><br/>' + godBase.blind + '</div>';
+      if (godBase.lesson) h += '<div class="pred-section-item"><b>🪜 บทเรียนที่เชื่อมกับคำสอนขององค์เทพ</b><br/>' + godBase.lesson + '</div>';
+      if (godBase.social) h += '<div class="pred-section-item"><b>🤝 ผลต่อบทบาทและความสัมพันธ์</b><br/>' + godBase.social + '</div>';
+      if (ritual && ritual.advice) h += '<div class="pred-section-item"><b>🕯️ แนวทางเชิงสัญลักษณ์</b><br/>' + ritual.advice + '</div>';
+      h += '</div>';
+    }
     var godComfort = {
       1:'ถึงคุณคนที่พยายามเริ่มต้นอยู่เสมอ… คุณไม่จำเป็นต้องพิสูจน์ว่าตัวเองเก่งพอในทุกวัน แค่ยังไม่ทอดทิ้งสิ่งที่สำคัญกับใจ และยอมให้ตัวเองเริ่มจากก้าวเล็ก ๆ ก็มีความหมายมากแล้ว',
       2:'ถึงคุณที่คอยคิดถึงความรู้สึกของทุกคน… ความต้องการของคุณก็สำคัญไม่แพ้ใคร คุณไม่จำเป็นต้องตอบตกลงเพื่อรักษาความสัมพันธ์ทุกครั้ง คนที่เห็นคุณค่าของคุณควรมีพื้นที่ให้คุณเป็นตัวเองด้วย',
@@ -2471,6 +2557,20 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🎯 ผลคำทำนาย</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
     // ไม่แสดง detail.summary เพราะ Engine สร้างจาก directAnswer เดิมซ้ำอีกครั้ง
     h += '<div class="pred-block" style="background:#fff7fb;border-color:#fbcfe8;border-left:5px solid #ec4899;"><h4 style="color:#9d174d;">💗 ลองฟังใจตัวเองสักนิด</h4><div class="pred-section-item" style="line-height:1.85;">' + oreguramSelfReflection(res.category) + '</div><div class="pred-section-item" style="font-size:13px;color:#6b5360;">คำทำนายนี้เป็นเพียงมุมมองหนึ่ง ไม่ใช่คำตัดสินว่าชีวิตต้องเป็นแบบใด คุณยังมีสิทธิ์เลือก ตั้งขอบเขต และเปลี่ยนแปลงสิ่งต่าง ๆ ตามข้อมูลจริงและความต้องการของตัวเองนะ</div></div>';
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      var od = res.deep || {}, oe = res.easy || {};
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f8f7ff;border-color:#ddd6fe;border-left:5px solid #7c3aed;">';
+      h += '<h4>🔬 คำอ่านโอเรกุรัมฉบับละเอียดสำหรับ Admin</h4>';
+      if (od.focus) h += '<div class="pred-section-item"><b>🎯 แก่นของคำถาม</b><br/>' + warmOreguramText(od.focus) + '</div>';
+      if (od.timing) h += '<div class="pred-section-item"><b>⏳ กรอบเวลาและจังหวะ</b><br/>' + warmOreguramText(od.timing) + '</div>';
+      if (od.sign) h += '<div class="pred-section-item"><b>🔔 สัญญาณที่ควรสังเกต</b><br/>' + warmOreguramText(od.sign) + '</div>';
+      if (od.caution) h += '<div class="pred-section-item"><b>🌘 จุดที่ควรระมัดระวัง</b><br/>' + warmOreguramText(od.caution) + '</div>';
+      if (od.action) h += '<div class="pred-section-item"><b>🪜 แนวทางลงมือ</b><br/>' + warmOreguramText(od.action) + '</div>';
+      if (oe.easy) h += '<div class="pred-section-item"><b>🧩 แปลความให้เห็นภาพ</b><br/>' + warmOreguramText(oe.easy) + '</div>';
+      if (Array.isArray(oe.next3) && oe.next3.length) h += '<div class="mini-h">ขั้นตอนที่นำไปใช้ได้</div>' + stepsHtml(oe.next3, '#7c3aed');
+      if (res.catPrediction && res.catPrediction.detail) h += '<div class="pred-section-item"><b>📚 รายละเอียดเฉพาะหมวดและผลลัพธ์นี้</b><br/>' + warmOreguramText(res.catPrediction.detail) + '</div>';
+      h += '</div>';
+    }
     var ctaKey = res.category === 'work' ? 'oreguWork' : (res.category === 'money' ? 'oreguMoney' : (res.category === 'love' ? 'oreguLove' : 'oregu')); 
     h += featureCtaHtml(ctaKey);
     resultsBox.style.display = 'block';
