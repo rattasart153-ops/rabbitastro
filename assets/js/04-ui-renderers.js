@@ -292,8 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (ogSelect && ogCategory && ogTopic && ogCategorySlider && ogQuestionSlider &&
       Engine && Array.isArray(Engine.OREGURAM_QUESTIONS)) {
     // แถบเลื่อนหมวดและคำถามแยกกัน โดยคำถามจะเปลี่ยนตามหมวดที่เลือก
-    var oreguramQuestionBank = window.RABBITASTRO_ADMIN_MODE && Array.isArray(Engine.OREGURAM_ADMIN_QUESTIONS)
-      ? Engine.OREGURAM_ADMIN_QUESTIONS : Engine.OREGURAM_QUESTIONS;
+    var oreguramQuestionBank = Engine.OREGURAM_QUESTIONS;
     var OREGURAM_UI_GROUPS = [
       { key: "mentalHealth", label: "🧠 สุขภาพจิต" },
       { key: "work", label: "💼 การงาน" },
