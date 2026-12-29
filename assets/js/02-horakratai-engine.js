@@ -4709,7 +4709,8 @@
     var R3_sum = D + T + N + questionId;
     var R3 = reduce1(R3_sum);
     var finalSum = R1 + R2 + R3 + J + N + questionId + clickTimeSum;
-    var questionMultiplier = questionId <= 20 ? 2 : (questionId <= 40 ? 4 : 6);
+    // หมวดสุขภาพจิตใช้ตัวคูณประจำหมวด 7 โดยคงสูตรคำนวณหลักเดียวกับหมวดอื่น
+    var questionMultiplier = qObj.cat === 'mentalHealth' ? 7 : (questionId <= 20 ? 2 : (questionId <= 40 ? 4 : 6));
     var multipliedSum = finalSum * questionMultiplier;
     var R4 = reduce1(multipliedSum);
 
