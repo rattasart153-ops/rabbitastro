@@ -1620,52 +1620,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Renderer แยกผลคำนวณ RHD ออกจาก Rabbit Astrology และสลับบทบาทเลขสถานการณ์/วิธีรับมือตามที่กำหนด
 
   // กระจายบทสะท้อนจิตใต้สำนึกเข้าไปใน Engine ที่เกี่ยวข้อง โดยไม่สร้างแถบ Deep Self แยก
-  function renderAdminInnerReflection(inputData, engineKey) {
-    if (!Engine || !inputData) return '';
-    var base = Engine.calcPerson(Object.assign({}, inputData, {feature:'base'})) || {};
-    var asc = inputData.noBirthTime ? null : (Engine.calcPerson(Object.assign({}, inputData, {feature:'asc'})) || {});
-    var d = base.baseDeep || {};
-    var inner = asc && Engine.ASC_INNER ? (Engine.ASC_INNER[asc.ascInner] || {}) : {};
-    var face = asc && Engine.ASC_FACE ? (Engine.ASC_FACE[asc.ascFace] || {}) : {};
-    var shadow = asc && Engine.ASC_DEEP ? (Engine.ASC_DEEP[asc.ascNum] || {}) : {};
-    var esc = typeof escapeHTML === 'function' ? escapeHTML : function(v) {
-      return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    };
-    var sections = {
-      person: {
-        title: '🪞 ตัวตน ความสัมพันธ์ และคุณค่าในใจ',
-        items: [
-          ['หน้ากากที่ใช้เพื่อให้คนอื่นยอมรับ', face.role || face.impression, 'ฉันแสดงด้านไหนให้คนอื่นเห็นเพื่อให้ได้รับการยอมรับ และมีด้านไหนที่ซ่อนไว้เพราะกลัวว่าจะไม่เป็นที่รัก?'],
-          ['ความเชื่อเกี่ยวกับคุณค่าของตัวเอง', d.self || d.core, 'ฉันเผลอเชื่อหรือไม่ว่าต้องเก่ง ต้องมีประโยชน์ หรือต้องทำให้ทุกคนพอใจ จึงจะคู่ควรกับความรักและการยอมรับ?'],
-          ['รูปแบบความผูกพันและความใกล้ชิด', d.love || inner.need, 'เมื่อฉันรักหรือผูกพัน ฉันกล้าเป็นตัวเองแค่ไหน ฉันสื่อสารความต้องการตรง ๆ ได้หรือยัง?']
-        ],
-        prompts: [
-          'ฉันกำลังพยายามเป็นคนแบบไหน เพื่อให้รู้สึกว่าตัวเองมีคุณค่า?',
-          'มีความต้องการอะไรที่ฉันลดทอนหรือซ่อนไว้ เพราะกลัวว่าจะเป็นภาระของคนอื่น?'
-        ]
-      }
-    };
-    var section = sections[engineKey];
-    if (!section) return '';
-    var out = '<div class="pred-section-item admin-inner-reflection" style="margin-top:12px;">' +
-      '<b>' + section.title + '</b>' +
-      '<p style="font-size:12px;color:var(--text-muted);margin:4px 0 9px;">คำถามเหล่านี้เป็นพื้นที่ให้สำรวจตัวเอง ไม่ใช่ข้อสรุปตายตัวหรือการวินิจฉัย เลือกเก็บเฉพาะสิ่งที่ตรงกับประสบการณ์จริง</p>';
-    section.items.forEach(function(item) {
-      out += '<div style="margin:9px 0;padding:10px;background:rgba(148,163,184,.07);border-radius:9px;">' +
-        '<b>' + esc(item[0]) + '</b>' +
-        (item[1] && String(item[1]).trim() ? '<p style="margin:5px 0;"><b>ภาพสะท้อนจากพื้นดวง:</b> ' + esc(item[1]) + '</p>' : '') +
-        '<p style="margin:5px 0 0;"><b>ลองถามใจตัวเอง:</b> ' + esc(item[2]) + '</p></div>';
-    });
-    if (section.prompts.length) {
-      out += '<p style="margin:9px 0 4px;"><b>คำถามชวนทบทวน</b></p><ul style="padding-left:21px;margin:4px 0;">';
-      section.prompts.forEach(function(q) { out += '<li style="margin:5px 0;">' + esc(q) + '</li>'; });
-      out += '</ul>';
-    }
-    out += '<p style="font-size:12px;color:var(--text-muted);margin:8px 0 0;">คุณไม่จำเป็นต้องเปิดแผลทุกเรื่องในคราวเดียว และไม่จำเป็นต้องให้อภัยหรือเปลี่ยนแปลงก่อนที่ตัวเองจะพร้อม</p>';
-    if (inputData.noBirthTime) out += '<p style="font-size:12px;color:var(--text-muted);margin:5px 0 0;">ส่วนนี้อิงข้อมูลพื้นดวงที่คำนวณได้ โดยไม่ใช้ข้อมูลลัคนาหรือส่วนที่ต้องอาศัยเวลาเกิด</p>';
-    return out + '</div>';
-  }
-
   function renderRHDSection(res, featureKey, inputData) {
     if (!Engine || !Engine.RHD || !res || featureKey !== 'rhd') return '';
     // ใช้วันที่ปัจจุบันเท่านั้น ไม่ใช้ชั่วโมง/นาทีที่กดคำนวณ
