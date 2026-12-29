@@ -1616,6 +1616,17 @@ document.addEventListener("DOMContentLoaded", function () {
     h+='<div class="mth"><b>❤️ รูปแบบความสัมพันธ์</b><br/>'+res.relationship+'</div>';
     h+='</div></div>';
     h+='<div class="pred-block" style="background:#fff7ed;border-color:#fed7aa;"><h4>🌱 สิ่งที่ควรสังเกตและดูแลในความสัมพันธ์</h4><div class="pred-section-item">ใช้พฤติกรรมของกระต่าย '+(((res.rabbitJoint && res.rabbitJoint.rabbit && res.rabbitJoint.rabbit.name) || (res.rabbit && res.rabbit.name)) || 'ตามพื้นดวง')+' เป็นแกนอ่านแนวโน้ม โดยเทียบกับการกระทำจริง การสื่อสาร และความสม่ำเสมอของอีกฝ่าย</div><div class="pred-section-item">'+res.caution+'</div></div>';
+    if (window.RABBITASTRO_ADMIN_MODE === true && res.rabbitJoint) {
+      var jointBase = res.rabbitJoint.base && res.rabbitJoint.base.baseDeep || {};
+      var jointAscFace = res.rabbitJoint.asc && res.rabbitJoint.asc.ascFaceDeep || {};
+      var jointTopic = res.rabbitJoint.topic && res.rabbitJoint.topic.topicPred || {};
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f8f7ff;border-color:#ddd6fe;border-left:5px solid #7c3aed;"><h4>🪞 ความสัมพันธ์นี้สะท้อนรูปแบบความต้องการของคุณอย่างไร</h4>';
+      if (jointBase.core) h += '<div class="pred-section-item"><b>🧬 สิ่งที่คุณให้ความสำคัญในระดับพื้นฐาน</b><br/>' + jointBase.core + '</div>';
+      if (jointBase.love) h += '<div class="pred-section-item"><b>❤️ รูปแบบความรักที่สอดคล้องกับพื้นดวง</b><br/>' + jointBase.love + '</div>';
+      if (jointAscFace.impression) h += '<div class="pred-section-item"><b>👁️ ภาพที่คนอื่นอาจรับรู้จากคุณเมื่อเริ่มรู้จักกัน</b><br/>' + jointAscFace.impression + '</div>';
+      if (jointTopic.summary || jointTopic.focus) h += '<div class="pred-section-item"><b>🌱 สิ่งที่สถานการณ์ความรักกำลังชวนให้เรียนรู้</b><br/>' + (jointTopic.summary || jointTopic.focus) + '</div>';
+      h += '</div>';
+    }
     return h;
   }
 
@@ -1727,6 +1738,15 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="rhd-tile"><div class="rhd-k">วิธีรับมือ</div><div class="rhd-v">'+(hd.name||'')+'</div><div class="rhd-d">'+(hd.response||'ค่อย ๆ เลือกวิธีที่เหมาะกับตัวเอง')+'</div></div>';
     h += '<div class="rhd-tile"><div class="rhd-k">สถานการณ์</div><div class="rhd-v">'+(rabbit.name||'-')+'</div><div class="rhd-d">'+(rabbit.short||'ลองมองสิ่งที่เกิดขึ้นตามความเป็นจริง')+'</div></div>';
     h += '</div>';
+    if (window.RABBITASTRO_ADMIN_MODE === true) {
+      h += '<div class="pred-block admin-expanded-reading" style="background:#f8f7ff;border-color:#ddd6fe;border-left:5px solid #7c3aed;">';
+      h += '<h4>🧠 วิเคราะห์รูปแบบการรับมือเชิงลึกสำหรับ Admin</h4>';
+      if (hd.description) h += '<div class="pred-section-item"><b>🧩 ความเชื่อพื้นฐานของวิธีรับมือ</b><br/>' + hd.description + '</div>';
+      if (rabbit.desc) h += '<div class="pred-section-item"><b>🌊 ลักษณะของสถานการณ์ที่กำลังเผชิญ</b><br/>' + rabbit.desc + '</div>';
+      if (hd.decision) h += '<div class="pred-section-item"><b>⚖️ เงื่อนไขที่ช่วยให้ตัดสินใจได้ดี</b><br/>' + hd.decision + '</div>';
+      if (hd.caution) h += '<div class="pred-section-item"><b>🛑 จุดที่ควรเฝ้าระวังในวิธีรับมือ</b><br/>' + hd.caution + '</div>';
+      h += '</div>';
+    }
     // คำสะท้อนใจเฉพาะบุคคลจะแสดงด้านล่างในหัวข้อที่อ่านตรงและไม่ซ้ำกัน
     h += '<div class="rhd-section"><b>🌿 สิ่งที่ใจฉันอยากให้เข้าใจ</b><br/><span style="font-style:italic;">“'+(data.mind||'ฉันอยากให้คุณค่อย ๆ สังเกตความรู้สึกของตัวเอง โดยไม่ต้องตัดสินตัวเอง')+'”</span></div>';
     // คำทำนายเพิ่มเติมสำหรับ RHD สังเคราะห์จากเลขสถานการณ์โหรกระต่าย
