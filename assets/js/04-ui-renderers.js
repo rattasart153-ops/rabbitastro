@@ -394,6 +394,21 @@ document.addEventListener("DOMContentLoaded", function () {
       if (crystalName) crystalName.innerText = dailyCrystal.name || "-";
       if (crystalHealing) crystalHealing.innerText = dailyCrystal.healing || "";
       if (crystalSupport) crystalSupport.innerText = "ช่วยส่งเสริม: " + (dailyCrystal.support || "-");
+      if (window.RABBITASTRO_ADMIN_MODE === true) {
+        var adminDailyDetail = box.querySelector(".admin-daily-element-detail");
+        if (!adminDailyDetail) {
+          adminDailyDetail = document.createElement("div");
+          adminDailyDetail.className = "admin-daily-element-detail pred-block";
+          adminDailyDetail.style.cssText = "margin-top:12px;background:#f8f7ff;border:1px solid #ddd6fe;border-left:5px solid #7c3aed;border-radius:12px;padding:13px;line-height:1.8;";
+          box.appendChild(adminDailyDetail);
+        }
+        adminDailyDetail.innerHTML = '<h4 style="margin:0 0 8px;color:#6d28d9;">🔎 รายละเอียดพลังประจำวันสำหรับ Admin</h4>' +
+          '<div class="pred-section-item"><b>🌊 ธีมของวัน:</b><br/>' + (elem.story || '') + '</div>' +
+          '<div class="pred-section-item"><b>💪 พลังที่ส่งเสริม:</b><br/>' + (elem.good || '') + '</div>' +
+          '<div class="pred-section-item"><b>🌘 ด้านที่ควรดูแล:</b><br/>' + (elem.bad || '') + '</div>' +
+          '<div class="pred-section-item"><b>🐇 ภาพสะท้อนจากพฤติกรรมกระต่าย:</b><br/>' + ((rabbit && rabbit.desc) || (rabbit && rabbit.short) || '') + '</div>' +
+          '<div class="pred-section-item"><b>💎 คริสตัลประจำวัน ' + (dailyCrystal.name || '') + ':</b><br/>' + (dailyCrystal.healing || '') + (dailyCrystal.support ? '<br/><b>สนับสนุน:</b> ' + dailyCrystal.support : '') + '</div>';
+      }
       box.classList.remove("card-elem-น้ำ", "card-elem-ไฟ", "card-elem-ไม้", "card-elem-เหล็ก", "card-elem-ดิน", "card-elem-ทอง");
       box.classList.add("card-elem-" + (elem.name || "ดิน"));
       box.style.display = "";
