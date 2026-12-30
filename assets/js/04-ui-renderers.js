@@ -394,6 +394,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (crystalName) crystalName.innerText = dailyCrystal.name || "-";
       if (crystalHealing) crystalHealing.innerText = dailyCrystal.healing || "";
       if (crystalSupport) crystalSupport.innerText = "ช่วยส่งเสริม: " + (dailyCrystal.support || "-");
+      var dailyRiverCode = dailyRes.finalNum || 9;
+      var dailyRiverBlock = box.querySelector('.river-of-mind-reading');
+      if (dailyRiverBlock) dailyRiverBlock.remove();
+      box.insertAdjacentHTML('beforeend', riverMindSection(dailyRiverCode, 'พลังธาตุประจำวัน: ' + (elem.name || 'ธาตุประจำวัน') + ' · ' + (elem.story || '')));
       if (window.RABBITASTRO_ADMIN_MODE === true) {
         var adminDailyDetail = box.querySelector(".admin-daily-element-detail");
         if (!adminDailyDetail) {
@@ -1259,6 +1263,50 @@ document.addEventListener("DOMContentLoaded", function () {
       9: { core:'คุณอาจอยากให้เรื่องต่าง ๆ ดีขึ้นทั้งสำหรับตัวเองและคนรอบข้าง จนเผลอรับความรู้สึกของคนอื่นมาไว้กับตัว', worry:'อะไรคือสิ่งที่ฉันอยากทำจากใจ และอะไรที่ฉันทำเพราะรู้สึกว่าต้องช่วยทุกคน', need:'คุณดูแลคนอื่นได้โดยไม่ต้องละเลยความต้องการของตัวเอง', step:'เลือกสิ่งที่มีความหมายกับคุณจริง ๆ และแบ่งแรงไว้ให้ตัวเองด้วย' }
     };
     return voices[parseInt(num, 10)] || voices[9];
+  }
+
+  // กรอบจิตวิทยา The River of Mind: ใช้รหัสกระต่ายเป็นแกนสะท้อนใจ ไม่ใช่คำวินิจฉัยหรือตัวกำหนดชะตา
+  function riverMindSection(rabbitNum, contextLabel) {
+    var code = parseInt(rabbitNum, 10);
+    if (!Number.isFinite(code) || code < 1 || code > 9) code = 9;
+    var voice = rabbitSubconsciousVoice(code);
+    var rabbit = Engine && Engine.RABBITS && Engine.RABBITS[code] ? Engine.RABBITS[code] : {};
+    var sediment = {
+      1:'ประสบการณ์ที่เคยต้องพิสูจน์ความสามารถ อาจทำให้คุณรู้สึกว่าต้องพร้อมหรือเก่งก่อนจึงจะเริ่มได้',
+      2:'ความทรงจำเกี่ยวกับความผิดพลาดหรือการทำให้คนอื่นผิดหวัง อาจทำให้คุณต้องการความแน่นอนมากกว่าที่สถานการณ์ให้ได้',
+      3:'การได้รับการยอมรับจากการทำหลายอย่าง อาจทำให้คุณเผลอวัดคุณค่าตัวเองจากจำนวนสิ่งที่รับผิดชอบ',
+      4:'ประสบการณ์ที่ไม่แน่นอนอาจทำให้การวางแผนและควบคุมกลายเป็นวิธีสร้างความปลอดภัยให้ตัวเอง',
+      5:'การเคยเป็นคนประคับประคองความรู้สึกของคนอื่น อาจทำให้คุณคุ้นกับการเลื่อนความต้องการตัวเองออกไป',
+      6:'สิ่งที่เคยเลือกหรือสร้างมาอาจกลายเป็นความผูกพัน จนการเปลี่ยนทางให้ความรู้สึกเหมือนกำลังปฏิเสธอดีต',
+      7:'ประสบการณ์ที่ต้องรับผิดชอบหรือแก้ปัญหา อาจทำให้คุณรู้สึกว่าการวางมือเท่ากับการทอดทิ้งหน้าที่',
+      8:'คำชมและผลลัพธ์ที่เคยได้รับอาจทำให้คุณผูกคุณค่าของตัวเองไว้กับความสำเร็จและความมั่นคง',
+      9:'การให้ความสำคัญกับคนรอบข้างอาจทำให้คุณคุ้นกับการเก็บความต้องการของตัวเองไว้ทีหลัง'
+    };
+    var tension = {
+      1:'ความอยากเริ่มต้นอาจชนกับความกลัวว่าจะยังไม่ดีพอ คุณไม่จำเป็นต้องรอให้ไร้ข้อผิดพลาดก่อนจึงมีสิทธิ์ลอง',
+      2:'ความต้องการความปลอดภัยอาจชนกับความต้องการเป็นอิสระ ลองแยกข้อมูลที่ยังขาดออกจากความกลัวการถูกตัดสิน',
+      3:'ความอยากก้าวหน้าอาจชนกับข้อจำกัดของเวลาและแรง การรับทุกอย่างไว้ไม่ใช่หลักฐานเดียวของความรับผิดชอบ',
+      4:'ความมั่นคงอาจชนกับความเปลี่ยนแปลง บางเรื่องวางแผนได้ แต่บางเรื่องต้องเผื่อพื้นที่ให้ความไม่แน่นอน',
+      5:'ความผูกพันอาจชนกับขอบเขตส่วนตัว การใส่ใจคนอื่นไม่จำเป็นต้องแลกกับการละเลยตัวเอง',
+      6:'ความคุ้นเคยอาจชนกับความต้องการเติบโต คุณรักษาสิ่งสำคัญไว้พร้อมกับปรับวิธีเดินต่อได้',
+      7:'ความรับผิดชอบอาจชนกับความจำเป็นต้องพัก คุณแยกหน้าที่ของตัวเองออกจากสิ่งที่ไม่จำเป็นต้องแบกแทนคนอื่นได้',
+      8:'ความต้องการเห็นผลอาจชนกับความต้องการใช้ชีวิตอย่างมีพื้นที่ คุณค่าของคุณไม่ได้ลดลงในวันที่ยังไม่มีผลงาน',
+      9:'ความต้องการช่วยเหลืออาจชนกับอิสรภาพในการเลือก คุณมีสิทธิ์ปฏิเสธบางเรื่องโดยไม่จำเป็นต้องตัดขาดความสัมพันธ์'
+    };
+    var esc = typeof escapeHTML === 'function' ? escapeHTML : function(v) {
+      return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    };
+    var label = contextLabel ? String(contextLabel) : 'ภาพรวมจากโหรกระต่าย';
+    return '<div class="pred-block river-of-mind-reading" style="background:#f5f3ff;border:1px solid #ddd6fe;border-left:5px solid #7c3aed;border-radius:12px;padding:13px;margin-top:12px;line-height:1.85;">' +
+      '<h4 style="color:#6d28d9;margin:0 0 8px;">🌊 The River of Mind · อ่านผ่านโหรกระต่าย</h4>' +
+      '<div class="pred-section-item"><b>ผิวน้ำ · สิ่งที่กำลังเผชิญ</b><br/>' + esc(label) + ' · ภาพสะท้อนจาก ' + esc(rabbit.name || ('กระต่ายหมายเลข ' + code)) + ' คือจุดเริ่มต้นให้สำรวจสถานการณ์นี้ ไม่ใช่ข้อสรุปตายตัว</div>' +
+      '<div class="pred-section-item"><b>กระแสน้ำ · แรงขับข้างใน</b><br/>' + esc(voice.core) + '</div>' +
+      '<div class="pred-section-item"><b>ใต้น้ำ · ความกลัวและความต้องการ</b><br/>' + esc(voice.worry) + ' · ' + esc(voice.need) + '</div>' +
+      '<div class="pred-section-item"><b>ตะกอน · ประสบการณ์หรือความเชื่อเดิม</b><br/>' + esc(sediment[code]) + '</div>' +
+      '<div class="pred-section-item"><b>สิ่งกีดขวาง · จุดขัดแย้งภายใน</b><br/>' + esc(tension[code]) + '</div>' +
+      '<div class="pred-section-item"><b>ทางเลือก · ก้าวที่ยังเป็นของคุณ</b><br/>' + esc(voice.step) + '</div>' +
+      '<div class="pred-section-item" style="font-size:13px;color:var(--text-muted);">นี่คือสมมติฐานเพื่อชวนสำรวจ ไม่ใช่การวินิจฉัยทางจิตวิทยา เลือกเก็บเฉพาะส่วนที่ตรงกับประสบการณ์จริงของคุณได้</div>' +
+      '</div>';
   }
 
   // Engine 3: อ่านคำถามย่อยที่เลือกผ่านแนว River of Mind
@@ -2255,6 +2303,8 @@ document.addEventListener("DOMContentLoaded", function () {
     } else {
       body = renderTopicShortSection(res, calcTopicReading(res));
     }
+    var personRiverCode = (featureKey === 'topicShort' || featureKey === 'topicMonth') ? res.R4 : (res.baseCode || res.R4);
+    body += riverMindSection(personRiverCode, titleText);
     resultsBox.style.display = "block";
     var rhdBody = '';
     var resultTitleHtml = featureKey === 'base'
@@ -2313,6 +2363,7 @@ document.addEventListener("DOMContentLoaded", function () {
       body = '<div class="pred-block"><h4>🌙 ผลประจำตัว</h4><p><b>ไพ่ประจำตัว:</b> '+esc(bc.name || 'Not specified')+'</p><p><b>รูนประจำตัว:</b> '+esc(res.rune ? (res.rune[0]+' '+(res.rune[1]||'')) : 'ไม่ได้ระบุเวลาเกิด')+'</p><p><b>คริสตัลประจำตัว:</b> '+esc(pr.name || 'ยังไม่ระบุ')+'</p></div>'+
         '<div class="pred-block"><h4>☀️ ผลประจำวัน</h4><p><b>ไพ่ประจำวัน:</b> '+esc(ec.name || 'Not specified')+'</p><p><b>รูนประจำวัน:</b> '+esc(res.dailyRune ? (res.dailyRune[0]+' '+(res.dailyRune[1]||'')) : 'ยังไม่ระบุ')+'</p><p><b>คริสตัลประจำวัน</b><br/><b>'+esc(dc.name || 'ยังไม่ระบุ')+'</b></p><p>แสดงข้อมูลที่มีอยู่ก่อน</p></div>';
     }
+    body += riverMindSection(res.R4 || res.baseCode, 'ไพ่ รูน และคริสตัลสะท้อนรูปแบบการรับมือของคุณ');
     setSafeHTML(resultsBox, '<span class="card-title result-heading">ผลการวิเคราะห์ไพ่ทาโรต์ + อักษรรูน · ร่วมกับโหรกระต่าย</span>' + body + featureCtaHtml('tarotRune'));
     try { improvePredictionReadability(resultsBox, res.R4 || res.baseCode, 'tarotRune'); }
     catch (readabilityError) { console.warn('Tarot/Rune readability enhancement skipped:', readabilityError); }
@@ -2635,6 +2686,7 @@ document.addEventListener("DOMContentLoaded", function () {
     h += '<div class="topic-line" style="margin-top:0;">❓ <b>คำถาม:</b> ' + warmOreguramText(res.questionText || '-') + '</div>';
     if (res.loveEntrant) {
       h += '<div class="pred-block" style="background:#fffaf5;border-color:#f3d7bf;border-left:5px solid #ea580c;">' + renderLoveEntrantSection(res.loveEntrant) + '</div>';
+      h += riverMindSection(res.R4 || 9, 'คำถามเรื่องความสัมพันธ์: ' + (res.questionText || 'คนที่จะเข้าม'));
       h += featureCtaHtml('oreguLove');
       resultsBox.style.display = 'block';
       setSafeHTML(resultsBox, h);
@@ -2643,6 +2695,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return true;
     }
     h += '<div class="answer-box ' + (bi.cls || '') + '"><b>🎯 ผลคำทำนาย</b><br/>' + warmOreguramText(res.directAnswer || '-') + '</div>';
+    h += riverMindSection(res.R4 || 9, 'คำถามที่เลือก: ' + (res.questionText || 'โอเรกุรัม'));
     // ไม่แสดง detail.summary เพราะ Engine สร้างจาก directAnswer เดิมซ้ำอีกครั้ง
     h += '<div class="pred-block" style="background:#fff7fb;border-color:#fbcfe8;border-left:5px solid #ec4899;"><h4 style="color:#9d174d;">💗 ลองฟังใจตัวเองสักนิด</h4><div class="pred-section-item" style="line-height:1.85;">' + oreguramSelfReflection(res.category) + '</div><div class="pred-section-item" style="font-size:13px;color:#6b5360;">คำทำนายนี้เป็นเพียงมุมมองหนึ่ง ไม่ใช่คำตัดสินว่าชีวิตต้องเป็นแบบใด คุณยังมีสิทธิ์เลือก ตั้งขอบเขต และเปลี่ยนแปลงสิ่งต่าง ๆ ตามข้อมูลจริงและความต้องการของตัวเองนะ</div></div>';
     if (window.RABBITASTRO_ADMIN_MODE === true) {
