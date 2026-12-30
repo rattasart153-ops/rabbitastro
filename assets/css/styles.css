@@ -1535,3 +1535,67 @@ footer { color: #9589a8 !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* ---------- Render UI: harmonize remaining result boxes with the Arcane theme ---------- */
+.answer-box:not(.verdict-good):not(.verdict-mid):not(.verdict-warn) {
+  color: #ded5eb !important;
+  background: linear-gradient(145deg, #241c35, #1d172b) !important;
+  border-color: rgba(190,166,222,.2) !important;
+}
+.dd-do {
+  color: #d6eee0 !important;
+  background: #1c302a !important;
+  border-color: #365b49 !important;
+}
+.dd-dont {
+  color: #f0d9dc !important;
+  background: #35212a !important;
+  border-color: #68414b !important;
+}
+.chip-good {
+  color: #d6eee0 !important;
+  background: #244334 !important;
+  border-color: #416b54 !important;
+}
+.chip-mid {
+  color: #f0e3c9 !important;
+  background: #3a3022 !important;
+  border-color: #715c3b !important;
+}
+.chip-warn {
+  color: #f0d9dc !important;
+  background: #40252d !important;
+  border-color: #754752 !important;
+}
+.god-message-box,
+.god-prediction-block,
+.god-role-block,
+.god-warning-block {
+  color: #ded5eb !important;
+  background: linear-gradient(145deg, #241c35, #1d172b) !important;
+  border: 1px solid rgba(190,166,222,.2) !important;
+}
+.god-message-box b,
+.god-detail-title,
+.god-title,
+.role-box b,
+.god-code-row {
+  color: #e3c9ff !important;
+}
+.god-list,
+.god-list li {
+  color: #d8d0e3 !important;
+}
+.chant-box .mantra {
+  color: #e3c9ff !important;
+}
+.rhd-combined h4,
+.rhd-section b,
+.topic-line b,
+.mth b {
+  color: #e3c9ff !important;
+}
+.verdict-chip {
+  border-width: 1px;
+}
