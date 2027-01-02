@@ -3878,9 +3878,10 @@
     var N = namePart.N;
     var D_info = birthDayPower(b);
     var D = D_info.power;
+    var birthMultiplier = birthDayMultiplier(b);
     var J = consciousnessOf(b);
     var ascInfo = b.noBirthTime ? null : calcAscendant(b.bMonth, b.bDay, b.bHour, b.bMin, false);
-    var ascBase = ascInfo ? reduce1(J + ascInfo.order + N) : null;
+    var ascBase = ascInfo ? reduce1((J + ascInfo.order + N) * birthMultiplier) : null;
 
     var questionBank = OREGURAM_QUESTIONS;
     var qObj = null;
@@ -3897,7 +3898,6 @@
       R4 = R1 + R2 + R3 + จิตสำนึก + เลขศาสตร์ชื่อ + เลขคำถาม
       ทุกชั้นย่อด้วยฐานเลข 1-9 เพื่อให้รหัสสุดท้ายเชื่อมกับ RABBITS / ธาตุ / คำทำนาย
     */
-    var birthMultiplier = birthDayMultiplier(b);
     var R1_sum = (b.bDay + b.bMonth + b.bYear + N) * birthMultiplier;
     var R1 = reduce1(R1_sum);
     var R2_sum = (D + N + questionId) * birthMultiplier;
