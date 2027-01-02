@@ -3327,6 +3327,14 @@
     return getDayPower(birthDate);
   }
 
+  // ตัวคูณประจำพื้นดวง: ใช้เลขกำลังวันเกิดกับทุกสายสูตรที่อาศัยข้อมูลวันเกิด
+  // กรณีเกิดวันพุธแต่ไม่ทราบเวลา จะไม่เดาว่าเป็นพุธกลางวันหรือกลางคืน
+  // จึงคืนค่า 1 เพื่อให้สูตรเดินต่อโดยไม่มีการคูณเลขกำลังวัน
+  function birthDayMultiplier(b) {
+    var info = birthDayPower(b);
+    return info.power > 0 ? info.power : 1;
+  }
+
   // วัตถุดิบ: จิตสำนึก = ย่อ(ชั่วโมงเกิด + นาทีเกิด)
   function consciousnessOf(b) {
     // ไม่มีเวลาเกิด = ตัดองค์ประกอบจิตสำนึกที่คำนวณจากชั่วโมง/นาทีออกทั้งหมด
@@ -3336,10 +3344,12 @@
 
   // วัตถุดิบ: ฐานดวง + จิตสำนึก ➔ รหัสพื้นดวง
   function natalCodeOf(b, N) {
-    var R1 = reduce1(b.bDay + b.bMonth + b.bYear + N);
+    var multiplier = birthDayMultiplier(b);
+    var R1_sum = (b.bDay + b.bMonth + b.bYear + N) * multiplier;
+    var R1 = reduce1(R1_sum);
     var J = consciousnessOf(b);
     var baseCodeSum = R1 + J;
-    return { R1: R1, J: J, baseCodeSum: baseCodeSum, baseCode: reduce1(baseCodeSum) };
+    return { R1: R1, R1_sum: R1_sum, birthDayMultiplier: multiplier, J: J, baseCodeSum: baseCodeSum, baseCode: reduce1(baseCodeSum) };
   }
 
   // วัตถุดิบ: รหัสเรื่อง R1..R4 (ใช้ร่วมระหว่างระยะสั้นกับรายเดือน)
@@ -3350,6 +3360,7 @@
     var namePart = birthNameParts(b);
     var N = namePart.N;
     var D = birthDayPower(b).power;
+    var birthMultiplier = birthDayMultiplier(b);
 
     var C_info = SHORT_CATEGORIES[category] || SHORT_CATEGORIES.work;
     var C = C_info.plus;
@@ -3359,10 +3370,12 @@
     var curDayInfo = getDayPower(currentCalcDate);
     var T = curDayInfo.power;
 
-    var baseSum = b.bDay + b.bMonth + b.bYear + N;
+    var baseSum = (b.bDay + b.bMonth + b.bYear + N) * birthMultiplier;
     var R1 = reduce1(baseSum);
-    var R2 = reduce1(D + N + C + S);
-    var R3 = reduce1(D + T + N);
+    var R2_sum = (D + N + C + S) * birthMultiplier;
+    var R3_sum = (D + T + N) * birthMultiplier;
+    var R2 = reduce1(R2_sum);
+    var R3 = reduce1(R3_sum);
     var J = consciousnessOf(b);
     var finalSum = R1 + R2 + R3 + J + N;
     var R4 = reduce1(finalSum);
@@ -3374,8 +3387,8 @@
     return {
       b: b, category: category, subTopicKey: S, C_info: C_info,
       nameRes: namePart.nameRes, N: N, ownerElement: namePart.ownerElement,
-      D: D, currentCalcDate: currentCalcDate, curDayInfo: curDayInfo, T: T, birthPowerName: birthDayPower(b).name,
-      baseSum: baseSum, R1: R1, R2: R2, R3: R3, J: J, finalSum: finalSum, R4: R4,
+      D: D, birthDayMultiplier: birthMultiplier, currentCalcDate: currentCalcDate, curDayInfo: curDayInfo, T: T, birthPowerName: birthDayPower(b).name,
+      baseSum: baseSum, R1: R1, R2_sum: R2_sum, R3_sum: R3_sum, R2: R2, R3: R3, J: J, finalSum: finalSum, R4: R4,
       rabbit: rabbit, element: element, relation: rel
     };
   }
@@ -3419,16 +3432,17 @@
     var N = namePart.N;
     var J = consciousnessOf(b);
     var ascInfo = calcAscendant(b.bMonth, b.bDay, b.bHour, b.bMin, b.noBirthTime);
-    var ascSum = J + ascInfo.order + N;
+    var birthMultiplier = birthDayMultiplier(b);
+    var ascSum = (J + ascInfo.order + N) * birthMultiplier;
     var ascNum = reduce1(ascSum);
-    var ascInnerSum = J + ascInfo.order;
+    var ascInnerSum = (J + ascInfo.order) * birthMultiplier;
     var ascInner = reduce1(ascInnerSum);
-    var ascFaceSum = ascInfo.order + N;
+    var ascFaceSum = (ascInfo.order + N) * birthMultiplier;
     var ascFace = reduce1(ascFaceSum);
     return {
       feature: 'asc',
       N: N, nameRes: namePart.nameRes, ownerElement: namePart.ownerElement,
-      birthPowerName: _bp.name, birthPowerValue: _bp.power,
+      birthPowerName: _bp.name, birthPowerValue: _bp.power, birthDayMultiplier: birthMultiplier,
       birthWeekday: birthWeekdayProfile(b),
       J: J, Jsum: b.bHour + b.bMin,
       ascendant: ascInfo,
@@ -3573,7 +3587,8 @@
   function calcTarotRuneFeature(params){
     params=params||{};
     var b=readBirthInput(params),j=calcRabbitJoint(params);
-    var birthSum=b.bDay+b.bMonth+b.bYear;
+    var birthMultiplier=birthDayMultiplier(b);
+    var birthSum=(b.bDay+b.bMonth+b.bYear)*birthMultiplier;
     var birthCard=tarotCardFromNumber(birthSum);
     var now=params.nowDate instanceof Date?params.nowDate:new Date();
     var dateSum=now.getDate()+(now.getMonth()+1)+now.getFullYear();
@@ -3882,11 +3897,12 @@
       R4 = R1 + R2 + R3 + จิตสำนึก + เลขศาสตร์ชื่อ + เลขคำถาม
       ทุกชั้นย่อด้วยฐานเลข 1-9 เพื่อให้รหัสสุดท้ายเชื่อมกับ RABBITS / ธาตุ / คำทำนาย
     */
-    var R1_sum = b.bDay + b.bMonth + b.bYear + N;
+    var birthMultiplier = birthDayMultiplier(b);
+    var R1_sum = (b.bDay + b.bMonth + b.bYear + N) * birthMultiplier;
     var R1 = reduce1(R1_sum);
-    var R2_sum = D + N + questionId;
+    var R2_sum = (D + N + questionId) * birthMultiplier;
     var R2 = reduce1(R2_sum);
-    var R3_sum = D + T + N + questionId;
+    var R3_sum = (D + T + N + questionId) * birthMultiplier;
     var R3 = reduce1(R3_sum);
     var finalSum = R1 + R2 + R3 + J + N + questionId + clickTimeSum;
     // ตัวคูณการคำนวณแยกตามหมวดโอเรกุรัม
@@ -3927,7 +3943,7 @@
       questionText: modernOreguText(qObj.text), topic: modernOreguText(qObj.topic),
       category: qObj.cat, categoryName: catName,
       sum: multipliedSum, finalSum: finalSum, questionMultiplier: questionMultiplier, multipliedSum: multipliedSum, R1: R1, R1_sum: R1_sum, R2: R2, R2_sum: R2_sum, R3: R3, R3_sum: R3_sum, R4: R4,
-      N: N, D: D, T: T, J: J, Jsum: b.bHour + b.bMin,
+      N: N, D: D, birthDayMultiplier: birthMultiplier, T: T, J: J, Jsum: b.bHour + b.bMin,
       birthPowerName: D_info.name, powerName: dayPowerInfo.name, powerValue: T,
       symbol: OREGURAM_SYMBOLS[R4] || 'o o o o',
       bucket: bucket, bucketInfo: bucketInfo,
